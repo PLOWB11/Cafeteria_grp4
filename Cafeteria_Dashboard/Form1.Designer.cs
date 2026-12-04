@@ -33,9 +33,9 @@
             panel1 = new Panel();
             label5 = new Label();
             panel2 = new Panel();
-            label4 = new Label();
-            label3 = new Label();
-            label2 = new Label();
+            Close_lbl = new Label();
+            Maximized_lbl = new Label();
+            Minimized_lbl = new Label();
             panel3 = new Panel();
             panel4 = new Panel();
             panel5 = new Panel();
@@ -76,53 +76,53 @@
             // panel2
             // 
             panel2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            panel2.Controls.Add(label4);
-            panel2.Controls.Add(label3);
-            panel2.Controls.Add(label2);
+            panel2.Controls.Add(Close_lbl);
+            panel2.Controls.Add(Maximized_lbl);
+            panel2.Controls.Add(Minimized_lbl);
             panel2.Controls.Add(label1);
             panel2.Location = new Point(4, 5);
             panel2.Name = "panel2";
             panel2.Size = new Size(794, 38);
             panel2.TabIndex = 4;
             // 
-            // label4
+            // Close_lbl
             // 
-            label4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 12F);
-            label4.ForeColor = Color.Cornsilk;
-            label4.Location = new Point(766, 4);
-            label4.Name = "label4";
-            label4.Size = new Size(21, 28);
-            label4.TabIndex = 6;
-            label4.Text = "x";
-            label4.Click += label4_Click;
+            Close_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Close_lbl.AutoSize = true;
+            Close_lbl.Font = new Font("Segoe UI", 12F);
+            Close_lbl.ForeColor = Color.Cornsilk;
+            Close_lbl.Location = new Point(766, 4);
+            Close_lbl.Name = "Close_lbl";
+            Close_lbl.Size = new Size(21, 28);
+            Close_lbl.TabIndex = 6;
+            Close_lbl.Text = "x";
+            Close_lbl.Click += label4_Click;
             // 
-            // label3
+            // Maximized_lbl
             // 
-            label3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F);
-            label3.ForeColor = Color.Cornsilk;
-            label3.Location = new Point(736, 4);
-            label3.Name = "label3";
-            label3.Size = new Size(24, 28);
-            label3.TabIndex = 5;
-            label3.Text = "□";
-            label3.Click += label3_Click;
+            Maximized_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Maximized_lbl.AutoSize = true;
+            Maximized_lbl.Font = new Font("Segoe UI", 12F);
+            Maximized_lbl.ForeColor = Color.Cornsilk;
+            Maximized_lbl.Location = new Point(736, 4);
+            Maximized_lbl.Name = "Maximized_lbl";
+            Maximized_lbl.Size = new Size(24, 28);
+            Maximized_lbl.TabIndex = 5;
+            Maximized_lbl.Text = "□";
+            Maximized_lbl.Click += label3_Click;
             // 
-            // label2
+            // Minimized_lbl
             // 
-            label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 9F);
-            label2.ForeColor = Color.Cornsilk;
-            label2.Location = new Point(703, 11);
-            label2.Name = "label2";
-            label2.Size = new Size(27, 20);
-            label2.TabIndex = 1;
-            label2.Text = "___";
-            label2.Click += label2_Click;
+            Minimized_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Minimized_lbl.AutoSize = true;
+            Minimized_lbl.Font = new Font("Segoe UI", 9F);
+            Minimized_lbl.ForeColor = Color.Cornsilk;
+            Minimized_lbl.Location = new Point(703, 11);
+            Minimized_lbl.Name = "Minimized_lbl";
+            Minimized_lbl.Size = new Size(27, 20);
+            Minimized_lbl.TabIndex = 1;
+            Minimized_lbl.Text = "___";
+            Minimized_lbl.Click += label2_Click;
             // 
             // panel3
             // 
@@ -178,9 +178,9 @@
         private Label label1;
         private Panel panel1;
         private Panel panel2;
-        private Label label2;
-        private Label label4;
-        private Label label3;
+        private Label Minimized_lbl;
+        private Label Close_lbl;
+        private Label Maximized_lbl;
         private Panel panel3;
         private Label label5;
         private Panel panel4;
