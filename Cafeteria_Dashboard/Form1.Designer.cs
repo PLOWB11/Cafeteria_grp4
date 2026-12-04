@@ -37,10 +37,12 @@
             Maximized_lbl = new Label();
             Minimized_lbl = new Label();
             panel3 = new Panel();
+            FavoriteDB_lbl = new Label();
             panel4 = new Panel();
             panel5 = new Panel();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
+            panel3.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -84,6 +86,7 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(794, 38);
             panel2.TabIndex = 4;
+            panel2.Paint += panel2_Paint;
             // 
             // Close_lbl
             // 
@@ -128,10 +131,21 @@
             // 
             panel3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             panel3.BackColor = Color.PapayaWhip;
+            panel3.Controls.Add(FavoriteDB_lbl);
             panel3.Location = new Point(4, 99);
             panel3.Name = "panel3";
             panel3.Size = new Size(154, 390);
             panel3.TabIndex = 5;
+            // 
+            // FavoriteDB_lbl
+            // 
+            FavoriteDB_lbl.AutoSize = true;
+            FavoriteDB_lbl.Image = Properties.Resources.chord;
+            FavoriteDB_lbl.Location = new Point(44, 83);
+            FavoriteDB_lbl.Name = "FavoriteDB_lbl";
+            FavoriteDB_lbl.Size = new Size(67, 20);
+            FavoriteDB_lbl.TabIndex = 0;
+            FavoriteDB_lbl.Text = "Favorites";
             // 
             // panel4
             // 
@@ -144,7 +158,7 @@
             // 
             // panel5
             // 
-            panel5.Location = new Point(192, 120);
+            panel5.Location = new Point(193, 120);
             panel5.Name = "panel5";
             panel5.Size = new Size(435, 297);
             panel5.TabIndex = 7;
@@ -170,6 +184,8 @@
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -186,5 +202,6 @@
         private Panel panel4;
         private Label label6;
         private Panel panel5;
+        private Label FavoriteDB_lbl;
     }
 }

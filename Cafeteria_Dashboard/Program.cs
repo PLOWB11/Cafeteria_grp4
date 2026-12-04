@@ -8,10 +8,18 @@ namespace Cafeteria_Dashboard
         [STAThread]
         static void Main()
         {
+            
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            using (Username usernameForm = new Username())
+            {
+                if (usernameForm.ShowDialog() == DialogResult.OK)
+                {
+                    Application.Run(new Form1(usernameForm.EnteredUsername));
+                }
+            }
+            //Application.Run(new Form1());
         }
     }
 }
