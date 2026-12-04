@@ -47,8 +47,13 @@ namespace Cafeteria_Dashboard
             else
             {
                 this.WindowState = FormWindowState.Maximized;
-                
+
             }
+        }
+
+        private void panel5_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
