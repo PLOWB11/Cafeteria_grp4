@@ -65,7 +65,7 @@
             panel1.Controls.Add(greet);
             panel1.Location = new Point(4, 49);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1838, 44);
+            panel1.Size = new Size(961, 44);
             panel1.TabIndex = 1;
             // 
             // greet
@@ -98,7 +98,7 @@
             panel2.Controls.Add(label1);
             panel2.Location = new Point(4, 5);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1838, 38);
+            panel2.Size = new Size(961, 38);
             panel2.TabIndex = 4;
             panel2.Paint += panel2_Paint;
             // 
@@ -108,7 +108,7 @@
             Close_lbl.AutoSize = true;
             Close_lbl.Font = new Font("Segoe UI", 12F);
             Close_lbl.ForeColor = Color.Cornsilk;
-            Close_lbl.Location = new Point(1810, 4);
+            Close_lbl.Location = new Point(933, 4);
             Close_lbl.Name = "Close_lbl";
             Close_lbl.Size = new Size(21, 28);
             Close_lbl.TabIndex = 6;
@@ -121,7 +121,7 @@
             Maximized_lbl.AutoSize = true;
             Maximized_lbl.Font = new Font("Segoe UI", 12F);
             Maximized_lbl.ForeColor = Color.Cornsilk;
-            Maximized_lbl.Location = new Point(1780, 4);
+            Maximized_lbl.Location = new Point(903, 4);
             Maximized_lbl.Name = "Maximized_lbl";
             Maximized_lbl.Size = new Size(24, 28);
             Maximized_lbl.TabIndex = 5;
@@ -134,7 +134,7 @@
             Minimized_lbl.AutoSize = true;
             Minimized_lbl.Font = new Font("Segoe UI", 9F);
             Minimized_lbl.ForeColor = Color.Cornsilk;
-            Minimized_lbl.Location = new Point(1747, 11);
+            Minimized_lbl.Location = new Point(870, 11);
             Minimized_lbl.Name = "Minimized_lbl";
             Minimized_lbl.Size = new Size(27, 20);
             Minimized_lbl.TabIndex = 1;
@@ -165,7 +165,7 @@
             // 
             panel4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             panel4.BackColor = Color.PapayaWhip;
-            panel4.Location = new Point(1692, 99);
+            panel4.Location = new Point(815, 99);
             panel4.Name = "panel4";
             panel4.Size = new Size(150, 718);
             panel4.TabIndex = 6;
@@ -176,7 +176,7 @@
             panel5.BackColor = Color.PapayaWhip;
             panel5.Location = new Point(171, 374);
             panel5.Name = "panel5";
-            panel5.Size = new Size(1510, 245);
+            panel5.Size = new Size(633, 245);
             panel5.TabIndex = 7;
             panel5.Paint += panel5_Paint_1;
             // 
@@ -186,7 +186,7 @@
             panel6.BackColor = Color.PapayaWhip;
             panel6.Location = new Point(171, 99);
             panel6.Name = "panel6";
-            panel6.Size = new Size(1510, 255);
+            panel6.Size = new Size(633, 255);
             panel6.TabIndex = 8;
             // 
             // flowLayoutPanel1
@@ -195,7 +195,7 @@
             flowLayoutPanel1.BackColor = Color.PapayaWhip;
             flowLayoutPanel1.Location = new Point(171, 636);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(1510, 192);
+            flowLayoutPanel1.Size = new Size(633, 192);
             flowLayoutPanel1.TabIndex = 9;
             // 
             // Form1
@@ -203,7 +203,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DarkGoldenrod;
-            ClientSize = new Size(1847, 856);
+            ClientSize = new Size(970, 856);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(panel6);
             Controls.Add(panel5);
