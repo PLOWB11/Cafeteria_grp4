@@ -6,7 +6,7 @@ namespace Cafeteria_Dashboard
         {
             InitializeComponent();
 
-            greet.Text = "Welcome " + username;
+            greet.Text = "Welcome " + username+"!";
 
         }
 

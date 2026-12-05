@@ -167,7 +167,8 @@
             // 
             greet.AutoSize = true;
             greet.Font = new Font("Segoe UI", 15F);
-            greet.Location = new Point(35, 36);
+            greet.ForeColor = SystemColors.ButtonHighlight;
+            greet.Location = new Point(9, 13);
             greet.Name = "greet";
             greet.Size = new Size(81, 35);
             greet.TabIndex = 1;
