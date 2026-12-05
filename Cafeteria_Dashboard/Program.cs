@@ -20,6 +20,7 @@ namespace Cafeteria_Dashboard
                 }
             }
             //Application.Run(new Form1());
+         //   Menu_CatalogForm menuForm = new Menu_CatalogForm();
         }
     }
 }

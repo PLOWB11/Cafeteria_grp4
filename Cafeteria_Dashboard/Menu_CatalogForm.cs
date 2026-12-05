@@ -14,5 +14,25 @@ namespace Cafeteria_Dashboard
         {
             InitializeComponent();
         }
+
+        private void Menu_CatalogForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Minimizedlbl3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Maximizedlbl3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Closelbl3_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

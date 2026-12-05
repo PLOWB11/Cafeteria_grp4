@@ -73,5 +73,15 @@ namespace Cafeteria_Dashboard
         {
 
         }
+
+        private void flowLayoutPanel1_Paint_1(object sender, PaintEventArgs e)
+        {
+            MessageBox.Show("safdsghgfgdf");
+        }
+
+        private void panel3_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
