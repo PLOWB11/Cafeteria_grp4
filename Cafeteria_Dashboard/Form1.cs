@@ -5,8 +5,9 @@ namespace Cafeteria_Dashboard
         public Form1(string username)
         {
             InitializeComponent();
-            
-           
+
+            greet.Text = "Welcome " + username;
+
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -59,6 +60,16 @@ namespace Cafeteria_Dashboard
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void greet_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel5_Paint_1(object sender, PaintEventArgs e)
         {
 
         }
