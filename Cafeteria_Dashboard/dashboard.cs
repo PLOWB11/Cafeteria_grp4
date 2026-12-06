@@ -9,13 +9,13 @@ namespace Cafeteria_Dashboard
             greet.Text = "Welcome " + username + "!";
             favorites_icon.Click += Favoritelbl_Click;
             menu_icon.Click += label2_Click_1;
-            ds_icon.Click += ds_icon_Click; 
+            ds_icon.Click += ds_icon_Click;
 
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            //erthyj
+
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -79,7 +79,7 @@ namespace Cafeteria_Dashboard
 
         private void flowLayoutPanel1_Paint_1(object sender, PaintEventArgs e)
         {
-            MessageBox.Show("safdsghgfgdf");
+           
         }
 
         private void panel3_Paint(object sender, PaintEventArgs e)
@@ -127,6 +127,16 @@ namespace Cafeteria_Dashboard
         }
 
         private void ds_icon_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Featured_Menu_Fpanel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void Recently_Added_fpanel_Paint(object sender, PaintEventArgs e)
         {
 
         }

@@ -292,8 +292,9 @@
             Featured_Menu_Fpanel.BackColor = Color.Maroon;
             Featured_Menu_Fpanel.Location = new Point(354, 213);
             Featured_Menu_Fpanel.Name = "Featured_Menu_Fpanel";
-            Featured_Menu_Fpanel.Size = new Size(1103, 300);
+            Featured_Menu_Fpanel.Size = new Size(1103, 324);
             Featured_Menu_Fpanel.TabIndex = 9;
+            Featured_Menu_Fpanel.Paint += Featured_Menu_Fpanel_Paint;
             // 
             // BestSellerlbl
             // 
@@ -322,6 +323,7 @@
             Recently_Added_fpanel.Name = "Recently_Added_fpanel";
             Recently_Added_fpanel.Size = new Size(1103, 300);
             Recently_Added_fpanel.TabIndex = 12;
+            Recently_Added_fpanel.Paint += Recently_Added_fpanel_Paint;
             // 
             // dashboard
             // 
@@ -356,6 +358,65 @@
             panel3.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
+
+            //createcard
+
+        }
+        private void CreateFoodCard(string foodName, string Price, Image foodImage)
+        {
+            // Main card
+            Panel card = new Panel();
+
+            card.Width = 220;
+            card.Height = 250;
+            card.Margin = new Padding(10);
+            card.BackColor = Color.White;
+            card.BorderStyle = BorderStyle.FixedSingle;
+
+            // Food image
+            PictureBox picture = new PictureBox();
+
+            picture.Width = 200;
+            picture.Height = 160;
+            picture.Location = new Point(10, 10);
+            picture.SizeMode = PictureBoxSizeMode.Zoom;
+            picture.Image = foodImage;
+
+            // Food name
+            Label name = new Label();
+
+            name.Text = foodName;
+            name.Location = new Point(10, 180);
+            name.AutoSize = true;
+            name.Font = new Font("Arial", 12, FontStyle.Bold);
+
+            // Food Price
+            Label price = new Label();
+
+            price.Text = "₱" + Price;
+            price.Location = new Point(10, 215);
+            price.AutoSize = true;
+            price.Font = new Font("Arial", 11, FontStyle.Bold);
+            price.ForeColor = Color.FromArgb(0, 98, 65);
+
+
+
+            // Favorite button
+            Button heart = new Button();
+
+            heart.Text = "♥";
+            heart.Location = new Point(170, 175);
+            heart.Size = new Size(35, 35);
+            heart.FlatStyle = FlatStyle.Flat;
+            heart.ForeColor = Color.Red;
+
+            // Add controls to Panel
+            card.Controls.Add(picture);
+            card.Controls.Add(name);
+            card.Controls.Add(heart);
+            card.Controls.Add(price);
+            // Add Panel to FlowLayoutPanel
+            Featured_Menu_Fpanel.Controls.Add(card);
         }
 
         #endregion
