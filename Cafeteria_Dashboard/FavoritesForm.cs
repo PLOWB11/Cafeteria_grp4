@@ -25,6 +25,8 @@ namespace Cafeteria_Dashboard
             CreateFoodCard("titing barako", Image.FromFile(@"D:\Images\Coffee1.png"));
 
             //CreateFoodCard("kopiko", Image.FromFile(@"C:\Images\Coffee2.png"));
+            //ASDFSAFSADFASDASDSAD
+            //ASDASDASD
 
          
         }
