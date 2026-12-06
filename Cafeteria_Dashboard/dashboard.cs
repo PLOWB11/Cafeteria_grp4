@@ -12,7 +12,7 @@ namespace Cafeteria_Dashboard
 
         private void Form1_Load(object sender, EventArgs e)
         {
-
+            //erthyj
         }
 
         private void button1_Click(object sender, EventArgs e)
