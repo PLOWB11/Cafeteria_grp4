@@ -31,6 +31,9 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(dashboard));
             label1 = new Label();
             Dashboardpanel_leftside = new Panel();
+            DinnerSuggestion_btn = new Button();
+            MenuCatalog_btn = new Button();
+            Favorites_Btn = new Button();
             ds_icon = new PictureBox();
             menu_icon = new PictureBox();
             favorites_icon = new PictureBox();
@@ -76,6 +79,9 @@
             // 
             Dashboardpanel_leftside.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             Dashboardpanel_leftside.BackColor = Color.Maroon;
+            Dashboardpanel_leftside.Controls.Add(DinnerSuggestion_btn);
+            Dashboardpanel_leftside.Controls.Add(MenuCatalog_btn);
+            Dashboardpanel_leftside.Controls.Add(Favorites_Btn);
             Dashboardpanel_leftside.Controls.Add(ds_icon);
             Dashboardpanel_leftside.Controls.Add(menu_icon);
             Dashboardpanel_leftside.Controls.Add(favorites_icon);
@@ -88,6 +94,42 @@
             Dashboardpanel_leftside.Size = new Size(341, 884);
             Dashboardpanel_leftside.TabIndex = 1;
             Dashboardpanel_leftside.Paint += panel1_Paint;
+            // 
+            // DinnerSuggestion_btn
+            // 
+            DinnerSuggestion_btn.BackColor = Color.Transparent;
+            DinnerSuggestion_btn.Location = new Point(35, 407);
+            DinnerSuggestion_btn.Name = "DinnerSuggestion_btn";
+            DinnerSuggestion_btn.Size = new Size(274, 44);
+            DinnerSuggestion_btn.TabIndex = 10;
+            DinnerSuggestion_btn.Text = "dinnerSuggestion";
+            DinnerSuggestion_btn.UseVisualStyleBackColor = false;
+            DinnerSuggestion_btn.Visible = false;
+            DinnerSuggestion_btn.Click += DinnerSuggestion_btn_Click;
+            // 
+            // MenuCatalog_btn
+            // 
+            MenuCatalog_btn.BackColor = Color.Transparent;
+            MenuCatalog_btn.Location = new Point(35, 304);
+            MenuCatalog_btn.Name = "MenuCatalog_btn";
+            MenuCatalog_btn.Size = new Size(223, 44);
+            MenuCatalog_btn.TabIndex = 9;
+            MenuCatalog_btn.Text = "MenuCatalog";
+            MenuCatalog_btn.UseVisualStyleBackColor = false;
+            MenuCatalog_btn.Visible = false;
+            MenuCatalog_btn.Click += MenuCatalog_btn_Click;
+            // 
+            // Favorites_Btn
+            // 
+            Favorites_Btn.BackColor = Color.Transparent;
+            Favorites_Btn.Location = new Point(35, 204);
+            Favorites_Btn.Name = "Favorites_Btn";
+            Favorites_Btn.Size = new Size(170, 44);
+            Favorites_Btn.TabIndex = 8;
+            Favorites_Btn.Text = "Favorites";
+            Favorites_Btn.UseVisualStyleBackColor = false;
+            Favorites_Btn.Visible = false;
+            Favorites_Btn.Click += Favorites_Btn_Click;
             // 
             // ds_icon
             // 
@@ -378,5 +420,8 @@
         private Label BestSellerlbl;
         private Label Recently_added_lbl;
         private FlowLayoutPanel Recently_Added_fpanel;
+        private Button Favorites_Btn;
+        private Button MenuCatalog_btn;
+        private Button DinnerSuggestion_btn;
     }
 }

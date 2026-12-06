@@ -6,7 +6,7 @@ namespace Cafeteria_Dashboard
         {
             InitializeComponent();
 
-            greet.Text = "Welcome " + username+"!";
+            greet.Text = "Welcome " + username + "!";
 
         }
 
@@ -85,6 +85,21 @@ namespace Cafeteria_Dashboard
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void Favorites_Btn_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void MenuCatalog_btn_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void DinnerSuggestion_btn_Click(object sender, EventArgs e)
         {
 
         }
