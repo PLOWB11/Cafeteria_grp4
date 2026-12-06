@@ -22,7 +22,7 @@ namespace Cafeteria_Dashboard
 
         private void FavoritesForm_Load(object sender, EventArgs e)
         {
-            //CreateFoodCard("titing barako", Image.FromFile(@"D:\Images\Coffee1.png"));
+            CreateFoodCard("titing barako", Image.FromFile(@"D:\Images\Coffee1.png"));
 
             //CreateFoodCard("kopiko", Image.FromFile(@"C:\Images\Coffee2.png"));
             //ASDFSAFSADFASDASDSAD
