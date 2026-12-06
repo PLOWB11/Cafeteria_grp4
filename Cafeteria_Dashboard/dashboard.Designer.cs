@@ -48,6 +48,10 @@
             SearchbarTxtbox = new TextBox();
             panel3 = new Panel();
             Dashboardpanel_rightside = new Panel();
+            Featured_Menu_Fpanel = new FlowLayoutPanel();
+            BestSellerlbl = new Label();
+            Recently_added_lbl = new Label();
+            Recently_Added_fpanel = new FlowLayoutPanel();
             Dashboardpanel_leftside.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)ds_icon).BeginInit();
             ((System.ComponentModel.ISupportInitialize)menu_icon).BeginInit();
@@ -81,7 +85,7 @@
             Dashboardpanel_leftside.Controls.Add(greet);
             Dashboardpanel_leftside.Location = new Point(4, 57);
             Dashboardpanel_leftside.Name = "Dashboardpanel_leftside";
-            Dashboardpanel_leftside.Size = new Size(341, 851);
+            Dashboardpanel_leftside.Size = new Size(341, 884);
             Dashboardpanel_leftside.TabIndex = 1;
             Dashboardpanel_leftside.Paint += panel1_Paint;
             // 
@@ -277,12 +281,52 @@
             Dashboardpanel_rightside.Size = new Size(1827, 608);
             Dashboardpanel_rightside.TabIndex = 8;
             // 
+            // Featured_Menu_Fpanel
+            // 
+            Featured_Menu_Fpanel.BackColor = Color.Maroon;
+            Featured_Menu_Fpanel.Location = new Point(354, 213);
+            Featured_Menu_Fpanel.Name = "Featured_Menu_Fpanel";
+            Featured_Menu_Fpanel.Size = new Size(1103, 300);
+            Featured_Menu_Fpanel.TabIndex = 9;
+            // 
+            // BestSellerlbl
+            // 
+            BestSellerlbl.AutoSize = true;
+            BestSellerlbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            BestSellerlbl.Location = new Point(357, 182);
+            BestSellerlbl.Name = "BestSellerlbl";
+            BestSellerlbl.Size = new Size(112, 28);
+            BestSellerlbl.TabIndex = 10;
+            BestSellerlbl.Text = "Best Seller";
+            // 
+            // Recently_added_lbl
+            // 
+            Recently_added_lbl.AutoSize = true;
+            Recently_added_lbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            Recently_added_lbl.Location = new Point(357, 552);
+            Recently_added_lbl.Name = "Recently_added_lbl";
+            Recently_added_lbl.Size = new Size(161, 28);
+            Recently_added_lbl.TabIndex = 11;
+            Recently_added_lbl.Text = "Recently Added";
+            // 
+            // Recently_Added_fpanel
+            // 
+            Recently_Added_fpanel.BackColor = Color.Maroon;
+            Recently_Added_fpanel.Location = new Point(354, 583);
+            Recently_Added_fpanel.Name = "Recently_Added_fpanel";
+            Recently_Added_fpanel.Size = new Size(1103, 300);
+            Recently_Added_fpanel.TabIndex = 12;
+            // 
             // dashboard
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Snow;
-            ClientSize = new Size(1827, 851);
+            ClientSize = new Size(1827, 884);
+            Controls.Add(Recently_Added_fpanel);
+            Controls.Add(Recently_added_lbl);
+            Controls.Add(BestSellerlbl);
+            Controls.Add(Featured_Menu_Fpanel);
             Controls.Add(Dashboardpanel_rightside);
             Controls.Add(panel3);
             Controls.Add(panel2);
@@ -305,6 +349,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel3.ResumeLayout(false);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -329,5 +374,9 @@
         private PictureBox favorites_icon;
         private PictureBox menu_icon;
         private PictureBox ds_icon;
+        private FlowLayoutPanel Featured_Menu_Fpanel;
+        private Label BestSellerlbl;
+        private Label Recently_added_lbl;
+        private FlowLayoutPanel Recently_Added_fpanel;
     }
 }
