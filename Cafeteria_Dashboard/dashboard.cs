@@ -7,6 +7,9 @@ namespace Cafeteria_Dashboard
             InitializeComponent();
 
             greet.Text = "Welcome " + username + "!";
+            favorites_icon.Click += Favoritelbl_Click;
+            menu_icon.Click += label2_Click_1;
+            ds_icon.Click += ds_icon_Click; 
 
         }
 
@@ -95,7 +98,7 @@ namespace Cafeteria_Dashboard
         {
             Menu_CatalogForm menuForm = new Menu_CatalogForm();
             menuForm.Show();
-            this.Close();
+            this.Hide();
 
         }
 
@@ -103,14 +106,29 @@ namespace Cafeteria_Dashboard
         {
             FavoritesForm favoritesForm = new FavoritesForm();
             favoritesForm.Show();
-            this.Close();
+            this.Hide();
         }
 
         private void DinnerSuggestionlbl_Click(object sender, EventArgs e)
         {
             DinnerSuggestionForm dinnerSuggestionForm = new DinnerSuggestionForm();
             dinnerSuggestionForm.Show();
-            this.Close();
+            this.Hide();
+        }
+
+        private void favorites_icon_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menu_icon_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ds_icon_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

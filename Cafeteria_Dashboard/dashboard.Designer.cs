@@ -98,6 +98,7 @@
             ds_icon.SizeMode = PictureBoxSizeMode.Zoom;
             ds_icon.TabIndex = 7;
             ds_icon.TabStop = false;
+            ds_icon.Click += ds_icon_Click;
             // 
             // menu_icon
             // 
@@ -108,6 +109,7 @@
             menu_icon.SizeMode = PictureBoxSizeMode.Zoom;
             menu_icon.TabIndex = 6;
             menu_icon.TabStop = false;
+            menu_icon.Click += menu_icon_Click;
             // 
             // favorites_icon
             // 
@@ -118,6 +120,7 @@
             favorites_icon.SizeMode = PictureBoxSizeMode.Zoom;
             favorites_icon.TabIndex = 5;
             favorites_icon.TabStop = false;
+            favorites_icon.Click += favorites_icon_Click;
             // 
             // DinnerSuggestionlbl
             // 
