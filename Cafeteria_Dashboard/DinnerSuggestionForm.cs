@@ -22,7 +22,6 @@ namespace Cafeteria_Dashboard
 
         private void Minimizedlbl2_Click(object sender, EventArgs e)
         {
-
         }
 
         private void label2_Click(object sender, EventArgs e)
@@ -46,7 +45,7 @@ namespace Cafeteria_Dashboard
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
-            this.WindowState = FormWindowState.Minimized;
+            
         }
     }
 }

@@ -89,19 +89,28 @@ namespace Cafeteria_Dashboard
 
         }
 
-        private void Favorites_Btn_Click(object sender, EventArgs e)
+
+
+        private void label2_Click_1(object sender, EventArgs e)
         {
+            Menu_CatalogForm menuForm = new Menu_CatalogForm();
+            menuForm.Show();
+            this.Close();
 
         }
 
-        private void MenuCatalog_btn_Click(object sender, EventArgs e)
+        private void Favoritelbl_Click(object sender, EventArgs e)
         {
-
+            FavoritesForm favoritesForm = new FavoritesForm();
+            favoritesForm.Show();
+            this.Close();
         }
 
-        private void DinnerSuggestion_btn_Click(object sender, EventArgs e)
+        private void DinnerSuggestionlbl_Click(object sender, EventArgs e)
         {
-
+            DinnerSuggestionForm dinnerSuggestionForm = new DinnerSuggestionForm();
+            dinnerSuggestionForm.Show();
+            this.Close();
         }
     }
 }

@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
-            label2 = new Label();
-            label1 = new Label();
+            CloseBtn = new Label();
+            Maximizedbtn = new Label();
             Minimizedlbl2 = new Label();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -38,47 +38,47 @@
             // panel1
             // 
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            panel1.Controls.Add(label2);
-            panel1.Controls.Add(label1);
+            panel1.Controls.Add(CloseBtn);
+            panel1.Controls.Add(Maximizedbtn);
             panel1.Controls.Add(Minimizedlbl2);
             panel1.Location = new Point(3, 3);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1812, 43);
+            panel1.Size = new Size(889, 43);
             panel1.TabIndex = 0;
             panel1.Paint += panel1_Paint;
             // 
-            // label2
+            // CloseBtn
             // 
-            label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F);
-            label2.ForeColor = Color.White;
-            label2.Location = new Point(1782, 7);
-            label2.Name = "label2";
-            label2.Size = new Size(24, 28);
-            label2.TabIndex = 3;
-            label2.Text = "X";
-            label2.Click += label2_Click;
+            CloseBtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            CloseBtn.AutoSize = true;
+            CloseBtn.Font = new Font("Segoe UI", 12F);
+            CloseBtn.ForeColor = Color.White;
+            CloseBtn.Location = new Point(859, 7);
+            CloseBtn.Name = "CloseBtn";
+            CloseBtn.Size = new Size(24, 28);
+            CloseBtn.TabIndex = 3;
+            CloseBtn.Text = "X";
+            CloseBtn.Click += label2_Click;
             // 
-            // label1
+            // Maximizedbtn
             // 
-            label1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 12F);
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(1758, 7);
-            label1.Name = "label1";
-            label1.Size = new Size(24, 28);
-            label1.TabIndex = 2;
-            label1.Text = "□";
-            label1.Click += label1_Click;
+            Maximizedbtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Maximizedbtn.AutoSize = true;
+            Maximizedbtn.Font = new Font("Segoe UI", 12F);
+            Maximizedbtn.ForeColor = Color.White;
+            Maximizedbtn.Location = new Point(835, 7);
+            Maximizedbtn.Name = "Maximizedbtn";
+            Maximizedbtn.Size = new Size(24, 28);
+            Maximizedbtn.TabIndex = 2;
+            Maximizedbtn.Text = "□";
+            Maximizedbtn.Click += label1_Click;
             // 
             // Minimizedlbl2
             // 
             Minimizedlbl2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Minimizedlbl2.AutoSize = true;
             Minimizedlbl2.ForeColor = Color.White;
-            Minimizedlbl2.Location = new Point(1725, 7);
+            Minimizedlbl2.Location = new Point(802, 7);
             Minimizedlbl2.Name = "Minimizedlbl2";
             Minimizedlbl2.Size = new Size(27, 20);
             Minimizedlbl2.TabIndex = 1;
@@ -90,7 +90,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Goldenrod;
-            ClientSize = new Size(1827, 851);
+            ClientSize = new Size(904, 851);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
             Name = "DinnerSuggestionForm";
@@ -106,7 +106,7 @@
 
         private Panel panel1;
         private Label Minimizedlbl2;
-        private Label label1;
-        private Label label2;
+        private Label Maximizedbtn;
+        private Label CloseBtn;
     }
 }
