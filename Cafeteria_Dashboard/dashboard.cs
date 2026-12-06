@@ -1,8 +1,8 @@
 namespace Cafeteria_Dashboard
 {
-    public partial class Form1 : Form
+    public partial class dashboard : Form
     {
-        public Form1(string username)
+        public dashboard(string username)
         {
             InitializeComponent();
 

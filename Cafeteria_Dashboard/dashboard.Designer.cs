@@ -1,6 +1,6 @@
 ﻿namespace Cafeteria_Dashboard
 {
-    partial class Form1
+    partial class dashboard
     {
         /// <summary>
         ///  Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(dashboard));
             label1 = new Label();
             Dashboardpanel_leftside = new Panel();
             ds_icon = new PictureBox();
