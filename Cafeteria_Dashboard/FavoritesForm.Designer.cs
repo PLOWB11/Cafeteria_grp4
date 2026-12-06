@@ -28,12 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "FavoritesForm";
+            flowFavorites = new FlowLayoutPanel();
+            SuspendLayout();
+            // 
+            // flowFavorites
+            // 
+            flowFavorites.Dock = DockStyle.Fill;
+            flowFavorites.Location = new Point(0, 0);
+            flowFavorites.Name = "flowFavorites";
+            flowFavorites.Size = new Size(1365, 698);
+            flowFavorites.TabIndex = 0;
+            flowFavorites.Paint += flowFavorites_Paint;
+            // 
+            // FavoritesForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1365, 698);
+            Controls.Add(flowFavorites);
+            Name = "FavoritesForm";
+            Text = "FavoritesForm";
+            Load += FavoritesForm_Load;
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private FlowLayoutPanel flowFavorites;
     }
 }

@@ -16,7 +16,8 @@ namespace Cafeteria_Dashboard
             {
                 if (usernameForm.ShowDialog() == DialogResult.OK)
                 {
-                    Application.Run(new dashboard(usernameForm.EnteredUsername));
+                    // Application.Run(new Form1(usernameForm.EnteredUsername));
+                    Application.Run(new FavoritesForm());
                 }
             }
             //Application.Run(new Form1());
