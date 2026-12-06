@@ -95,7 +95,7 @@
             Dashboardpanel_leftside.Controls.Add(greet);
             Dashboardpanel_leftside.Location = new Point(4, 57);
             Dashboardpanel_leftside.Name = "Dashboardpanel_leftside";
-            Dashboardpanel_leftside.Size = new Size(341, 0);
+            Dashboardpanel_leftside.Size = new Size(341, 851);
             Dashboardpanel_leftside.TabIndex = 1;
             Dashboardpanel_leftside.Paint += panel1_Paint;
             // 
@@ -195,7 +195,7 @@
             panel2.Controls.Add(label1);
             panel2.Location = new Point(4, 5);
             panel2.Name = "panel2";
-            panel2.Size = new Size(0, 38);
+            panel2.Size = new Size(1827, 38);
             panel2.TabIndex = 4;
             panel2.Paint += panel2_Paint;
             // 
@@ -205,7 +205,7 @@
             Close_lbl.AutoSize = true;
             Close_lbl.Font = new Font("Segoe UI", 12F);
             Close_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Close_lbl.Location = new Point(-28, 4);
+            Close_lbl.Location = new Point(1799, 4);
             Close_lbl.Name = "Close_lbl";
             Close_lbl.Size = new Size(21, 28);
             Close_lbl.TabIndex = 6;
@@ -218,7 +218,7 @@
             Maximized_lbl.AutoSize = true;
             Maximized_lbl.Font = new Font("Segoe UI", 12F);
             Maximized_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Maximized_lbl.Location = new Point(-58, 4);
+            Maximized_lbl.Location = new Point(1769, 4);
             Maximized_lbl.Name = "Maximized_lbl";
             Maximized_lbl.Size = new Size(24, 28);
             Maximized_lbl.TabIndex = 5;
@@ -231,7 +231,7 @@
             Minimized_lbl.AutoSize = true;
             Minimized_lbl.Font = new Font("Segoe UI", 9F);
             Minimized_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Minimized_lbl.Location = new Point(-91, 11);
+            Minimized_lbl.Location = new Point(1736, 11);
             Minimized_lbl.Name = "Minimized_lbl";
             Minimized_lbl.Size = new Size(27, 20);
             Minimized_lbl.TabIndex = 1;
@@ -343,7 +343,7 @@
             Dashboardpanel_rightside.BackColor = Color.Maroon;
             Dashboardpanel_rightside.Location = new Point(1477, 119);
             Dashboardpanel_rightside.Name = "Dashboardpanel_rightside";
-            Dashboardpanel_rightside.Size = new Size(0, 608);
+            Dashboardpanel_rightside.Size = new Size(1827, 608);
             Dashboardpanel_rightside.TabIndex = 8;
             // 
             // panel6
@@ -406,7 +406,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Snow;
-            ClientSize = new Size(0, 0);
+            ClientSize = new Size(1827, 851);
             Controls.Add(panel6);
             Controls.Add(Dashboardpanel_rightside);
             Controls.Add(panel4);

@@ -1,3 +1,5 @@
+using Microsoft.VisualBasic.ApplicationServices;
+
 namespace Cafeteria_Dashboard
 {
     internal static class Program
@@ -17,7 +19,8 @@ namespace Cafeteria_Dashboard
                 if (usernameForm.ShowDialog() == DialogResult.OK)
                 {
                     Application.Run(new Menu_CatalogForm());
-                   // Application.Run(new FavoritesForm());
+                    //Application.Run(new dashboard(usernameForm.EnteredUsername));
+                    // Application.Run(new FavoritesForm());
 
                 }
             }
