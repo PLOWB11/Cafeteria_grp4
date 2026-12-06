@@ -166,9 +166,9 @@
             greet.ForeColor = SystemColors.ButtonHighlight;
             greet.Location = new Point(9, 13);
             greet.Name = "greet";
-            greet.Size = new Size(81, 35);
+            greet.Size = new Size(68, 35);
             greet.TabIndex = 1;
-            greet.Text = "label2";
+            greet.Text = "label";
             greet.Click += greet_Click;
             // 
             // label5
@@ -295,6 +295,7 @@
             Featured_Menu_Fpanel.Size = new Size(1103, 324);
             Featured_Menu_Fpanel.TabIndex = 9;
             Featured_Menu_Fpanel.Paint += Featured_Menu_Fpanel_Paint;
+            Featured_Menu_Fpanel.MouseHover += Featured_Menu_Fpanel_MouseHover;
             // 
             // BestSellerlbl
             // 

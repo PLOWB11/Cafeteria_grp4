@@ -79,7 +79,7 @@ namespace Cafeteria_Dashboard
 
         private void flowLayoutPanel1_Paint_1(object sender, PaintEventArgs e)
         {
-           
+
         }
 
         private void panel3_Paint(object sender, PaintEventArgs e)
@@ -140,5 +140,12 @@ namespace Cafeteria_Dashboard
         {
 
         }
+
+        private void Featured_Menu_Fpanel_MouseHover(object sender, EventArgs e)
+        {
+
+        }
+
+        
     }
 }
