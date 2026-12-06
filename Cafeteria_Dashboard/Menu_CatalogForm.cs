@@ -13,6 +13,7 @@ namespace Cafeteria_Dashboard
         public Menu_CatalogForm()
         {
             InitializeComponent();
+            this.WindowState = FormWindowState.Maximized;
         }
 
         private void Menu_CatalogForm_Load(object sender, EventArgs e)
@@ -22,17 +23,26 @@ namespace Cafeteria_Dashboard
 
         private void Minimizedlbl3_Click(object sender, EventArgs e)
         {
-
+            this.WindowState = FormWindowState.Minimized;
         }
 
         private void Maximizedlbl3_Click(object sender, EventArgs e)
         {
+            if (this.WindowState == FormWindowState.Maximized)
+            {
+                this.WindowState = FormWindowState.Normal;
 
+            }
+            else
+            {
+                this.WindowState = FormWindowState.Maximized;
+
+            }
         }
 
         private void Closelbl3_Click(object sender, EventArgs e)
         {
-
+            this.Close();
         }
     }
 }

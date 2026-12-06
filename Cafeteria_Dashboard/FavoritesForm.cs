@@ -13,6 +13,7 @@ namespace Cafeteria_Dashboard
         public FavoritesForm()
         {
             InitializeComponent();
+            this.WindowState = FormWindowState.Maximized;
         }
 
         private void flowFavorites_Paint(object sender, PaintEventArgs e)
@@ -22,13 +23,15 @@ namespace Cafeteria_Dashboard
 
         private void FavoritesForm_Load(object sender, EventArgs e)
         {
-            CreateFoodCard("titing barako", Image.FromFile(@"D:\Images\Coffee1.png"));
+            CreateFoodCard("titing barako", Image.FromFile(@"D:\Images\Coffee2.jpg"));
 
-            //CreateFoodCard("kopiko", Image.FromFile(@"C:\Images\Coffee2.png"));
+            CreateFoodCard("BUtas", Image.FromFile(@"D:\Images\Bagels.jpg"));
+            CreateFoodCard("BAcon And Eggs", Image.FromFile(@"D:\Images\baconEggs.jpg"));
+
             //ASDFSAFSADFASDASDSAD
             //ASDASDASD
 
-         
+
         }
 
         private void CreateFoodCard(string foodName, Image foodImage)
