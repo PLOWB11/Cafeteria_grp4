@@ -47,7 +47,19 @@
             pictureBox1 = new PictureBox();
             SearchbarTxtbox = new TextBox();
             panel3 = new Panel();
+            panel4 = new Panel();
+            panel8 = new Panel();
+            panel7 = new Panel();
+            panel5 = new Panel();
+            panel1 = new Panel();
+            bestseller_lbl = new Label();
             Dashboardpanel_rightside = new Panel();
+            panel6 = new Panel();
+            panel12 = new Panel();
+            panel11 = new Panel();
+            panel10 = new Panel();
+            panel9 = new Panel();
+            Recentlyadded_lbl = new Label();
             Dashboardpanel_leftside.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)ds_icon).BeginInit();
             ((System.ComponentModel.ISupportInitialize)menu_icon).BeginInit();
@@ -56,6 +68,8 @@
             flowLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel3.SuspendLayout();
+            panel4.SuspendLayout();
+            panel6.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -81,7 +95,7 @@
             Dashboardpanel_leftside.Controls.Add(greet);
             Dashboardpanel_leftside.Location = new Point(4, 57);
             Dashboardpanel_leftside.Name = "Dashboardpanel_leftside";
-            Dashboardpanel_leftside.Size = new Size(341, 766);
+            Dashboardpanel_leftside.Size = new Size(341, 0);
             Dashboardpanel_leftside.TabIndex = 1;
             Dashboardpanel_leftside.Paint += panel1_Paint;
             // 
@@ -181,7 +195,7 @@
             panel2.Controls.Add(label1);
             panel2.Location = new Point(4, 5);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1818, 38);
+            panel2.Size = new Size(0, 38);
             panel2.TabIndex = 4;
             panel2.Paint += panel2_Paint;
             // 
@@ -191,7 +205,7 @@
             Close_lbl.AutoSize = true;
             Close_lbl.Font = new Font("Segoe UI", 12F);
             Close_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Close_lbl.Location = new Point(1790, 4);
+            Close_lbl.Location = new Point(-28, 4);
             Close_lbl.Name = "Close_lbl";
             Close_lbl.Size = new Size(21, 28);
             Close_lbl.TabIndex = 6;
@@ -204,7 +218,7 @@
             Maximized_lbl.AutoSize = true;
             Maximized_lbl.Font = new Font("Segoe UI", 12F);
             Maximized_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Maximized_lbl.Location = new Point(1760, 4);
+            Maximized_lbl.Location = new Point(-58, 4);
             Maximized_lbl.Name = "Maximized_lbl";
             Maximized_lbl.Size = new Size(24, 28);
             Maximized_lbl.TabIndex = 5;
@@ -217,7 +231,7 @@
             Minimized_lbl.AutoSize = true;
             Minimized_lbl.Font = new Font("Segoe UI", 9F);
             Minimized_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Minimized_lbl.Location = new Point(1727, 11);
+            Minimized_lbl.Location = new Point(-91, 11);
             Minimized_lbl.Name = "Minimized_lbl";
             Minimized_lbl.Size = new Size(27, 20);
             Minimized_lbl.TabIndex = 1;
@@ -268,22 +282,134 @@
             panel3.TabIndex = 6;
             panel3.Paint += panel3_Paint;
             // 
+            // panel4
+            // 
+            panel4.BackColor = Color.Silver;
+            panel4.Controls.Add(panel8);
+            panel4.Controls.Add(panel7);
+            panel4.Controls.Add(panel5);
+            panel4.Controls.Add(panel1);
+            panel4.Controls.Add(bestseller_lbl);
+            panel4.Location = new Point(357, 119);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(1114, 272);
+            panel4.TabIndex = 7;
+            // 
+            // panel8
+            // 
+            panel8.BackColor = Color.Gray;
+            panel8.Location = new Point(801, 47);
+            panel8.Name = "panel8";
+            panel8.Size = new Size(247, 212);
+            panel8.TabIndex = 2;
+            // 
+            // panel7
+            // 
+            panel7.BackColor = Color.Gray;
+            panel7.Location = new Point(538, 47);
+            panel7.Name = "panel7";
+            panel7.Size = new Size(247, 212);
+            panel7.TabIndex = 2;
+            // 
+            // panel5
+            // 
+            panel5.BackColor = Color.Gray;
+            panel5.Location = new Point(278, 47);
+            panel5.Name = "panel5";
+            panel5.Size = new Size(247, 212);
+            panel5.TabIndex = 2;
+            // 
+            // panel1
+            // 
+            panel1.BackColor = Color.DimGray;
+            panel1.Location = new Point(17, 47);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(247, 212);
+            panel1.TabIndex = 1;
+            // 
+            // bestseller_lbl
+            // 
+            bestseller_lbl.AutoSize = true;
+            bestseller_lbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            bestseller_lbl.Location = new Point(3, 11);
+            bestseller_lbl.Name = "bestseller_lbl";
+            bestseller_lbl.Size = new Size(112, 28);
+            bestseller_lbl.TabIndex = 0;
+            bestseller_lbl.Text = "Best Seller";
+            // 
             // Dashboardpanel_rightside
             // 
             Dashboardpanel_rightside.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             Dashboardpanel_rightside.BackColor = Color.Maroon;
             Dashboardpanel_rightside.Location = new Point(1477, 119);
             Dashboardpanel_rightside.Name = "Dashboardpanel_rightside";
-            Dashboardpanel_rightside.Size = new Size(342, 608);
+            Dashboardpanel_rightside.Size = new Size(0, 608);
             Dashboardpanel_rightside.TabIndex = 8;
+            // 
+            // panel6
+            // 
+            panel6.BackColor = Color.RosyBrown;
+            panel6.Controls.Add(panel12);
+            panel6.Controls.Add(panel11);
+            panel6.Controls.Add(panel10);
+            panel6.Controls.Add(panel9);
+            panel6.Controls.Add(Recentlyadded_lbl);
+            panel6.Location = new Point(357, 406);
+            panel6.Name = "panel6";
+            panel6.Size = new Size(1114, 281);
+            panel6.TabIndex = 9;
+            // 
+            // panel12
+            // 
+            panel12.BackColor = Color.DimGray;
+            panel12.Location = new Point(801, 46);
+            panel12.Name = "panel12";
+            panel12.Size = new Size(247, 212);
+            panel12.TabIndex = 5;
+            // 
+            // panel11
+            // 
+            panel11.BackColor = Color.DimGray;
+            panel11.Location = new Point(538, 46);
+            panel11.Name = "panel11";
+            panel11.Size = new Size(247, 212);
+            panel11.TabIndex = 4;
+            // 
+            // panel10
+            // 
+            panel10.BackColor = Color.DimGray;
+            panel10.Location = new Point(278, 46);
+            panel10.Name = "panel10";
+            panel10.Size = new Size(247, 212);
+            panel10.TabIndex = 3;
+            // 
+            // panel9
+            // 
+            panel9.BackColor = Color.DimGray;
+            panel9.Location = new Point(17, 46);
+            panel9.Name = "panel9";
+            panel9.Size = new Size(247, 212);
+            panel9.TabIndex = 2;
+            // 
+            // Recentlyadded_lbl
+            // 
+            Recentlyadded_lbl.AutoSize = true;
+            Recentlyadded_lbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            Recentlyadded_lbl.Location = new Point(3, 4);
+            Recentlyadded_lbl.Name = "Recentlyadded_lbl";
+            Recentlyadded_lbl.Size = new Size(161, 28);
+            Recentlyadded_lbl.TabIndex = 0;
+            Recentlyadded_lbl.Text = "Recently Added";
             // 
             // dashboard
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Snow;
-            ClientSize = new Size(1827, 851);
+            ClientSize = new Size(0, 0);
+            Controls.Add(panel6);
             Controls.Add(Dashboardpanel_rightside);
+            Controls.Add(panel4);
             Controls.Add(panel3);
             Controls.Add(panel2);
             Controls.Add(Dashboardpanel_leftside);
@@ -304,6 +430,10 @@
             flowLayoutPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel3.ResumeLayout(false);
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
+            panel6.ResumeLayout(false);
+            panel6.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -322,12 +452,24 @@
         private PictureBox pictureBox1;
         private TextBox SearchbarTxtbox;
         private Panel panel3;
+        private Panel panel4;
+        private Label bestseller_lbl;
         private Panel Dashboardpanel_rightside;
+        private Panel panel6;
         private Label Favoritelbl;
         private Label DinnerSuggestionlbl;
         private Label label2;
         private PictureBox favorites_icon;
         private PictureBox menu_icon;
         private PictureBox ds_icon;
+        private Panel panel1;
+        private Panel panel8;
+        private Panel panel7;
+        private Panel panel5;
+        private Label Recentlyadded_lbl;
+        private Panel panel12;
+        private Panel panel11;
+        private Panel panel10;
+        private Panel panel9;
     }
 }
