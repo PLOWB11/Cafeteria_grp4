@@ -10,9 +10,16 @@ namespace Cafeteria_Dashboard
 {
     public partial class DinnerSuggestionForm : Form
     {
-        public DinnerSuggestionForm()
+        private readonly dashboard? dashboardForm;
+
+        public DinnerSuggestionForm() : this(null)
+        {
+        }
+
+        public DinnerSuggestionForm(dashboard? dashboardForm)
         {
             InitializeComponent();
+            this.dashboardForm = dashboardForm;
         }
 
         private void DinnerSuggestionForm_Load(object sender, EventArgs e)
@@ -22,11 +29,28 @@ namespace Cafeteria_Dashboard
 
         private void Minimizedlbl2_Click(object sender, EventArgs e)
         {
+            this.WindowState = FormWindowState.Minimized;
         }
 
         private void label2_Click(object sender, EventArgs e)
         {
-            this.Close();
+            ReturnToDashboard();
+        }
+
+        private void backButton_Click(object sender, EventArgs e)
+        {
+            ReturnToDashboard();
+        }
+
+        private void ReturnToDashboard()
+        {
+            if (dashboardForm != null)
+            {
+                dashboardForm.Show();
+                dashboardForm.Activate();
+            }
+
+            Close();
         }
 
         private void label1_Click(object sender, EventArgs e)

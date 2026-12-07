@@ -28,37 +28,140 @@
         /// </summary>
         private void InitializeComponent()
         {
+            navigationPanel = new Panel();
+            backButton = new Button();
+            titleLabel = new Label();
             flowFavorites = new FlowLayoutPanel();
+            favoriteCardPanel = new Panel();
+            favoriteNameLabel = new Label();
+            favoriteHeartLabel = new Label();
+            favoriteDescriptionLabel = new Label();
+            navigationPanel.SuspendLayout();
+            flowFavorites.SuspendLayout();
+            favoriteCardPanel.SuspendLayout();
             SuspendLayout();
+            // 
+            // navigationPanel
+            // 
+            navigationPanel.BackColor = Color.Maroon;
+            navigationPanel.Controls.Add(backButton);
+            navigationPanel.Controls.Add(titleLabel);
+            navigationPanel.Dock = DockStyle.Top;
+            navigationPanel.Location = new Point(0, 0);
+            navigationPanel.Name = "navigationPanel";
+            navigationPanel.Size = new Size(1200, 64);
+            navigationPanel.TabIndex = 0;
+            // 
+            // backButton
+            // 
+            backButton.BackColor = Color.White;
+            backButton.FlatStyle = FlatStyle.Flat;
+            backButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            backButton.ForeColor = Color.Maroon;
+            backButton.Location = new Point(20, 16);
+            backButton.Name = "backButton";
+            backButton.Size = new Size(86, 32);
+            backButton.TabIndex = 0;
+            backButton.Text = "Back";
+            backButton.UseVisualStyleBackColor = false;
+            backButton.Click += backButton_Click;
+            // 
+            // titleLabel
+            // 
+            titleLabel.AutoSize = true;
+            titleLabel.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            titleLabel.ForeColor = Color.White;
+            titleLabel.Location = new Point(126, 16);
+            titleLabel.Name = "titleLabel";
+            titleLabel.Size = new Size(194, 30);
+            titleLabel.TabIndex = 1;
+            titleLabel.Text = "YOUR FAVORITES";
             // 
             // flowFavorites
             // 
-            flowFavorites.AutoSize = true;
-            flowFavorites.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            flowFavorites.AutoScroll = true;
+            flowFavorites.BackColor = Color.FromArgb(248, 246, 240);
+            flowFavorites.Controls.Add(favoriteCardPanel);
             flowFavorites.Dock = DockStyle.Fill;
-            flowFavorites.Location = new Point(0, 0);
+            flowFavorites.Location = new Point(0, 64);
             flowFavorites.Name = "flowFavorites";
-            flowFavorites.Size = new Size(1583, 481);
-            flowFavorites.TabIndex = 0;
-            flowFavorites.Paint += flowFavorites_Paint;
+            flowFavorites.Padding = new Padding(24);
+            flowFavorites.Size = new Size(1200, 636);
+            flowFavorites.TabIndex = 1;
+            flowFavorites.WrapContents = true;
+            // 
+            // favoriteCardPanel
+            // 
+            favoriteCardPanel.BackColor = Color.White;
+            favoriteCardPanel.BorderStyle = BorderStyle.FixedSingle;
+            favoriteCardPanel.Controls.Add(favoriteDescriptionLabel);
+            favoriteCardPanel.Controls.Add(favoriteHeartLabel);
+            favoriteCardPanel.Controls.Add(favoriteNameLabel);
+            favoriteCardPanel.Margin = new Padding(12);
+            favoriteCardPanel.Name = "favoriteCardPanel";
+            favoriteCardPanel.Size = new Size(320, 150);
+            favoriteCardPanel.TabIndex = 0;
+            // 
+            // favoriteNameLabel
+            // 
+            favoriteNameLabel.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            favoriteNameLabel.ForeColor = Color.FromArgb(55, 35, 25);
+            favoriteNameLabel.Location = new Point(20, 32);
+            favoriteNameLabel.Name = "favoriteNameLabel";
+            favoriteNameLabel.Size = new Size(245, 40);
+            favoriteNameLabel.TabIndex = 0;
+            favoriteNameLabel.Text = "Chicken Adobo";
+            // 
+            // favoriteHeartLabel
+            // 
+            favoriteHeartLabel.AutoSize = true;
+            favoriteHeartLabel.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+            favoriteHeartLabel.ForeColor = Color.Maroon;
+            favoriteHeartLabel.Location = new Point(270, 18);
+            favoriteHeartLabel.Name = "favoriteHeartLabel";
+            favoriteHeartLabel.Size = new Size(34, 32);
+            favoriteHeartLabel.TabIndex = 1;
+            favoriteHeartLabel.Text = "♥";
+            // 
+            // favoriteDescriptionLabel
+            // 
+            favoriteDescriptionLabel.AutoSize = true;
+            favoriteDescriptionLabel.Font = new Font("Segoe UI", 10F);
+            favoriteDescriptionLabel.ForeColor = Color.DimGray;
+            favoriteDescriptionLabel.Location = new Point(20, 82);
+            favoriteDescriptionLabel.Name = "favoriteDescriptionLabel";
+            favoriteDescriptionLabel.Size = new Size(199, 19);
+            favoriteDescriptionLabel.TabIndex = 2;
+            favoriteDescriptionLabel.Text = "Added from the menu catalog";
             // 
             // FavoritesForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = true;
-            AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            ClientSize = new Size(1583, 481);
+            BackColor = Color.FromArgb(248, 246, 240);
+            ClientSize = new Size(1200, 700);
             Controls.Add(flowFavorites);
+            Controls.Add(navigationPanel);
             Name = "FavoritesForm";
-            Text = "FavoritesForm";
+            Text = "Favorites";
             Load += FavoritesForm_Load;
+            navigationPanel.ResumeLayout(false);
+            navigationPanel.PerformLayout();
+            flowFavorites.ResumeLayout(false);
+            favoriteCardPanel.ResumeLayout(false);
+            favoriteCardPanel.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
         private FlowLayoutPanel flowFavorites;
+        private Panel navigationPanel;
+        private Button backButton;
+        private Label titleLabel;
+        private Panel favoriteCardPanel;
+        private Label favoriteNameLabel;
+        private Label favoriteHeartLabel;
+        private Label favoriteDescriptionLabel;
     }
 }

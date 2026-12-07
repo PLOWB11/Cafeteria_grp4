@@ -10,10 +10,34 @@ namespace Cafeteria_Dashboard
 {
     public partial class FavoritesForm : Form
     {
-        public FavoritesForm()
+        private static readonly List<string> favoriteItems = new();
+        private readonly dashboard? dashboardForm;
+
+        public FavoritesForm() : this(null)
+        {
+        }
+
+        public FavoritesForm(dashboard? dashboardForm, string? selectedMenuItem = null)
         {
             InitializeComponent();
-            this.WindowState = FormWindowState.Maximized;
+            this.dashboardForm = dashboardForm;
+            WindowState = FormWindowState.Maximized;
+
+            if (!string.IsNullOrWhiteSpace(selectedMenuItem) && !favoriteItems.Contains(selectedMenuItem))
+            {
+                favoriteItems.Add(selectedMenuItem);
+            }
+        }
+
+        private void backButton_Click(object sender, EventArgs e)
+        {
+            if (dashboardForm != null)
+            {
+                dashboardForm.Show();
+                dashboardForm.Activate();
+            }
+
+            Close();
         }
 
         private void flowFavorites_Paint(object sender, PaintEventArgs e)
@@ -23,62 +47,61 @@ namespace Cafeteria_Dashboard
 
         private void FavoritesForm_Load(object sender, EventArgs e)
         {
-            CreateFoodCard("titing barako", Image.FromFile(@"D:\Images\Coffee2.jpg"));
+            if (favoriteItems.Count == 0)
+            {
+                favoriteCardPanel.Visible = false;
+                favoriteDescriptionLabel.Text = "Choose a menu item from the catalog to add it here.";
+                favoriteDescriptionLabel.Visible = true;
+                flowFavorites.Controls.Add(favoriteDescriptionLabel);
+                return;
+            }
 
-            CreateFoodCard("BUtas", Image.FromFile(@"D:\Images\Bagels.jpg"));
-            CreateFoodCard("BAcon And Eggs", Image.FromFile(@"D:\Images\baconEggs.jpg"));
+            favoriteNameLabel.Text = favoriteItems[0];
+            favoriteDescriptionLabel.Text = "Added from the menu catalog";
 
-            //ASDFSAFSADFASDASDSAD
-            //ASDASDASD
-
-
+            for (int i = 1; i < favoriteItems.Count; i++)
+            {
+                flowFavorites.Controls.Add(CreateFavoriteCard(favoriteItems[i]));
+            }
         }
 
-            private void CreateFoodCard(string foodName, Image foodImage)
+        private Panel CreateFavoriteCard(string menuName)
+        {
+            var card = new Panel
             {
-                // Main card
-                Panel card = new Panel();
+                BackColor = Color.White,
+                BorderStyle = BorderStyle.FixedSingle,
+                Margin = new Padding(12),
+                Size = new Size(320, 150)
+            };
 
-                card.Width = 220;
-                card.Height = 250;
-                card.Margin = new Padding(10);
-                card.BackColor = Color.White;
-                card.BorderStyle = BorderStyle.FixedSingle;
+            card.Controls.Add(new Label
+            {
+                Text = menuName,
+                Location = new Point(20, 32),
+                Size = new Size(245, 40),
+                Font = new Font("Segoe UI", 16, FontStyle.Bold),
+                ForeColor = Color.FromArgb(55, 35, 25)
+            });
+            card.Controls.Add(new Label
+            {
+                Text = "♥",
+                Location = new Point(270, 18),
+                AutoSize = true,
+                ForeColor = Color.Maroon,
+                Font = new Font("Segoe UI", 18, FontStyle.Bold)
+            });
+            card.Controls.Add(new Label
+            {
+                Text = "Added from the menu catalog",
+                Location = new Point(20, 82),
+                AutoSize = true,
+                Font = new Font("Segoe UI", 10),
+                ForeColor = Color.DimGray
+            });
 
-                // Food image
-                PictureBox picture = new PictureBox();
-
-                picture.Width = 200;
-                picture.Height = 160;
-                picture.Location = new Point(10, 10);
-                picture.SizeMode = PictureBoxSizeMode.Zoom;
-                picture.Image = foodImage;
-
-                // Food name
-                Label name = new Label();
-
-                name.Text = foodName;
-                name.Location = new Point(10, 180);
-                name.AutoSize = true;
-                name.Font = new Font("Arial", 12, FontStyle.Bold);
-
-                // Favorite button
-                Button heart = new Button();
-
-                heart.Text = "♥";
-                heart.Location = new Point(170, 175);
-                heart.Size = new Size(35, 35);
-                heart.FlatStyle = FlatStyle.Flat;
-                heart.ForeColor = Color.Red;
-
-                // Add controls to Panel
-                card.Controls.Add(picture);
-                card.Controls.Add(name);
-                card.Controls.Add(heart);
-
-                // Add Panel to FlowLayoutPanel
-                flowFavorites.Controls.Add(card);
-            }
+            return card;
+        }
 
     }
 }

@@ -96,7 +96,7 @@ namespace Cafeteria_Dashboard
 
         private void label2_Click_1(object sender, EventArgs e)
         {
-            Menu_CatalogForm menuForm = new Menu_CatalogForm();
+            Menu_CatalogForm menuForm = new Menu_CatalogForm(this);
             menuForm.Show();
             this.Hide();
 
@@ -104,14 +104,14 @@ namespace Cafeteria_Dashboard
 
         private void Favoritelbl_Click(object sender, EventArgs e)
         {
-            FavoritesForm favoritesForm = new FavoritesForm();
+            FavoritesForm favoritesForm = new FavoritesForm(this);
             favoritesForm.Show();
             this.Hide();
         }
 
         private void DinnerSuggestionlbl_Click(object sender, EventArgs e)
         {
-            DinnerSuggestionForm dinnerSuggestionForm = new DinnerSuggestionForm();
+            DinnerSuggestionForm dinnerSuggestionForm = new DinnerSuggestionForm(this);
             dinnerSuggestionForm.Show();
             this.Hide();
         }
