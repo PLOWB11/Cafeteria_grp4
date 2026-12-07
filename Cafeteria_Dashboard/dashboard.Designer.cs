@@ -207,7 +207,7 @@
             Close_lbl.ForeColor = Color.White;
             Close_lbl.Location = new Point(1799, 4);
             Close_lbl.Name = "Close_lbl";
-            Close_lbl.Size = new Size(21, 28);
+            Close_lbl.Size = new Size(24, 28);
             Close_lbl.TabIndex = 6;
             Close_lbl.Text = "X";
             Close_lbl.Click += label4_Click;
@@ -235,7 +235,7 @@
             Minimized_lbl.ForeColor = Color.White;
             Minimized_lbl.Location = new Point(1736, 11);
             Minimized_lbl.Name = "Minimized_lbl";
-            Minimized_lbl.Size = new Size(27, 20);
+            Minimized_lbl.Size = new Size(36, 28);
             Minimized_lbl.TabIndex = 1;
             Minimized_lbl.Text = "___";
             Minimized_lbl.Click += label2_Click;
@@ -307,7 +307,7 @@
             // 
             BestSellerlbl.AutoSize = true;
             BestSellerlbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            BestSellerlbl.Location = new Point(357, 182);
+            BestSellerlbl.Location = new Point(356, 182);
             BestSellerlbl.Name = "BestSellerlbl";
             BestSellerlbl.Size = new Size(112, 28);
             BestSellerlbl.TabIndex = 10;
