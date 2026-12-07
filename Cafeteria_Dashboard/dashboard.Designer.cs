@@ -102,7 +102,7 @@ namespace Cafeteria_Dashboard
             Dashboardpanel_leftside.Location = new Point(6, 38);
             Dashboardpanel_leftside.Margin = new Padding(3, 2, 3, 2);
             Dashboardpanel_leftside.Name = "Dashboardpanel_leftside";
-            Dashboardpanel_leftside.Size = new Size(298, 656);
+            Dashboardpanel_leftside.Size = new Size(298, 755);
             Dashboardpanel_leftside.TabIndex = 1;
             Dashboardpanel_leftside.Paint += panel1_Paint;
             // 
@@ -325,7 +325,7 @@ namespace Cafeteria_Dashboard
             Featured_Menu_Fpanel.Location = new Point(310, 160);
             Featured_Menu_Fpanel.Margin = new Padding(3, 2, 3, 2);
             Featured_Menu_Fpanel.Name = "Featured_Menu_Fpanel";
-            Featured_Menu_Fpanel.Size = new Size(795, 243);
+            Featured_Menu_Fpanel.Size = new Size(795, 301);
             Featured_Menu_Fpanel.TabIndex = 9;
             Featured_Menu_Fpanel.Paint += Featured_Menu_Fpanel_Paint;
             Featured_Menu_Fpanel.MouseHover += Featured_Menu_Fpanel_MouseHover;
@@ -344,7 +344,7 @@ namespace Cafeteria_Dashboard
             // 
             Recently_added_lbl.AutoSize = true;
             Recently_added_lbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            Recently_added_lbl.Location = new Point(312, 414);
+            Recently_added_lbl.Location = new Point(313, 510);
             Recently_added_lbl.Name = "Recently_added_lbl";
             Recently_added_lbl.Size = new Size(130, 21);
             Recently_added_lbl.TabIndex = 11;
@@ -353,10 +353,10 @@ namespace Cafeteria_Dashboard
             // Recently_Added_fpanel
             // 
             Recently_Added_fpanel.BackColor = Color.Maroon;
-            Recently_Added_fpanel.Location = new Point(310, 437);
+            Recently_Added_fpanel.Location = new Point(310, 533);
             Recently_Added_fpanel.Margin = new Padding(3, 2, 3, 2);
             Recently_Added_fpanel.Name = "Recently_Added_fpanel";
-            Recently_Added_fpanel.Size = new Size(795, 225);
+            Recently_Added_fpanel.Size = new Size(795, 271);
             Recently_Added_fpanel.TabIndex = 12;
             Recently_Added_fpanel.Paint += Recently_Added_fpanel_Paint;
             // 
@@ -365,7 +365,7 @@ namespace Cafeteria_Dashboard
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Snow;
-            ClientSize = new Size(1400, 720);
+            ClientSize = new Size(1400, 819);
             Controls.Add(Recently_Added_fpanel);
             Controls.Add(Recently_added_lbl);
             Controls.Add(BestSellerlbl);
@@ -379,7 +379,7 @@ namespace Cafeteria_Dashboard
             Margin = new Padding(3, 2, 3, 2);
             Name = "dashboard";
             Text = "Cafeteria";
-            Load += Form1_Load;
+            Load += dashboard_Load;
             Dashboardpanel_leftside.ResumeLayout(false);
             Dashboardpanel_leftside.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)ds_icon).EndInit();
@@ -397,60 +397,64 @@ namespace Cafeteria_Dashboard
             //createcard
 
         }
-        private void CreateFoodCard(string foodName, string Price, Image foodImage)
+        private void CreateFoodCard(string foodName, string priceText,
+    string foodDescription, Image foodImage)
         {
-            // Main card
+            // Main Card
             Panel card = new Panel();
 
-            card.Width = 220;
-            card.Height = 250;
+            card.Size = new Size(220, 250);
             card.Margin = new Padding(10);
             card.BackColor = Color.White;
             card.BorderStyle = BorderStyle.FixedSingle;
 
-            // Food image
+            // Food Image
             PictureBox picture = new PictureBox();
 
-            picture.Width = 200;
-            picture.Height = 160;
+            picture.Size = new Size(200, 150);
             picture.Location = new Point(10, 10);
             picture.SizeMode = PictureBoxSizeMode.Zoom;
             picture.Image = foodImage;
 
-            // Food name
+            // Food Name
             Label name = new Label();
 
             name.Text = foodName;
-            name.Location = new Point(10, 180);
-            name.AutoSize = true;
-            name.Font = new Font("Arial", 12, FontStyle.Bold);
+            name.Location = new Point(10, 165);
+            name.Size = new Size(190, 25);
+            name.Font = new Font("Arial", 11, FontStyle.Bold);
 
             // Food Price
             Label price = new Label();
 
-            price.Text = "₱" + Price;
-            price.Location = new Point(10, 215);
+            price.Text = priceText;
+            price.Location = new Point(10, 195);
             price.AutoSize = true;
-            price.Font = new Font("Arial", 11, FontStyle.Bold);
             price.ForeColor = Color.FromArgb(0, 98, 65);
+            price.Font = new Font("Arial", 11, FontStyle.Bold);
 
-
-
-            // Favorite button
+            // Favorite Button
             Button heart = new Button();
 
             heart.Text = "♥";
-            heart.Location = new Point(170, 175);
-            heart.Size = new Size(35, 35);
+            heart.Location = new Point(175, 195);
+            heart.Size = new Size(30, 30);
             heart.FlatStyle = FlatStyle.Flat;
+            heart.FlatAppearance.BorderSize = 0;
             heart.ForeColor = Color.Red;
+            heart.BackColor = Color.White;
 
-            // Add controls to Panel
+            // Description Tooltip
+            ToolTip foodTip = new ToolTip();
+            foodTip.SetToolTip(picture, foodDescription);
+
+            // Add controls to card
             card.Controls.Add(picture);
             card.Controls.Add(name);
-            card.Controls.Add(heart);
             card.Controls.Add(price);
-            // Add Panel to FlowLayoutPanel
+            card.Controls.Add(heart);
+
+            // Add card to Featured Menu
             Featured_Menu_Fpanel.Controls.Add(card);
         }
 

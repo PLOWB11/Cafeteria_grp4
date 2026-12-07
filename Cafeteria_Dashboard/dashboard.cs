@@ -14,10 +14,8 @@ namespace Cafeteria_Dashboard
 
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
 
-        }
+
 
         private void button1_Click(object sender, EventArgs e)
         {
@@ -148,7 +146,18 @@ namespace Cafeteria_Dashboard
 
         private void panel2_MouseDown(object sender, MouseEventArgs e)
         {
-           
+
+        }
+
+        private void dashboard_Load(object sender, EventArgs e)
+        {
+            Featured_Menu_Fpanel.Controls.Clear();
+            CreateFoodCard(
+    "Bacon and Eggs",
+    "₱129",
+    "Eggs served with crispy bacon.",
+    Image.FromFile(Path.Combine(Application.StartupPath, "images", "breakfast", "bacon and eggs.jpg"))
+);
         }
     }
 }
