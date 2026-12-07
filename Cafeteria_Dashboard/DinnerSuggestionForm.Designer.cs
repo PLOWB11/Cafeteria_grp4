@@ -29,15 +29,16 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            label3 = new Label();
             backButton = new Button();
             CloseBtn = new Label();
             Maximizedbtn = new Label();
             Minimizedlbl2 = new Label();
             panel2 = new Panel();
-            button3 = new Button();
-            button4 = new Button();
-            button1 = new Button();
-            button2 = new Button();
+            Dinnerfoodsbutton = new Button();
+            lunchfoodsbutton = new Button();
+            Breakfastbutton = new Button();
+            Randombutton = new Button();
             label1 = new Label();
             label2 = new Label();
             pictureBox1 = new PictureBox();
@@ -59,6 +60,7 @@
             // panel1
             // 
             panel1.BackColor = Color.Maroon;
+            panel1.Controls.Add(label3);
             panel1.Controls.Add(backButton);
             panel1.Controls.Add(CloseBtn);
             panel1.Controls.Add(Maximizedbtn);
@@ -69,6 +71,17 @@
             panel1.Size = new Size(1907, 85);
             panel1.TabIndex = 0;
             panel1.Paint += panel1_Paint;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            label3.ForeColor = Color.White;
+            label3.Location = new Point(144, 21);
+            label3.Name = "label3";
+            label3.Size = new Size(238, 37);
+            label3.TabIndex = 5;
+            label3.Text = "Diner Suggestion";
             // 
             // backButton
             // 
@@ -129,60 +142,63 @@
             // panel2
             // 
             panel2.BackColor = Color.Maroon;
-            panel2.Controls.Add(button3);
-            panel2.Controls.Add(button4);
-            panel2.Controls.Add(button1);
-            panel2.Controls.Add(button2);
+            panel2.Controls.Add(Dinnerfoodsbutton);
+            panel2.Controls.Add(lunchfoodsbutton);
+            panel2.Controls.Add(Breakfastbutton);
+            panel2.Controls.Add(Randombutton);
             panel2.Location = new Point(4, 98);
             panel2.Name = "panel2";
             panel2.Size = new Size(341, 1006);
             panel2.TabIndex = 1;
             panel2.Paint += panel2_Paint;
             // 
-            // button3
+            // Dinnerfoodsbutton
             // 
-            button3.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
-            button3.ForeColor = Color.Maroon;
-            button3.Location = new Point(21, 494);
-            button3.Name = "button3";
-            button3.Size = new Size(299, 76);
-            button3.TabIndex = 4;
-            button3.Text = "Dinner Foods";
-            button3.UseVisualStyleBackColor = true;
+            Dinnerfoodsbutton.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
+            Dinnerfoodsbutton.ForeColor = Color.Maroon;
+            Dinnerfoodsbutton.Location = new Point(21, 494);
+            Dinnerfoodsbutton.Name = "Dinnerfoodsbutton";
+            Dinnerfoodsbutton.Size = new Size(299, 76);
+            Dinnerfoodsbutton.TabIndex = 4;
+            Dinnerfoodsbutton.Text = "Dinner Foods";
+            Dinnerfoodsbutton.UseVisualStyleBackColor = true;
+            Dinnerfoodsbutton.Click += Dinnerfoodsbutton_Click;
             // 
-            // button4
+            // lunchfoodsbutton
             // 
-            button4.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
-            button4.ForeColor = Color.Maroon;
-            button4.Location = new Point(19, 344);
-            button4.Name = "button4";
-            button4.Size = new Size(299, 76);
-            button4.TabIndex = 3;
-            button4.Text = "Lunch Foods";
-            button4.UseVisualStyleBackColor = true;
+            lunchfoodsbutton.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
+            lunchfoodsbutton.ForeColor = Color.Maroon;
+            lunchfoodsbutton.Location = new Point(19, 344);
+            lunchfoodsbutton.Name = "lunchfoodsbutton";
+            lunchfoodsbutton.Size = new Size(299, 76);
+            lunchfoodsbutton.TabIndex = 3;
+            lunchfoodsbutton.Text = "Lunch Foods";
+            lunchfoodsbutton.UseVisualStyleBackColor = true;
+            lunchfoodsbutton.Click += lunchfoodsbutton_Click;
             // 
-            // button1
+            // Breakfastbutton
             // 
-            button1.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
-            button1.ForeColor = Color.Maroon;
-            button1.Location = new Point(19, 196);
-            button1.Name = "button1";
-            button1.Size = new Size(299, 76);
-            button1.TabIndex = 2;
-            button1.Text = "Breakfast";
-            button1.UseVisualStyleBackColor = true;
+            Breakfastbutton.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
+            Breakfastbutton.ForeColor = Color.Maroon;
+            Breakfastbutton.Location = new Point(19, 196);
+            Breakfastbutton.Name = "Breakfastbutton";
+            Breakfastbutton.Size = new Size(299, 76);
+            Breakfastbutton.TabIndex = 2;
+            Breakfastbutton.Text = "Breakfast";
+            Breakfastbutton.UseVisualStyleBackColor = true;
+            Breakfastbutton.Click += Breakfastbutton_Click;
             // 
-            // button2
+            // Randombutton
             // 
-            button2.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            button2.ForeColor = Color.Maroon;
-            button2.Location = new Point(17, 46);
-            button2.Name = "button2";
-            button2.Size = new Size(299, 76);
-            button2.TabIndex = 1;
-            button2.Text = "Random";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click;
+            Randombutton.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            Randombutton.ForeColor = Color.Maroon;
+            Randombutton.Location = new Point(17, 46);
+            Randombutton.Name = "Randombutton";
+            Randombutton.Size = new Size(299, 76);
+            Randombutton.TabIndex = 1;
+            Randombutton.Text = "Random";
+            Randombutton.UseVisualStyleBackColor = true;
+            Randombutton.Click += button2_Click;
             // 
             // label1
             // 
@@ -303,10 +319,10 @@
         private Label Maximizedbtn;
         private Label CloseBtn;
         private Panel panel2;
-        private Button button2;
-        private Button button3;
-        private Button button4;
-        private Button button1;
+        private Button Randombutton;
+        private Button Dinnerfoodsbutton;
+        private Button lunchfoodsbutton;
+        private Button Breakfastbutton;
         private Label label1;
         private Label label2;
         private PictureBox pictureBox1;
@@ -315,5 +331,6 @@
         private PictureBox pictureBox4;
         private PictureBox pictureBox5;
         private PictureBox pictureBox6;
+        private Label label3;
     }
 }
