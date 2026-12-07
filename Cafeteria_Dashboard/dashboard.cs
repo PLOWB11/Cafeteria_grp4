@@ -5,6 +5,7 @@ namespace Cafeteria_Dashboard
         public dashboard(string username)
         {
             InitializeComponent();
+            FormDragHelper.EnableDrag(this, panel2);
 
             greet.Text = "Welcome " + username + "!";
             favorites_icon.Click += Favoritelbl_Click;
@@ -145,6 +146,9 @@ namespace Cafeteria_Dashboard
 
         }
 
-        
+        private void panel2_MouseDown(object sender, MouseEventArgs e)
+        {
+           
+        }
     }
 }

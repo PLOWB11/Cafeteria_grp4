@@ -27,6 +27,7 @@ namespace Cafeteria_Dashboard
             {
                 favoriteItems.Add(selectedMenuItem);
             }
+            FormDragHelper.EnableDrag(this, navigationPanel);
         }
 
         private void closeButton_Click(object sender, EventArgs e)
@@ -118,5 +119,14 @@ namespace Cafeteria_Dashboard
             return card;
         }
 
+        private void navigationPanel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void flowFavorites_Paint_1(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
