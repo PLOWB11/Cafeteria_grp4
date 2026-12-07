@@ -35,26 +35,17 @@ namespace Cafeteria_Dashboard
 
         private void label4_Click(object sender, EventArgs e)
         {
-            this.Close();
+            WindowControlActions.ExitApplication();
         }
 
         private void label2_Click(object sender, EventArgs e)
         {
-            this.WindowState = FormWindowState.Minimized;
+            WindowControlActions.Minimize(this);
         }
 
         private void label3_Click(object sender, EventArgs e)
         {
-            if (this.WindowState == FormWindowState.Maximized)
-            {
-                this.WindowState = FormWindowState.Normal;
-
-            }
-            else
-            {
-                this.WindowState = FormWindowState.Maximized;
-
-            }
+            WindowControlActions.ToggleMaximize(this);
         }
 
         private void panel5_Paint(object sender, PaintEventArgs e)
@@ -104,9 +95,17 @@ namespace Cafeteria_Dashboard
 
         private void Favoritelbl_Click(object sender, EventArgs e)
         {
-            FavoritesForm favoritesForm = new FavoritesForm(this);
+            FavoritesForm favoritesForm = new FavoritesForm(this)
+            {
+                TopLevel = false,
+                FormBorderStyle = FormBorderStyle.None,
+                WindowState = FormWindowState.Normal,
+                Dock = DockStyle.Fill
+            };
+
+            Controls.Add(favoritesForm);
             favoritesForm.Show();
-            this.Hide();
+            favoritesForm.BringToFront();
         }
 
         private void DinnerSuggestionlbl_Click(object sender, EventArgs e)

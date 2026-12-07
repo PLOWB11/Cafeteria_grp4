@@ -29,12 +29,12 @@ namespace Cafeteria_Dashboard
 
         private void Minimizedlbl2_Click(object sender, EventArgs e)
         {
-            this.WindowState = FormWindowState.Minimized;
+            WindowControlActions.Minimize(this);
         }
 
         private void label2_Click(object sender, EventArgs e)
         {
-            ReturnToDashboard();
+            WindowControlActions.ExitApplication();
         }
 
         private void backButton_Click(object sender, EventArgs e)
@@ -55,16 +55,7 @@ namespace Cafeteria_Dashboard
 
         private void label1_Click(object sender, EventArgs e)
         {
-            if (this.WindowState == FormWindowState.Maximized)
-            {
-                this.WindowState = FormWindowState.Normal;
-
-            }
-            else
-            {
-                this.WindowState = FormWindowState.Maximized;
-
-            }
+            WindowControlActions.ToggleMaximize(this);
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)

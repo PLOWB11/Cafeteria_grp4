@@ -87,6 +87,8 @@
             // 
             Minimizedlbl3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Minimizedlbl3.AutoSize = true;
+            Minimizedlbl3.Cursor = Cursors.Hand;
+            Minimizedlbl3.Font = new Font("Segoe UI", 12F);
             Minimizedlbl3.ForeColor = Color.White;
             Minimizedlbl3.Location = new Point(1110, 22);
             Minimizedlbl3.Name = "Minimizedlbl3";
@@ -99,6 +101,7 @@
             // 
             Maximizedlbl3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Maximizedlbl3.AutoSize = true;
+            Maximizedlbl3.Cursor = Cursors.Hand;
             Maximizedlbl3.Font = new Font("Segoe UI", 12F);
             Maximizedlbl3.ForeColor = Color.White;
             Maximizedlbl3.Location = new Point(1140, 16);
@@ -112,6 +115,7 @@
             // 
             Closelbl3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Closelbl3.AutoSize = true;
+            Closelbl3.Cursor = Cursors.Hand;
             Closelbl3.Font = new Font("Segoe UI", 12F);
             Closelbl3.ForeColor = Color.White;
             Closelbl3.Location = new Point(1170, 16);

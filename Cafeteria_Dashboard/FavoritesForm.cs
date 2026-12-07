@@ -29,6 +29,21 @@ namespace Cafeteria_Dashboard
             }
         }
 
+        private void closeButton_Click(object sender, EventArgs e)
+        {
+            WindowControlActions.ExitApplication();
+        }
+
+        private void maximizeButton_Click(object sender, EventArgs e)
+        {
+            WindowControlActions.ToggleMaximize(this);
+        }
+
+        private void minimizeButton_Click(object sender, EventArgs e)
+        {
+            WindowControlActions.Minimize(this);
+        }
+
         private void backButton_Click(object sender, EventArgs e)
         {
             if (dashboardForm != null)

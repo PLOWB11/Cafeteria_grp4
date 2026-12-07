@@ -31,6 +31,9 @@
             navigationPanel = new Panel();
             backButton = new Button();
             titleLabel = new Label();
+            closeWindowLabel = new Label();
+            maximizeWindowLabel = new Label();
+            minimizeWindowLabel = new Label();
             flowFavorites = new FlowLayoutPanel();
             favoriteCardPanel = new Panel();
             favoriteNameLabel = new Label();
@@ -46,6 +49,9 @@
             navigationPanel.BackColor = Color.Maroon;
             navigationPanel.Controls.Add(backButton);
             navigationPanel.Controls.Add(titleLabel);
+            navigationPanel.Controls.Add(minimizeWindowLabel);
+            navigationPanel.Controls.Add(maximizeWindowLabel);
+            navigationPanel.Controls.Add(closeWindowLabel);
             navigationPanel.Dock = DockStyle.Top;
             navigationPanel.Location = new Point(0, 0);
             navigationPanel.Name = "navigationPanel";
@@ -76,7 +82,49 @@
             titleLabel.Size = new Size(194, 30);
             titleLabel.TabIndex = 1;
             titleLabel.Text = "YOUR FAVORITES";
-            // 
+            //
+            // minimizeWindowLabel
+            //
+            minimizeWindowLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            minimizeWindowLabel.AutoSize = true;
+            minimizeWindowLabel.Cursor = Cursors.Hand;
+            minimizeWindowLabel.Font = new Font("Segoe UI", 12F);
+            minimizeWindowLabel.ForeColor = Color.White;
+            minimizeWindowLabel.Location = new Point(1110, 22);
+            minimizeWindowLabel.Name = "minimizeWindowLabel";
+            minimizeWindowLabel.Size = new Size(22, 15);
+            minimizeWindowLabel.TabIndex = 2;
+            minimizeWindowLabel.Text = "___";
+            minimizeWindowLabel.Click += minimizeButton_Click;
+            //
+            // maximizeWindowLabel
+            //
+            maximizeWindowLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            maximizeWindowLabel.AutoSize = true;
+            maximizeWindowLabel.Cursor = Cursors.Hand;
+            maximizeWindowLabel.Font = new Font("Segoe UI", 12F);
+            maximizeWindowLabel.ForeColor = Color.White;
+            maximizeWindowLabel.Location = new Point(1140, 16);
+            maximizeWindowLabel.Name = "maximizeWindowLabel";
+            maximizeWindowLabel.Size = new Size(20, 28);
+            maximizeWindowLabel.TabIndex = 3;
+            maximizeWindowLabel.Text = "□";
+            maximizeWindowLabel.Click += maximizeButton_Click;
+            //
+            // closeWindowLabel
+            //
+            closeWindowLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            closeWindowLabel.AutoSize = true;
+            closeWindowLabel.Cursor = Cursors.Hand;
+            closeWindowLabel.Font = new Font("Segoe UI", 12F);
+            closeWindowLabel.ForeColor = Color.White;
+            closeWindowLabel.Location = new Point(1170, 16);
+            closeWindowLabel.Name = "closeWindowLabel";
+            closeWindowLabel.Size = new Size(21, 28);
+            closeWindowLabel.TabIndex = 4;
+            closeWindowLabel.Text = "X";
+            closeWindowLabel.Click += closeButton_Click;
+            //
             // flowFavorites
             // 
             flowFavorites.AutoScroll = true;
@@ -140,6 +188,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(248, 246, 240);
             ClientSize = new Size(1200, 700);
+            FormBorderStyle = FormBorderStyle.None;
             Controls.Add(flowFavorites);
             Controls.Add(navigationPanel);
             Name = "FavoritesForm";
@@ -163,5 +212,8 @@
         private Label favoriteNameLabel;
         private Label favoriteHeartLabel;
         private Label favoriteDescriptionLabel;
+        private Label closeWindowLabel;
+        private Label maximizeWindowLabel;
+        private Label minimizeWindowLabel;
     }
 }

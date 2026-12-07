@@ -118,26 +118,17 @@ namespace Cafeteria_Dashboard
 
         private void Minimizedlbl3_Click(object sender, EventArgs e)
         {
-            this.WindowState = FormWindowState.Minimized;
+            WindowControlActions.Minimize(this);
         }
 
         private void Maximizedlbl3_Click(object sender, EventArgs e)
         {
-            if (this.WindowState == FormWindowState.Maximized)
-            {
-                this.WindowState = FormWindowState.Normal;
-
-            }
-            else
-            {
-                this.WindowState = FormWindowState.Maximized;
-
-            }
+            WindowControlActions.ToggleMaximize(this);
         }
 
         private void Closelbl3_Click(object sender, EventArgs e)
         {
-            ReturnToDashboard();
+            WindowControlActions.ExitApplication();
         }
     }
 }

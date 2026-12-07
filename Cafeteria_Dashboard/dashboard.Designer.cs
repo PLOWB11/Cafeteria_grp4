@@ -65,6 +65,7 @@
             // label1
             // 
             label1.AutoSize = true;
+            label1.ForeColor = Color.White;
             label1.Location = new Point(8, 4);
             label1.Name = "label1";
             label1.Size = new Size(82, 20);
@@ -175,6 +176,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 14F);
+            label5.ForeColor = Color.White;
             label5.Location = new Point(316, 2);
             label5.Name = "label5";
             label5.Size = new Size(273, 32);
@@ -184,6 +186,7 @@
             // panel2
             // 
             panel2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            panel2.BackColor = Color.Maroon;
             panel2.Controls.Add(label5);
             panel2.Controls.Add(Close_lbl);
             panel2.Controls.Add(Maximized_lbl);
@@ -199,21 +202,23 @@
             // 
             Close_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Close_lbl.AutoSize = true;
+            Close_lbl.Cursor = Cursors.Hand;
             Close_lbl.Font = new Font("Segoe UI", 12F);
-            Close_lbl.ForeColor = SystemColors.ActiveCaptionText;
+            Close_lbl.ForeColor = Color.White;
             Close_lbl.Location = new Point(1799, 4);
             Close_lbl.Name = "Close_lbl";
             Close_lbl.Size = new Size(21, 28);
             Close_lbl.TabIndex = 6;
-            Close_lbl.Text = "x";
+            Close_lbl.Text = "X";
             Close_lbl.Click += label4_Click;
             // 
             // Maximized_lbl
             // 
             Maximized_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Maximized_lbl.AutoSize = true;
+            Maximized_lbl.Cursor = Cursors.Hand;
             Maximized_lbl.Font = new Font("Segoe UI", 12F);
-            Maximized_lbl.ForeColor = SystemColors.ActiveCaptionText;
+            Maximized_lbl.ForeColor = Color.White;
             Maximized_lbl.Location = new Point(1769, 4);
             Maximized_lbl.Name = "Maximized_lbl";
             Maximized_lbl.Size = new Size(24, 28);
@@ -225,8 +230,9 @@
             // 
             Minimized_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Minimized_lbl.AutoSize = true;
-            Minimized_lbl.Font = new Font("Segoe UI", 9F);
-            Minimized_lbl.ForeColor = SystemColors.ActiveCaptionText;
+            Minimized_lbl.Cursor = Cursors.Hand;
+            Minimized_lbl.Font = new Font("Segoe UI", 12F);
+            Minimized_lbl.ForeColor = Color.White;
             Minimized_lbl.Location = new Point(1736, 11);
             Minimized_lbl.Name = "Minimized_lbl";
             Minimized_lbl.Size = new Size(27, 20);
