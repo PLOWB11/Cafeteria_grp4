@@ -35,9 +35,9 @@
             maximizedlbl_mcatalog = new Label();
             minimizedlbl_mcatalog = new Label();
             label5 = new Label();
-            Close_lbl = new Label();
-            Maximized_lbl = new Label();
-            Minimized_lbl = new Label();
+          //  Close_lbl = new Label();
+          //  Maximized_lbl = new Label();
+            //Minimized_lbl = new Label();
             Dashboardpanel_leftside = new Panel();
             ds_icon = new PictureBox();
             menu_icon = new PictureBox();
@@ -78,9 +78,9 @@
             panel2.Controls.Add(maximizedlbl_mcatalog);
             panel2.Controls.Add(minimizedlbl_mcatalog);
             panel2.Controls.Add(label5);
-            panel2.Controls.Add(Close_lbl);
-            panel2.Controls.Add(Maximized_lbl);
-            panel2.Controls.Add(Minimized_lbl);
+           // panel2.Controls.Add(Close_lbl);
+          //  panel2.Controls.Add(Maximized_lbl);
+          //  panel2.Controls.Add(Minimized_lbl);
             panel2.Location = new Point(10, 5);
             panel2.Name = "panel2";
             panel2.Size = new Size(1661, 60);
@@ -157,7 +157,7 @@
             // 
             // Close_lbl
             // 
-            Close_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+           /* Close_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Close_lbl.AutoSize = true;
             Close_lbl.Font = new Font("Segoe UI", 12F);
             Close_lbl.ForeColor = SystemColors.ActiveCaptionText;
@@ -165,11 +165,11 @@
             Close_lbl.Name = "Close_lbl";
             Close_lbl.Size = new Size(21, 28);
             Close_lbl.TabIndex = 6;
-            Close_lbl.Text = "x";
+            Close_lbl.Text = "x";*/
             // 
             // Maximized_lbl
             // 
-            Maximized_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        /*    Maximized_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Maximized_lbl.AutoSize = true;
             Maximized_lbl.Font = new Font("Segoe UI", 12F);
             Maximized_lbl.ForeColor = SystemColors.ActiveCaptionText;
@@ -177,11 +177,11 @@
             Maximized_lbl.Name = "Maximized_lbl";
             Maximized_lbl.Size = new Size(24, 28);
             Maximized_lbl.TabIndex = 5;
-            Maximized_lbl.Text = "□";
+            Maximized_lbl.Text = "□";*/
             // 
             // Minimized_lbl
             // 
-            Minimized_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+           /* Minimized_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Minimized_lbl.AutoSize = true;
             Minimized_lbl.Font = new Font("Segoe UI", 9F);
             Minimized_lbl.ForeColor = SystemColors.ActiveCaptionText;
@@ -189,7 +189,7 @@
             Minimized_lbl.Name = "Minimized_lbl";
             Minimized_lbl.Size = new Size(27, 20);
             Minimized_lbl.TabIndex = 1;
-            Minimized_lbl.Text = "___";
+            Minimized_lbl.Text = "___";*/
             // 
             // Dashboardpanel_leftside
             // 
@@ -456,9 +456,9 @@
 
         private Panel panel2;
         private Label label5;
-        private Label Close_lbl;
+       // private Label Close_lbl;
         private Label Maximized_lbl;
-        private Label Minimized_lbl;
+       // private Label Minimized_lbl;
         private Panel Dashboardpanel_leftside;
         private PictureBox ds_icon;
         private PictureBox menu_icon;
