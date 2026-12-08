@@ -1,4 +1,6 @@
-﻿namespace Cafeteria_Dashboard
+﻿using System.Runtime.InteropServices;
+
+namespace Cafeteria_Dashboard
 {
     partial class dashboard
     {
@@ -19,7 +21,20 @@
             }
             base.Dispose(disposing);
         }
+        //panel
+        [DllImport("user32.dll")]
+        public static extern bool ReleaseCapture();
 
+        [DllImport("user32.dll")]
+        public static extern IntPtr SendMessage(
+            IntPtr hWnd,
+            int Msg,
+            int wParam,
+            int lParam
+        );
+        //panel
+        private const int WM_NCLBUTTONDOWN = 0xA1;
+        private const int HT_CAPTION = 0x2;
         #region Windows Form Designer generated code
 
         /// <summary>
@@ -34,7 +49,7 @@
             ds_icon = new PictureBox();
             menu_icon = new PictureBox();
             favorites_icon = new PictureBox();
-            DinnerSuggestionlbl = new Label();
+            DinerSuggestionlbl = new Label();
             MenuCatalog_lbl = new Label();
             Favoritelbl = new Label();
             greet = new Label();
@@ -65,6 +80,7 @@
             // label1
             // 
             label1.AutoSize = true;
+            label1.ForeColor = Color.White;
             label1.Location = new Point(8, 4);
             label1.Name = "label1";
             label1.Size = new Size(82, 20);
@@ -79,13 +95,13 @@
             Dashboardpanel_leftside.Controls.Add(ds_icon);
             Dashboardpanel_leftside.Controls.Add(menu_icon);
             Dashboardpanel_leftside.Controls.Add(favorites_icon);
-            Dashboardpanel_leftside.Controls.Add(DinnerSuggestionlbl);
+            Dashboardpanel_leftside.Controls.Add(DinerSuggestionlbl);
             Dashboardpanel_leftside.Controls.Add(MenuCatalog_lbl);
             Dashboardpanel_leftside.Controls.Add(Favoritelbl);
             Dashboardpanel_leftside.Controls.Add(greet);
-            Dashboardpanel_leftside.Location = new Point(4, 57);
+            Dashboardpanel_leftside.Location = new Point(7, 51);
             Dashboardpanel_leftside.Name = "Dashboardpanel_leftside";
-            Dashboardpanel_leftside.Size = new Size(341, 884);
+            Dashboardpanel_leftside.Size = new Size(298, 806);
             Dashboardpanel_leftside.TabIndex = 1;
             Dashboardpanel_leftside.Paint += panel1_Paint;
             // 
@@ -122,17 +138,17 @@
             favorites_icon.TabStop = false;
             favorites_icon.Click += favorites_icon_Click;
             // 
-            // DinnerSuggestionlbl
+            // DinerSuggestionlbl
             // 
-            DinnerSuggestionlbl.AutoSize = true;
-            DinnerSuggestionlbl.Font = new Font("Segoe UI", 16F);
-            DinnerSuggestionlbl.ForeColor = SystemColors.ButtonHighlight;
-            DinnerSuggestionlbl.Location = new Point(73, 414);
-            DinnerSuggestionlbl.Name = "DinnerSuggestionlbl";
-            DinnerSuggestionlbl.Size = new Size(236, 37);
-            DinnerSuggestionlbl.TabIndex = 4;
-            DinnerSuggestionlbl.Text = "Dinner Suggestion";
-            DinnerSuggestionlbl.Click += DinnerSuggestionlbl_Click;
+            DinerSuggestionlbl.AutoSize = true;
+            DinerSuggestionlbl.Font = new Font("Segoe UI", 16F);
+            DinerSuggestionlbl.ForeColor = SystemColors.ButtonHighlight;
+            DinerSuggestionlbl.Location = new Point(73, 413);
+            DinerSuggestionlbl.Name = "DinerSuggestionlbl";
+            DinerSuggestionlbl.Size = new Size(221, 37);
+            DinerSuggestionlbl.TabIndex = 4;
+            DinerSuggestionlbl.Text = "Diner Suggestion";
+            DinerSuggestionlbl.Click += DinnerSuggestionlbl_Click;
             // 
             // MenuCatalog_lbl
             // 
@@ -175,7 +191,8 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 14F);
-            label5.Location = new Point(316, 2);
+            label5.ForeColor = Color.White;
+            label5.Location = new Point(315, 3);
             label5.Name = "label5";
             label5.Size = new Size(273, 32);
             label5.TabIndex = 0;
@@ -184,37 +201,41 @@
             // panel2
             // 
             panel2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            panel2.BackColor = Color.Maroon;
             panel2.Controls.Add(label5);
             panel2.Controls.Add(Close_lbl);
             panel2.Controls.Add(Maximized_lbl);
             panel2.Controls.Add(Minimized_lbl);
             panel2.Controls.Add(label1);
-            panel2.Location = new Point(4, 5);
+            panel2.Location = new Point(5, 5);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1827, 38);
+            panel2.Size = new Size(1501, 37);
             panel2.TabIndex = 4;
             panel2.Paint += panel2_Paint;
+            panel2.MouseDown += panel2_MouseDown;
             // 
             // Close_lbl
             // 
             Close_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Close_lbl.AutoSize = true;
+            Close_lbl.Cursor = Cursors.Hand;
             Close_lbl.Font = new Font("Segoe UI", 12F);
-            Close_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Close_lbl.Location = new Point(1799, 4);
+            Close_lbl.ForeColor = Color.White;
+            Close_lbl.Location = new Point(1472, 4);
             Close_lbl.Name = "Close_lbl";
-            Close_lbl.Size = new Size(21, 28);
+            Close_lbl.Size = new Size(24, 28);
             Close_lbl.TabIndex = 6;
-            Close_lbl.Text = "x";
+            Close_lbl.Text = "X";
             Close_lbl.Click += label4_Click;
             // 
             // Maximized_lbl
             // 
             Maximized_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Maximized_lbl.AutoSize = true;
+            Maximized_lbl.Cursor = Cursors.Hand;
             Maximized_lbl.Font = new Font("Segoe UI", 12F);
-            Maximized_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Maximized_lbl.Location = new Point(1769, 4);
+            Maximized_lbl.ForeColor = Color.White;
+            Maximized_lbl.Location = new Point(1443, 4);
             Maximized_lbl.Name = "Maximized_lbl";
             Maximized_lbl.Size = new Size(24, 28);
             Maximized_lbl.TabIndex = 5;
@@ -225,11 +246,12 @@
             // 
             Minimized_lbl.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Minimized_lbl.AutoSize = true;
-            Minimized_lbl.Font = new Font("Segoe UI", 9F);
-            Minimized_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Minimized_lbl.Location = new Point(1736, 11);
+            Minimized_lbl.Cursor = Cursors.Hand;
+            Minimized_lbl.Font = new Font("Segoe UI", 12F);
+            Minimized_lbl.ForeColor = Color.White;
+            Minimized_lbl.Location = new Point(1409, 5);
             Minimized_lbl.Name = "Minimized_lbl";
-            Minimized_lbl.Size = new Size(27, 20);
+            Minimized_lbl.Size = new Size(36, 28);
             Minimized_lbl.TabIndex = 1;
             Minimized_lbl.Text = "___";
             Minimized_lbl.Click += label2_Click;
@@ -265,7 +287,7 @@
             SearchbarTxtbox.Multiline = true;
             SearchbarTxtbox.Name = "SearchbarTxtbox";
             SearchbarTxtbox.PlaceholderText = "Search";
-            SearchbarTxtbox.Size = new Size(460, 35);
+            SearchbarTxtbox.Size = new Size(459, 35);
             SearchbarTxtbox.TabIndex = 7;
             // 
             // panel3
@@ -274,7 +296,7 @@
             panel3.Controls.Add(flowLayoutPanel1);
             panel3.Location = new Point(351, 51);
             panel3.Name = "panel3";
-            panel3.Size = new Size(531, 54);
+            panel3.Size = new Size(531, 53);
             panel3.TabIndex = 6;
             panel3.Paint += panel3_Paint;
             // 
@@ -282,17 +304,17 @@
             // 
             Dashboardpanel_rightside.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             Dashboardpanel_rightside.BackColor = Color.Maroon;
-            Dashboardpanel_rightside.Location = new Point(1477, 119);
+            Dashboardpanel_rightside.Location = new Point(1189, 57);
             Dashboardpanel_rightside.Name = "Dashboardpanel_rightside";
-            Dashboardpanel_rightside.Size = new Size(1827, 608);
+            Dashboardpanel_rightside.Size = new Size(317, 749);
             Dashboardpanel_rightside.TabIndex = 8;
             // 
             // Featured_Menu_Fpanel
             // 
             Featured_Menu_Fpanel.BackColor = Color.Maroon;
-            Featured_Menu_Fpanel.Location = new Point(354, 213);
+            Featured_Menu_Fpanel.Location = new Point(311, 176);
             Featured_Menu_Fpanel.Name = "Featured_Menu_Fpanel";
-            Featured_Menu_Fpanel.Size = new Size(1103, 324);
+            Featured_Menu_Fpanel.Size = new Size(872, 310);
             Featured_Menu_Fpanel.TabIndex = 9;
             Featured_Menu_Fpanel.Paint += Featured_Menu_Fpanel_Paint;
             Featured_Menu_Fpanel.MouseHover += Featured_Menu_Fpanel_MouseHover;
@@ -301,7 +323,7 @@
             // 
             BestSellerlbl.AutoSize = true;
             BestSellerlbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            BestSellerlbl.Location = new Point(357, 182);
+            BestSellerlbl.Location = new Point(322, 132);
             BestSellerlbl.Name = "BestSellerlbl";
             BestSellerlbl.Size = new Size(112, 28);
             BestSellerlbl.TabIndex = 10;
@@ -311,18 +333,20 @@
             // 
             Recently_added_lbl.AutoSize = true;
             Recently_added_lbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            Recently_added_lbl.Location = new Point(357, 552);
+            Recently_added_lbl.Location = new Point(322, 503);
             Recently_added_lbl.Name = "Recently_added_lbl";
             Recently_added_lbl.Size = new Size(161, 28);
             Recently_added_lbl.TabIndex = 11;
             Recently_added_lbl.Text = "Recently Added";
+            Recently_added_lbl.Click += Recently_added_lbl_Click;
             // 
             // Recently_Added_fpanel
             // 
             Recently_Added_fpanel.BackColor = Color.Maroon;
-            Recently_Added_fpanel.Location = new Point(354, 583);
+            Recently_Added_fpanel.Location = new Point(310, 533);
+            Recently_Added_fpanel.Margin = new Padding(3, 2, 3, 2);
             Recently_Added_fpanel.Name = "Recently_Added_fpanel";
-            Recently_Added_fpanel.Size = new Size(1103, 300);
+            Recently_Added_fpanel.Size = new Size(873, 326);
             Recently_Added_fpanel.TabIndex = 12;
             Recently_Added_fpanel.Paint += Recently_Added_fpanel_Paint;
             // 
@@ -331,7 +355,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Snow;
-            ClientSize = new Size(1827, 884);
+            ClientSize = new Size(1518, 870);
             Controls.Add(Recently_Added_fpanel);
             Controls.Add(Recently_added_lbl);
             Controls.Add(BestSellerlbl);
@@ -344,8 +368,7 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "dashboard";
             Text = "Cafeteria";
-            WindowState = FormWindowState.Maximized;
-            Load += Form1_Load;
+            Load += dashboard_Load;
             Dashboardpanel_leftside.ResumeLayout(false);
             Dashboardpanel_leftside.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)ds_icon).EndInit();
@@ -363,60 +386,64 @@
             //createcard
 
         }
-        private void CreateFoodCard(string foodName, string Price, Image foodImage)
+        private void CreateFoodCard(string foodName, string priceText,
+    string foodDescription, Image foodImage)
         {
-            // Main card
+            // Main Card
             Panel card = new Panel();
 
-            card.Width = 220;
-            card.Height = 250;
+            card.Size = new Size(220, 250);
             card.Margin = new Padding(10);
             card.BackColor = Color.White;
             card.BorderStyle = BorderStyle.FixedSingle;
 
-            // Food image
+            // Food Image
             PictureBox picture = new PictureBox();
 
-            picture.Width = 200;
-            picture.Height = 160;
+            picture.Size = new Size(200, 150);
             picture.Location = new Point(10, 10);
             picture.SizeMode = PictureBoxSizeMode.Zoom;
             picture.Image = foodImage;
 
-            // Food name
+            // Food Name
             Label name = new Label();
 
             name.Text = foodName;
-            name.Location = new Point(10, 180);
-            name.AutoSize = true;
-            name.Font = new Font("Arial", 12, FontStyle.Bold);
+            name.Location = new Point(10, 165);
+            name.Size = new Size(190, 25);
+            name.Font = new Font("Arial", 11, FontStyle.Bold);
 
             // Food Price
             Label price = new Label();
 
-            price.Text = "₱" + Price;
-            price.Location = new Point(10, 215);
+            price.Text = priceText;
+            price.Location = new Point(10, 195);
             price.AutoSize = true;
-            price.Font = new Font("Arial", 11, FontStyle.Bold);
             price.ForeColor = Color.FromArgb(0, 98, 65);
+            price.Font = new Font("Arial", 11, FontStyle.Bold);
 
-
-
-            // Favorite button
+            // Favorite Button
             Button heart = new Button();
 
             heart.Text = "♥";
-            heart.Location = new Point(170, 175);
-            heart.Size = new Size(35, 35);
+            heart.Location = new Point(175, 195);
+            heart.Size = new Size(30, 30);
             heart.FlatStyle = FlatStyle.Flat;
+            heart.FlatAppearance.BorderSize = 0;
             heart.ForeColor = Color.Red;
+            heart.BackColor = Color.White;
 
-            // Add controls to Panel
+            // Description Tooltip
+            ToolTip foodTip = new ToolTip();
+            foodTip.SetToolTip(picture, foodDescription);
+
+            // Add controls to card
             card.Controls.Add(picture);
             card.Controls.Add(name);
-            card.Controls.Add(heart);
             card.Controls.Add(price);
-            // Add Panel to FlowLayoutPanel
+            card.Controls.Add(heart);
+
+            // Add card to Featured Menu
             Featured_Menu_Fpanel.Controls.Add(card);
         }
 
@@ -437,7 +464,7 @@
         private Panel panel3;
         private Panel Dashboardpanel_rightside;
         private Label Favoritelbl;
-        private Label DinnerSuggestionlbl;
+        private Label DinerSuggestionlbl;
         private Label MenuCatalog_lbl;
         private PictureBox favorites_icon;
         private PictureBox menu_icon;

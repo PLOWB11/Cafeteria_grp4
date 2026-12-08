@@ -5,6 +5,7 @@ namespace Cafeteria_Dashboard
         public dashboard(string username)
         {
             InitializeComponent();
+            FormDragHelper.EnableDrag(this, panel2);
 
             greet.Text = "Welcome " + username + "!";
             favorites_icon.Click += Favoritelbl_Click;
@@ -13,10 +14,8 @@ namespace Cafeteria_Dashboard
 
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
 
-        }
+
 
         private void button1_Click(object sender, EventArgs e)
         {
@@ -35,26 +34,17 @@ namespace Cafeteria_Dashboard
 
         private void label4_Click(object sender, EventArgs e)
         {
-            this.Close();
+            WindowControlActions.ExitApplication();
         }
 
         private void label2_Click(object sender, EventArgs e)
         {
-            this.WindowState = FormWindowState.Minimized;
+            WindowControlActions.Minimize(this);
         }
 
         private void label3_Click(object sender, EventArgs e)
         {
-            if (this.WindowState == FormWindowState.Maximized)
-            {
-                this.WindowState = FormWindowState.Normal;
-
-            }
-            else
-            {
-                this.WindowState = FormWindowState.Maximized;
-
-            }
+            WindowControlActions.ToggleMaximize(this);
         }
 
         private void panel5_Paint(object sender, PaintEventArgs e)
@@ -96,7 +86,7 @@ namespace Cafeteria_Dashboard
 
         private void label2_Click_1(object sender, EventArgs e)
         {
-            Menu_CatalogForm menuForm = new Menu_CatalogForm();
+            Menu_CatalogForm menuForm = new Menu_CatalogForm(this);
             menuForm.Show();
             this.Hide();
 
@@ -104,14 +94,22 @@ namespace Cafeteria_Dashboard
 
         private void Favoritelbl_Click(object sender, EventArgs e)
         {
-            FavoritesForm favoritesForm = new FavoritesForm();
+            FavoritesForm favoritesForm = new FavoritesForm(this)
+            {
+                TopLevel = false,
+                FormBorderStyle = FormBorderStyle.None,
+                WindowState = FormWindowState.Normal,
+                Dock = DockStyle.Fill
+            };
+
+            Controls.Add(favoritesForm);
             favoritesForm.Show();
-            this.Hide();
+            favoritesForm.BringToFront();
         }
 
         private void DinnerSuggestionlbl_Click(object sender, EventArgs e)
         {
-            DinnerSuggestionForm dinnerSuggestionForm = new DinnerSuggestionForm();
+            DinnerSuggestionForm dinnerSuggestionForm = new DinnerSuggestionForm(this);
             dinnerSuggestionForm.Show();
             this.Hide();
         }
@@ -146,6 +144,25 @@ namespace Cafeteria_Dashboard
 
         }
 
-        
+        private void panel2_MouseDown(object sender, MouseEventArgs e)
+        {
+
+        }
+
+        private void dashboard_Load(object sender, EventArgs e)
+        {
+            Featured_Menu_Fpanel.Controls.Clear();
+            CreateFoodCard(
+    "Bacon and Eggs",
+    "₱129",
+    "Eggs served with crispy bacon.",
+    Image.FromFile(Path.Combine(Application.StartupPath, "images", "breakfast", "bacon and eggs.jpg"))
+);
+        }
+
+        private void Recently_added_lbl_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

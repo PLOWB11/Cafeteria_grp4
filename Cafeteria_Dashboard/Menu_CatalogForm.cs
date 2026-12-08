@@ -7,10 +7,41 @@ namespace Cafeteria_Dashboard
 {
     public partial class Menu_CatalogForm : Form
     {
-        public Menu_CatalogForm()
+        private readonly dashboard? dashboardForm;
+        private readonly List<Image> menuImages = new();
+
+        public Menu_CatalogForm() : this(null)
+        {
+        }
+
+        public Menu_CatalogForm(dashboard? dashboardForm)
         {
             InitializeComponent();
-            this.WindowState = FormWindowState.Maximized;
+            this.dashboardForm = dashboardForm;
+            WindowState = FormWindowState.Maximized;
+
+            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+            {
+                LoadMenuImages();
+            }
+        }
+
+        private void LoadMenuImages()
+        {
+            SetMenuImage(chickenAdoboButton, "breakfast", "bacon and eggs.jpg", "Bacon and Eggs", "Add to Favorites  ♥");
+            SetMenuImage(beefTapaButton, "breakfast", "bagels.jpg", "Bagels", "Add to Favorites  ♥");
+            SetMenuImage(pancitCantonButton, "lunch foods", "chicken sandwich.jpg", "Chicken Sandwich", "Add to Favorites  ♥");
+            SetMenuImage(chickenSandwichButton, "dinner foods", "roasted chicken.jpg", "Roasted Chicken", "Add to Favorites  ♥");
+            SetMenuImage(gardenSaladButton, "snacks and appetizers", "chicken wings.jpg", "Chicken Wings", "Add to Favorites  ♥");
+            SetMenuImage(icedCoffeeButton, "dessert", "brownies.jpg", "Brownies", "Add to Favorites  ♥");
+
+            FormClosed += (_, _) =>
+            {
+                foreach (var image in menuImages)
+                {
+                    image.Dispose();
+                }
+            };
         }
 
         // =========================================
@@ -231,6 +262,10 @@ namespace Cafeteria_Dashboard
         {
             FilterCategory("Desserts");
         }
+            var imagePath = Path.Combine(AppContext.BaseDirectory, "images", category, fileName);
+            using var imageStream = File.OpenRead(imagePath);
+            using var sourceImage = Image.FromStream(imageStream);
+            var cardImage = new Bitmap(sourceImage.Width, sourceImage.Height);
 
         private void btnBeverages_Click(object sender, EventArgs e)
         {
@@ -243,10 +278,10 @@ namespace Cafeteria_Dashboard
 
         private void Minimizedlbl3_Click(object sender, EventArgs e)
         {
-            this.WindowState = FormWindowState.Minimized;
+            ReturnToDashboard();
         }
 
-        private void Maximizedlbl3_Click(object sender, EventArgs e)
+        private void ReturnToDashboard()
         {
             if (this.WindowState == FormWindowState.Maximized)
                 this.WindowState = FormWindowState.Normal;
@@ -257,7 +292,7 @@ namespace Cafeteria_Dashboard
 
         private void Closelbl3_Click(object sender, EventArgs e)
         {
-            this.Close();
+            WindowControlActions.ExitApplication();
         }
 
         private void greet_Click(object sender, EventArgs e)

@@ -377,9 +377,8 @@
             Controls.Add(Dashboardpanel_leftside);
             Controls.Add(panel2);
             FormBorderStyle = FormBorderStyle.None;
-            Margin = new Padding(3, 2, 3, 2);
             Name = "Menu_CatalogForm";
-            Text = "Menu_CatalogForm";
+            Text = "Menu Catalog";
             Load += Menu_CatalogForm_Load;
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
@@ -393,7 +392,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             pnlCategories.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
