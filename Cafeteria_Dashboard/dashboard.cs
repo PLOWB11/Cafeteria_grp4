@@ -1,3 +1,5 @@
+
+
 namespace Cafeteria_Dashboard
 {
     public partial class dashboard : Form
@@ -151,13 +153,43 @@ namespace Cafeteria_Dashboard
 
         private void dashboard_Load(object sender, EventArgs e)
         {
-            Featured_Menu_Fpanel.Controls.Clear();
-            CreateFoodCard(
-    "Bacon and Eggs",
-    "₱129",
-    "Eggs served with crispy bacon.",
-    Image.FromFile(Path.Combine(Application.StartupPath, "images", "breakfast", "bacon and eggs.jpg"))
-);
+
+            FoodCard.CreateFoodCard(
+                "BBQ Ribs",
+                "₱189",
+                "Tender and juicy barbecue ribs.",
+                Image.FromFile(Path.Combine(Application.StartupPath, "images", "dinner foods", "bbq ribs.jpg")),
+                Featured_Menu_Fpanel
+            );
+            FoodCard.CreateFoodCard(
+               "BBQ Ribs",
+               "₱189",
+               "Tender and juicy barbecue ribs.",
+               Image.FromFile(Path.Combine(Application.StartupPath, "images", "dinner foods", "bbq ribs.jpg")),
+               Featured_Menu_Fpanel
+           );
+            FoodCard.CreateFoodCard(
+               "BBQ Ribs",
+               "₱189",
+               "Tender and juicy barbecue ribs.",
+               Image.FromFile(Path.Combine(Application.StartupPath, "images", "dinner foods", "bbq ribs.jpg")),
+               Featured_Menu_Fpanel
+           );
+            FoodCard.CreateFoodCard(
+                "BBQ Ribs",
+                "₱189",
+                "Tender and juicy barbecue ribs.",
+                Image.FromFile(Path.Combine(Application.StartupPath, "images", "dinner foods", "bbq ribs.jpg")),
+                Featured_Menu_Fpanel
+            ); 
+
+            FoodCard.CreateFoodCard(
+                "BBQ Ribs",
+                "₱189",
+                "Tender and juicy barbecue ribs.",
+                Image.FromFile(Path.Combine(Application.StartupPath, "images", "dinner foods", "bbq ribs.jpg")),
+               Recently_Added_fpanel
+            );
         }
 
         private void BestSellerlbl_Click(object sender, EventArgs e)
