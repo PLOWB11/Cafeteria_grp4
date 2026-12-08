@@ -74,6 +74,7 @@ namespace Cafeteria_Dashboard
         {
             InitializeComponent();
             this.dashboardForm = dashboardForm;
+            WindowState = FormWindowState.Maximized;
 
             foreach (PictureBox pictureBox in new[] { pictureBox1, pictureBox2, pictureBox3, pictureBox4, pictureBox5, pictureBox6 })
             {
@@ -273,6 +274,11 @@ namespace Cafeteria_Dashboard
         }
 
         private void food5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
         {
 
         }

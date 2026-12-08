@@ -78,7 +78,7 @@
             panel1.Location = new Point(0, 0);
             panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1670, 64);
+            panel1.Size = new Size(1620, 64);
             panel1.TabIndex = 0;
             panel1.Paint += panel1_Paint;
             // 
@@ -113,7 +113,7 @@
             CloseBtn.Cursor = Cursors.Hand;
             CloseBtn.Font = new Font("Segoe UI", 12F);
             CloseBtn.ForeColor = Color.White;
-            CloseBtn.Location = new Point(1631, 16);
+            CloseBtn.Location = new Point(1581, 16);
             CloseBtn.Name = "CloseBtn";
             CloseBtn.Size = new Size(19, 21);
             CloseBtn.TabIndex = 3;
@@ -127,7 +127,7 @@
             Maximizedbtn.Cursor = Cursors.Hand;
             Maximizedbtn.Font = new Font("Segoe UI", 12F);
             Maximizedbtn.ForeColor = Color.White;
-            Maximizedbtn.Location = new Point(1601, 16);
+            Maximizedbtn.Location = new Point(1551, 16);
             Maximizedbtn.Name = "Maximizedbtn";
             Maximizedbtn.Size = new Size(20, 21);
             Maximizedbtn.TabIndex = 2;
@@ -141,7 +141,7 @@
             Minimizedlbl2.Cursor = Cursors.Hand;
             Minimizedlbl2.Font = new Font("Segoe UI", 12F);
             Minimizedlbl2.ForeColor = Color.White;
-            Minimizedlbl2.Location = new Point(1571, 22);
+            Minimizedlbl2.Location = new Point(1521, 22);
             Minimizedlbl2.Name = "Minimizedlbl2";
             Minimizedlbl2.Size = new Size(31, 21);
             Minimizedlbl2.TabIndex = 1;
@@ -164,7 +164,7 @@
             // 
             // Dinnerfoodsbutton
             // 
-            Dinnerfoodsbutton.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
+            Dinnerfoodsbutton.Font = new Font("Microsoft Sans Serif", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
             Dinnerfoodsbutton.ForeColor = Color.Maroon;
             Dinnerfoodsbutton.Location = new Point(18, 370);
             Dinnerfoodsbutton.Margin = new Padding(3, 2, 3, 2);
@@ -177,7 +177,7 @@
             // 
             // lunchfoodsbutton
             // 
-            lunchfoodsbutton.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
+            lunchfoodsbutton.Font = new Font("Microsoft Sans Serif", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
             lunchfoodsbutton.ForeColor = Color.Maroon;
             lunchfoodsbutton.Location = new Point(17, 258);
             lunchfoodsbutton.Margin = new Padding(3, 2, 3, 2);
@@ -190,7 +190,7 @@
             // 
             // Breakfastbutton
             // 
-            Breakfastbutton.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
+            Breakfastbutton.Font = new Font("Microsoft Sans Serif", 19.7999973F, FontStyle.Bold | FontStyle.Italic);
             Breakfastbutton.ForeColor = Color.Maroon;
             Breakfastbutton.Location = new Point(17, 147);
             Breakfastbutton.Margin = new Padding(3, 2, 3, 2);
@@ -203,7 +203,7 @@
             // 
             // Randombutton
             // 
-            Randombutton.Font = new Font("Modern No. 20", 19.7999973F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            Randombutton.Font = new Font("Microsoft Sans Serif", 19.7999973F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             Randombutton.ForeColor = Color.Maroon;
             Randombutton.Location = new Point(15, 34);
             Randombutton.Margin = new Padding(3, 2, 3, 2);
@@ -217,22 +217,22 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Modern No. 20", 25.8000011F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label1.Font = new Font("Microsoft Sans Serif", 25.8000011F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Maroon;
             label1.Location = new Point(320, 74);
             label1.Name = "label1";
-            label1.Size = new Size(323, 36);
+            label1.Size = new Size(340, 39);
             label1.TabIndex = 4;
             label1.Text = "Find your next meal";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Modern No. 20", 16.2F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label2.Font = new Font("Microsoft Sans Serif", 16.2F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Gray;
             label2.Location = new Point(320, 117);
             label2.Name = "label2";
-            label2.Size = new Size(420, 24);
+            label2.Size = new Size(468, 26);
             label2.TabIndex = 5;
             label2.Text = "Choose a serving time to explore the menu";
             // 
@@ -245,6 +245,7 @@
             pictureBox1.Size = new Size(390, 158);
             pictureBox1.TabIndex = 6;
             pictureBox1.TabStop = false;
+            pictureBox1.Click += pictureBox1_Click;
             // 
             // pictureBox2
             // 
@@ -366,7 +367,6 @@
             Description.Size = new Size(1262, 165);
             Description.TabIndex = 18;
             Description.Text = "Choose a food category to view suggestions.";
-            Description.TextAlign = ContentAlignment.TopLeft;
             // 
             // Prev
             // 
@@ -398,9 +398,8 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = true;
             BackColor = Color.Snow;
-            ClientSize = new Size(1687, 826);
+            ClientSize = new Size(1620, 826);
             Controls.Add(Next);
             Controls.Add(Prev);
             Controls.Add(Description);
