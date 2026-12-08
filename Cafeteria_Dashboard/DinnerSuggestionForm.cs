@@ -61,6 +61,9 @@ namespace Cafeteria_Dashboard
             ["pretzels"] = "Food Description: Baked, knotted dough with a chewy interior and salted crust, either soft or hard and crunchy.\r\nIngredients: Wheat flour, yeast, water, coarse salt, baking soda or a lye bath, malt, sometimes butter.\r\nDietary Restrictions: Contains wheat and gluten. Some soft pretzels contain milk (butter). High in sodium.\r\nFood Safety Notice: Hard pretzels are shelf-stable when kept dry. Refrigerate soft pretzels served with cheese dip. Food-grade lye used in traditional baking is dangerous and must be handled only by trained people.\r\nNutritional Information: About 340 kcal; 3 g fat; 70 g carbohydrate; 9 g protein; 900 mg sodium (1 medium soft pretzel)."
         };
 
+        private const int FoodsPerPage = 6;
+        private string[] currentFoodImagePaths = Array.Empty<string>();
+        private int currentPageIndex;
         private readonly dashboard? dashboardForm;
 
         public DinnerSuggestionForm() : this(null)
@@ -148,17 +151,6 @@ namespace Cafeteria_Dashboard
         private void ShowFoodsFromCategory(string? categoryFolder)
         {
             string imagesDirectory = Path.Combine(AppContext.BaseDirectory, "images");
-            PictureBox[] pictureBoxes =
-            {
-                pictureBox1,
-                pictureBox2,
-                pictureBox3,
-                pictureBox4,
-                pictureBox5,
-                pictureBox6
-            };
-            Label[] foodLabels = { food1, food2, food3, food4, food5, food6 };
-
             if (!Directory.Exists(imagesDirectory))
             {
                 MessageBox.Show(this, "The food image folder could not be found.", "Images unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -175,38 +167,86 @@ namespace Cafeteria_Dashboard
                 return;
             }
 
+            SearchOption searchOption = categoryFolder == null
+                ? SearchOption.AllDirectories
+                : SearchOption.TopDirectoryOnly;
             string[] imagePaths = Directory
-                .EnumerateFiles(searchDirectory, "*.*", SearchOption.TopDirectoryOnly)
+                .EnumerateFiles(searchDirectory, "*.*", searchOption)
                 .Where(path => path.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase)
                     || path.EndsWith(".jpeg", StringComparison.OrdinalIgnoreCase)
                     || path.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
-                .OrderBy(_ => Random.Shared.Next())
-                .Take(pictureBoxes.Length)
+                .OrderBy(path => GetFoodName(path), StringComparer.CurrentCultureIgnoreCase)
                 .ToArray();
 
-            if (imagePaths.Length < pictureBoxes.Length)
+            if (imagePaths.Length == 0)
             {
-                MessageBox.Show(this, "There are not enough food images to fill the suggestions.", "Images unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "No food images were found in the selected category.", "Images unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            Description.Text = "Click a food picture to view its description.";
+            currentFoodImagePaths = imagePaths;
+            currentPageIndex = 0;
+            DisplayCurrentFoodPage();
+        }
+
+        private void Prev_Click(object? sender, EventArgs e)
+        {
+            if (currentPageIndex >= FoodsPerPage)
+            {
+                currentPageIndex -= FoodsPerPage;
+                DisplayCurrentFoodPage();
+            }
+        }
+
+        private void Next_Click(object? sender, EventArgs e)
+        {
+            if (currentPageIndex + FoodsPerPage < currentFoodImagePaths.Length)
+            {
+                currentPageIndex += FoodsPerPage;
+                DisplayCurrentFoodPage();
+            }
+        }
+
+        private void DisplayCurrentFoodPage()
+        {
+            PictureBox[] pictureBoxes = { pictureBox1, pictureBox2, pictureBox3, pictureBox4, pictureBox5, pictureBox6 };
+            Label[] foodLabels = { food1, food2, food3, food4, food5, food6 };
 
             for (int i = 0; i < pictureBoxes.Length; i++)
             {
+                int foodIndex = currentPageIndex + i;
                 Image? previousImage = pictureBoxes[i].Image;
                 pictureBoxes[i].Image = null;
                 previousImage?.Dispose();
 
-                using Image image = Image.FromFile(imagePaths[i]);
+                bool hasFood = foodIndex < currentFoodImagePaths.Length;
+                pictureBoxes[i].Visible = hasFood;
+                foodLabels[i].Visible = hasFood;
+                pictureBoxes[i].Tag = null;
+                foodLabels[i].Text = string.Empty;
+
+                if (!hasFood)
+                {
+                    continue;
+                }
+
+                string imagePath = currentFoodImagePaths[foodIndex];
+                using Image image = Image.FromFile(imagePath);
                 pictureBoxes[i].Image = new Bitmap(image);
                 pictureBoxes[i].SizeMode = PictureBoxSizeMode.Zoom;
-                pictureBoxes[i].Tag = imagePaths[i];
-
-                string foodName = Path.GetFileNameWithoutExtension(imagePaths[i])
-                    .Replace("scarambled eggs", "scrambled eggs", StringComparison.OrdinalIgnoreCase);
-                foodLabels[i].Text = System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(foodName);
+                pictureBoxes[i].Tag = imagePath;
+                foodLabels[i].Text = System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(GetFoodName(imagePath));
             }
+
+            Description.Text = "Click a food picture to view its description.";
+            Prev.Enabled = currentPageIndex > 0;
+            Next.Enabled = currentPageIndex + FoodsPerPage < currentFoodImagePaths.Length;
+        }
+
+        private static string GetFoodName(string imagePath)
+        {
+            return Path.GetFileNameWithoutExtension(imagePath)
+                .Replace("scarambled eggs", "scrambled eggs", StringComparison.OrdinalIgnoreCase);
         }
 
         private void FoodPicture_Click(object? sender, EventArgs e)

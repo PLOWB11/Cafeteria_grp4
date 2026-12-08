@@ -54,6 +54,8 @@
             food5 = new Label();
             food6 = new Label();
             Description = new Label();
+            Prev = new Button();
+            Next = new Button();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -208,7 +210,7 @@
             Randombutton.Name = "Randombutton";
             Randombutton.Size = new Size(262, 57);
             Randombutton.TabIndex = 1;
-            Randombutton.Text = "Random";
+            Randombutton.Text = "All Foods";
             Randombutton.UseVisualStyleBackColor = true;
             Randombutton.Click += button2_Click;
             // 
@@ -359,12 +361,38 @@
             // 
             Description.Font = new Font("Segoe UI", 10F);
             Description.ForeColor = Color.FromArgb(55, 35, 25);
-            Description.Location = new Point(357, 630);
+            Description.Location = new Point(357, 650);
             Description.Name = "Description";
-            Description.Size = new Size(1262, 180);
+            Description.Size = new Size(1262, 165);
             Description.TabIndex = 18;
-            Description.Text = "Click a food picture to view its description.";
+            Description.Text = "Choose a food category to view suggestions.";
             Description.TextAlign = ContentAlignment.TopLeft;
+            // 
+            // Prev
+            // 
+            Prev.BackColor = Color.Maroon;
+            Prev.Enabled = false;
+            Prev.ForeColor = Color.White;
+            Prev.Location = new Point(888, 615);
+            Prev.Name = "Prev";
+            Prev.Size = new Size(75, 25);
+            Prev.TabIndex = 19;
+            Prev.Text = "Prev";
+            Prev.UseVisualStyleBackColor = false;
+            Prev.Click += Prev_Click;
+            // 
+            // Next
+            // 
+            Next.BackColor = Color.Maroon;
+            Next.Enabled = false;
+            Next.ForeColor = Color.White;
+            Next.Location = new Point(991, 615);
+            Next.Name = "Next";
+            Next.Size = new Size(75, 25);
+            Next.TabIndex = 20;
+            Next.Text = "Next";
+            Next.UseVisualStyleBackColor = false;
+            Next.Click += Next_Click;
             // 
             // DinnerSuggestionForm
             // 
@@ -373,6 +401,8 @@
             AutoScroll = true;
             BackColor = Color.Snow;
             ClientSize = new Size(1687, 826);
+            Controls.Add(Next);
+            Controls.Add(Prev);
             Controls.Add(Description);
             Controls.Add(food6);
             Controls.Add(food5);
@@ -437,5 +467,7 @@
         private Label food5;
         private Label food6;
         private Label Description;
+        private Button Prev;
+        private Button Next;
     }
 }
