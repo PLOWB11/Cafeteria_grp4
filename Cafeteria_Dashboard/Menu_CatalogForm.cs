@@ -17,7 +17,7 @@ namespace Cafeteria_Dashboard
         public Menu_CatalogForm(dashboard? dashboardForm)
         {
             InitializeComponent();
-
+            FormDragHelper.EnableDrag(this, panel2);
             this.dashboardForm = dashboardForm;
 
             // Window settings
@@ -350,6 +350,32 @@ namespace Cafeteria_Dashboard
 
         private void greet_Click(object sender, EventArgs e)
         {
+        }
+
+        private void Backbtn_Click(object sender, EventArgs e)
+        {
+            if (dashboardForm != null)
+            {
+                dashboardForm.Show();
+                dashboardForm.Activate();
+            }
+
+            Close();
+        }
+
+        private void minimizedlbl_mcatalog_Click(object sender, EventArgs e)
+        {
+            WindowControlActions.Minimize(this);
+        }
+
+        private void maximizedlbl_mcatalog_Click(object sender, EventArgs e)
+        {
+            WindowControlActions.ToggleMaximize(this);
+        }
+
+        private void closelbl_mcatalog_Click(object sender, EventArgs e)
+        {
+            WindowControlActions.ExitApplication();
         }
     }
 }

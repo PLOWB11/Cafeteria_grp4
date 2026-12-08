@@ -30,10 +30,13 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Menu_CatalogForm));
             panel2 = new Panel();
+            Backbtn = new Button();
+            closelbl_mcatalog = new Label();
+            maximizedlbl_mcatalog = new Label();
+            minimizedlbl_mcatalog = new Label();
             label5 = new Label();
             Close_lbl = new Label();
             Maximized_lbl = new Label();
-            label1 = new Label();
             Minimized_lbl = new Label();
             Dashboardpanel_leftside = new Panel();
             ds_icon = new PictureBox();
@@ -69,21 +72,84 @@
             // panel2
             // 
             panel2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            panel2.BackColor = Color.Maroon;
+            panel2.Controls.Add(Backbtn);
+            panel2.Controls.Add(closelbl_mcatalog);
+            panel2.Controls.Add(maximizedlbl_mcatalog);
+            panel2.Controls.Add(minimizedlbl_mcatalog);
             panel2.Controls.Add(label5);
             panel2.Controls.Add(Close_lbl);
             panel2.Controls.Add(Maximized_lbl);
-            panel2.Controls.Add(label1);
             panel2.Controls.Add(Minimized_lbl);
-            panel2.Location = new Point(-72, 12);
+            panel2.Location = new Point(10, 5);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1727, 53);
+            panel2.Size = new Size(1661, 60);
             panel2.TabIndex = 5;
+            // 
+            // Backbtn
+            // 
+            Backbtn.BackColor = Color.White;
+            Backbtn.FlatAppearance.BorderSize = 0;
+            Backbtn.FlatStyle = FlatStyle.Flat;
+            Backbtn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            Backbtn.ForeColor = Color.Maroon;
+            Backbtn.Location = new Point(14, 3);
+            Backbtn.Name = "Backbtn";
+            Backbtn.Size = new Size(94, 54);
+            Backbtn.TabIndex = 10;
+            Backbtn.Text = "BACK";
+            Backbtn.UseVisualStyleBackColor = false;
+            Backbtn.Click += Backbtn_Click;
+            // 
+            // closelbl_mcatalog
+            // 
+            closelbl_mcatalog.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            closelbl_mcatalog.AutoSize = true;
+            closelbl_mcatalog.Cursor = Cursors.Hand;
+            closelbl_mcatalog.Font = new Font("Segoe UI", 12F);
+            closelbl_mcatalog.ForeColor = Color.White;
+            closelbl_mcatalog.Location = new Point(1631, 5);
+            closelbl_mcatalog.Name = "closelbl_mcatalog";
+            closelbl_mcatalog.Size = new Size(24, 28);
+            closelbl_mcatalog.TabIndex = 9;
+            closelbl_mcatalog.Text = "X";
+            closelbl_mcatalog.Click += closelbl_mcatalog_Click;
+            // 
+            // maximizedlbl_mcatalog
+            // 
+            maximizedlbl_mcatalog.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            maximizedlbl_mcatalog.AutoSize = true;
+            maximizedlbl_mcatalog.Cursor = Cursors.Hand;
+            maximizedlbl_mcatalog.Font = new Font("Segoe UI", 12F);
+            maximizedlbl_mcatalog.ForeColor = Color.White;
+            maximizedlbl_mcatalog.Location = new Point(1602, 5);
+            maximizedlbl_mcatalog.Name = "maximizedlbl_mcatalog";
+            maximizedlbl_mcatalog.Size = new Size(24, 28);
+            maximizedlbl_mcatalog.TabIndex = 8;
+            maximizedlbl_mcatalog.Text = "□";
+            maximizedlbl_mcatalog.Click += maximizedlbl_mcatalog_Click;
+            // 
+            // minimizedlbl_mcatalog
+            // 
+            minimizedlbl_mcatalog.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            minimizedlbl_mcatalog.AutoSize = true;
+            minimizedlbl_mcatalog.Cursor = Cursors.Hand;
+            minimizedlbl_mcatalog.Font = new Font("Segoe UI", 12F);
+            minimizedlbl_mcatalog.ForeColor = Color.White;
+            minimizedlbl_mcatalog.Location = new Point(1556, 7);
+            minimizedlbl_mcatalog.Name = "minimizedlbl_mcatalog";
+            minimizedlbl_mcatalog.Size = new Size(36, 28);
+            minimizedlbl_mcatalog.TabIndex = 7;
+            minimizedlbl_mcatalog.Text = "___";
+            minimizedlbl_mcatalog.Click += minimizedlbl_mcatalog_Click;
             // 
             // label5
             // 
             label5.AutoSize = true;
+            label5.BackColor = Color.Transparent;
             label5.Font = new Font("Segoe UI", 14F);
-            label5.Location = new Point(237, 11);
+            label5.ForeColor = Color.White;
+            label5.Location = new Point(664, 11);
             label5.Name = "label5";
             label5.Size = new Size(222, 32);
             label5.TabIndex = 0;
@@ -95,7 +161,7 @@
             Close_lbl.AutoSize = true;
             Close_lbl.Font = new Font("Segoe UI", 12F);
             Close_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Close_lbl.Location = new Point(3398, 4);
+            Close_lbl.Location = new Point(3332, 4);
             Close_lbl.Name = "Close_lbl";
             Close_lbl.Size = new Size(21, 28);
             Close_lbl.TabIndex = 6;
@@ -107,20 +173,11 @@
             Maximized_lbl.AutoSize = true;
             Maximized_lbl.Font = new Font("Segoe UI", 12F);
             Maximized_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Maximized_lbl.Location = new Point(3368, 4);
+            Maximized_lbl.Location = new Point(3302, 4);
             Maximized_lbl.Name = "Maximized_lbl";
             Maximized_lbl.Size = new Size(24, 28);
             Maximized_lbl.TabIndex = 5;
             Maximized_lbl.Text = "□";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(102, 11);
-            label1.Name = "label1";
-            label1.Size = new Size(82, 20);
-            label1.TabIndex = 0;
-            label1.Text = "CAFETERIA";
             // 
             // Minimized_lbl
             // 
@@ -128,7 +185,7 @@
             Minimized_lbl.AutoSize = true;
             Minimized_lbl.Font = new Font("Segoe UI", 9F);
             Minimized_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Minimized_lbl.Location = new Point(3335, 11);
+            Minimized_lbl.Location = new Point(3269, 11);
             Minimized_lbl.Name = "Minimized_lbl";
             Minimized_lbl.Size = new Size(27, 20);
             Minimized_lbl.TabIndex = 1;
@@ -224,7 +281,6 @@
             greet.Size = new Size(81, 35);
             greet.TabIndex = 1;
             greet.Text = "label2";
-            //greet.Click += greet_Click;
             // 
             // panel3
             // 
@@ -358,6 +414,7 @@
             flowMenuCatalog.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             flowMenuCatalog.AutoScroll = true;
             flowMenuCatalog.BackColor = Color.AntiqueWhite;
+            flowMenuCatalog.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             flowMenuCatalog.Location = new Point(377, 233);
             flowMenuCatalog.Margin = new Padding(3, 4, 3, 4);
             flowMenuCatalog.Name = "flowMenuCatalog";
@@ -401,7 +458,6 @@
         private Label label5;
         private Label Close_lbl;
         private Label Maximized_lbl;
-        private Label label1;
         private Label Minimized_lbl;
         private Panel Dashboardpanel_leftside;
         private PictureBox ds_icon;
@@ -424,5 +480,9 @@
         private Button btnBreakfast;
         private Button btnAll;
         private FlowLayoutPanel flowMenuCatalog;
+        private Label closelbl_mcatalog;
+        private Label maximizedlbl_mcatalog;
+        private Label minimizedlbl_mcatalog;
+        private Button Backbtn;
     }
 }

@@ -249,7 +249,7 @@ namespace Cafeteria_Dashboard
             Minimized_lbl.Cursor = Cursors.Hand;
             Minimized_lbl.Font = new Font("Segoe UI", 12F);
             Minimized_lbl.ForeColor = Color.White;
-            Minimized_lbl.Location = new Point(1408, 11);
+            Minimized_lbl.Location = new Point(1397, 5);
             Minimized_lbl.Name = "Minimized_lbl";
             Minimized_lbl.Size = new Size(36, 28);
             Minimized_lbl.TabIndex = 1;
