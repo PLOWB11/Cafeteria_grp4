@@ -33,9 +33,9 @@ namespace Cafeteria_Dashboard
             btnBeverages.Click += btnBeverages_Click;
 
             // Window control events
-            Close_lbl.Click += Close_lbl_Click;
-            Minimized_lbl.Click += Minimized_lbl_Click;
-            Maximized_lbl.Click += Maximized_lbl_Click;
+          //  Close_lbl.Click += Close_lbl_Click;
+            //Minimized_lbl.Click += Minimized_lbl_Click;
+           // Maximized_lbl.Click += Maximized_lbl_Click;
 
             // Search event
             SearchbarTxtbox.TextChanged += SearchbarTxtbox_TextChanged;
@@ -331,22 +331,9 @@ namespace Cafeteria_Dashboard
             WindowState = FormWindowState.Minimized;
         }
 
-        private void Maximized_lbl_Click(object sender, EventArgs e)
-        {
-            if (WindowState == FormWindowState.Maximized)
-            {
-                WindowState = FormWindowState.Normal;
-            }
-            else
-            {
-                WindowState = FormWindowState.Maximized;
-            }
-        }
+        
 
-        private void Close_lbl_Click(object sender, EventArgs e)
-        {
-            Close();
-        }
+       
 
         private void greet_Click(object sender, EventArgs e)
         {

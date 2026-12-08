@@ -209,7 +209,7 @@ namespace Cafeteria_Dashboard
             panel2.Controls.Add(label1);
             panel2.Location = new Point(5, 5);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1499, 37);
+            panel2.Size = new Size(1646, 37);
             panel2.TabIndex = 4;
             panel2.Paint += panel2_Paint;
             panel2.MouseDown += panel2_MouseDown;
@@ -221,7 +221,7 @@ namespace Cafeteria_Dashboard
             Close_lbl.Cursor = Cursors.Hand;
             Close_lbl.Font = new Font("Segoe UI", 12F);
             Close_lbl.ForeColor = Color.White;
-            Close_lbl.Location = new Point(1470, 4);
+            Close_lbl.Location = new Point(1617, 4);
             Close_lbl.Name = "Close_lbl";
             Close_lbl.Size = new Size(24, 28);
             Close_lbl.TabIndex = 6;
@@ -235,7 +235,7 @@ namespace Cafeteria_Dashboard
             Maximized_lbl.Cursor = Cursors.Hand;
             Maximized_lbl.Font = new Font("Segoe UI", 12F);
             Maximized_lbl.ForeColor = Color.White;
-            Maximized_lbl.Location = new Point(1441, 4);
+            Maximized_lbl.Location = new Point(1588, 4);
             Maximized_lbl.Name = "Maximized_lbl";
             Maximized_lbl.Size = new Size(24, 28);
             Maximized_lbl.TabIndex = 5;
@@ -249,7 +249,7 @@ namespace Cafeteria_Dashboard
             Minimized_lbl.Cursor = Cursors.Hand;
             Minimized_lbl.Font = new Font("Segoe UI", 12F);
             Minimized_lbl.ForeColor = Color.White;
-            Minimized_lbl.Location = new Point(1397, 5);
+            Minimized_lbl.Location = new Point(1544, 5);
             Minimized_lbl.Name = "Minimized_lbl";
             Minimized_lbl.Size = new Size(36, 28);
             Minimized_lbl.TabIndex = 1;
@@ -304,9 +304,9 @@ namespace Cafeteria_Dashboard
             // 
             Dashboardpanel_rightside.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             Dashboardpanel_rightside.BackColor = Color.Maroon;
-            Dashboardpanel_rightside.Location = new Point(1204, 51);
+            Dashboardpanel_rightside.Location = new Point(1367, 51);
             Dashboardpanel_rightside.Name = "Dashboardpanel_rightside";
-            Dashboardpanel_rightside.Size = new Size(290, 753);
+            Dashboardpanel_rightside.Size = new Size(274, 753);
             Dashboardpanel_rightside.TabIndex = 8;
             // 
             // Featured_Menu_Fpanel
@@ -314,7 +314,7 @@ namespace Cafeteria_Dashboard
             Featured_Menu_Fpanel.BackColor = Color.Maroon;
             Featured_Menu_Fpanel.Location = new Point(320, 158);
             Featured_Menu_Fpanel.Name = "Featured_Menu_Fpanel";
-            Featured_Menu_Fpanel.Size = new Size(795, 301);
+            Featured_Menu_Fpanel.Size = new Size(1020, 301);
             Featured_Menu_Fpanel.TabIndex = 9;
             Featured_Menu_Fpanel.Paint += Featured_Menu_Fpanel_Paint;
             Featured_Menu_Fpanel.MouseHover += Featured_Menu_Fpanel_MouseHover;
@@ -347,7 +347,7 @@ namespace Cafeteria_Dashboard
             Recently_Added_fpanel.Location = new Point(320, 519);
             Recently_Added_fpanel.Margin = new Padding(3, 2, 3, 2);
             Recently_Added_fpanel.Name = "Recently_Added_fpanel";
-            Recently_Added_fpanel.Size = new Size(795, 271);
+            Recently_Added_fpanel.Size = new Size(964, 271);
             Recently_Added_fpanel.TabIndex = 12;
             Recently_Added_fpanel.Paint += Recently_Added_fpanel_Paint;
             // 
@@ -356,7 +356,7 @@ namespace Cafeteria_Dashboard
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Snow;
-            ClientSize = new Size(1506, 848);
+            ClientSize = new Size(1653, 848);
             Controls.Add(Recently_Added_fpanel);
             Controls.Add(Recently_added_lbl);
             Controls.Add(BestSellerlbl);
@@ -388,66 +388,7 @@ namespace Cafeteria_Dashboard
             //createcard
 
         }
-        private void CreateFoodCard(string foodName, string priceText,
-    string foodDescription, Image foodImage)
-        {
-            // Main Card
-            Panel card = new Panel();
 
-            card.Size = new Size(220, 250);
-            card.Margin = new Padding(10);
-            card.BackColor = Color.White;
-            card.BorderStyle = BorderStyle.FixedSingle;
-
-            // Food Image
-            PictureBox picture = new PictureBox();
-
-            picture.Size = new Size(200, 150);
-            picture.Location = new Point(10, 10);
-            picture.SizeMode = PictureBoxSizeMode.Zoom;
-            picture.Image = foodImage;
-
-            // Food Name
-            Label name = new Label();
-
-            name.Text = foodName;
-            name.Location = new Point(10, 165);
-            name.Size = new Size(190, 25);
-            name.Font = new Font("Arial", 11, FontStyle.Bold);
-
-            // Food Price
-            Label price = new Label();
-
-            price.Text = priceText;
-            price.Location = new Point(10, 195);
-            price.AutoSize = true;
-            price.ForeColor = Color.FromArgb(0, 98, 65);
-            price.Font = new Font("Arial", 11, FontStyle.Bold);
-
-            // Favorite Button
-            Button heart = new Button();
-
-            heart.Text = "♥";
-            heart.Location = new Point(175, 195);
-            heart.Size = new Size(30, 30);
-            heart.FlatStyle = FlatStyle.Flat;
-            heart.FlatAppearance.BorderSize = 0;
-            heart.ForeColor = Color.Red;
-            heart.BackColor = Color.White;
-
-            // Description Tooltip
-            ToolTip foodTip = new ToolTip();
-            foodTip.SetToolTip(picture, foodDescription);
-
-            // Add controls to card
-            card.Controls.Add(picture);
-            card.Controls.Add(name);
-            card.Controls.Add(price);
-            card.Controls.Add(heart);
-
-            // Add card to Featured Menu
-            Featured_Menu_Fpanel.Controls.Add(card);
-        }
 
         #endregion
 

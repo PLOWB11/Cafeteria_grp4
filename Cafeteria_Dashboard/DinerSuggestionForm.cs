@@ -271,5 +271,10 @@ namespace Cafeteria_Dashboard
         {
 
         }
+
+        private void food5_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
