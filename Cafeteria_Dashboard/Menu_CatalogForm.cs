@@ -1,14 +1,14 @@
 ﻿
 using System;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 
 namespace Cafeteria_Dashboard
 {
     public partial class Menu_CatalogForm : Form
-    {
+    {//ghfghfg
         private readonly dashboard? dashboardForm;
-        private readonly List<Image> menuImages = new();
 
         public Menu_CatalogForm() : this(null)
         {
@@ -17,31 +17,28 @@ namespace Cafeteria_Dashboard
         public Menu_CatalogForm(dashboard? dashboardForm)
         {
             InitializeComponent();
+
             this.dashboardForm = dashboardForm;
+
+            // Window settings
             WindowState = FormWindowState.Maximized;
 
-            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
-            {
-                LoadMenuImages();
-            }
-        }
+            // Category button events
+            btnAll.Click += btnAll_Click;
+            btnBreakfast.Click += btnBreakfast_Click;
+            btnLunch.Click += btnLunch_Click;
+            btnDinner.Click += btnDinner_Click;
+            btnSnacksAppetizers.Click += btnSnacksAppetizers_Click;
+            btnDesserts.Click += btnDesserts_Click;
+            btnBeverages.Click += btnBeverages_Click;
 
-        private void LoadMenuImages()
-        {
-            SetMenuImage(chickenAdoboButton, "breakfast", "bacon and eggs.jpg", "Bacon and Eggs", "Add to Favorites  ♥");
-            SetMenuImage(beefTapaButton, "breakfast", "bagels.jpg", "Bagels", "Add to Favorites  ♥");
-            SetMenuImage(pancitCantonButton, "lunch foods", "chicken sandwich.jpg", "Chicken Sandwich", "Add to Favorites  ♥");
-            SetMenuImage(chickenSandwichButton, "dinner foods", "roasted chicken.jpg", "Roasted Chicken", "Add to Favorites  ♥");
-            SetMenuImage(gardenSaladButton, "snacks and appetizers", "chicken wings.jpg", "Chicken Wings", "Add to Favorites  ♥");
-            SetMenuImage(icedCoffeeButton, "dessert", "brownies.jpg", "Brownies", "Add to Favorites  ♥");
+            // Window control events
+            Close_lbl.Click += Close_lbl_Click;
+            Minimized_lbl.Click += Minimized_lbl_Click;
+            Maximized_lbl.Click += Maximized_lbl_Click;
 
-            FormClosed += (_, _) =>
-            {
-                foreach (var image in menuImages)
-                {
-                    image.Dispose();
-                }
-            };
+            // Search event
+            SearchbarTxtbox.TextChanged += SearchbarTxtbox_TextChanged;
         }
 
         // =========================================
@@ -63,6 +60,9 @@ namespace Cafeteria_Dashboard
             card.BackColor = Color.White;
             card.BorderStyle = BorderStyle.FixedSingle;
 
+            // Store category for filtering
+            card.Tag = category;
+
             PictureBox picture = new PictureBox();
 
             picture.Width = 210;
@@ -70,6 +70,12 @@ namespace Cafeteria_Dashboard
             picture.Location = new Point(10, 10);
             picture.SizeMode = PictureBoxSizeMode.Zoom;
             picture.Image = foodImage;
+
+            // Dispose image when card is removed
+            card.Disposed += (s, e) =>
+            {
+                picture.Image?.Dispose();
+            };
 
             Label name = new Label();
 
@@ -113,11 +119,71 @@ namespace Cafeteria_Dashboard
             flowMenuCatalog.Controls.Add(card);
         }
 
-       
+        // =========================================
+        // LOAD FOOD IMAGE
+        // =========================================
+
+        private Image LoadFoodImage(string fileName)
+        {
+            string imagePath = Path.Combine(
+                Application.StartupPath,
+                "Images",
+                fileName
+            );
+
+            if (File.Exists(imagePath))
+            {
+                using (Image original = Image.FromFile(imagePath))
+                {
+                    return new Bitmap(original);
+                }
+            }
+
+            // Placeholder if image is missing
+            Bitmap placeholder = new Bitmap(210, 165);
+
+            using (Graphics g = Graphics.FromImage(placeholder))
+            {
+                g.Clear(Color.LightGray);
+
+                using (Font font = new Font("Arial", 11))
+                using (Brush brush = new SolidBrush(Color.Black))
+                {
+                    g.DrawString(
+                        "Image not found",
+                        font,
+                        brush,
+                        35,
+                        70
+                    );
+                }
+            }
+
+            return placeholder;
+        }
+
+        // =========================================
+        // CLEAR FOOD CARDS
+        // =========================================
+
+        private void ClearFoodCards()
+        {
+            while (flowMenuCatalog.Controls.Count > 0)
+            {
+                Control control = flowMenuCatalog.Controls[0];
+
+                flowMenuCatalog.Controls.Remove(control);
+                control.Dispose();
+            }
+        }
+
+        // =========================================
+        // LOAD SAMPLE FOODS
+        // =========================================
 
         private void LoadSampleFoods()
         {
-            flowMenuCatalog.Controls.Clear();
+            ClearFoodCards();
 
             // BREAKFAST
             CreateFoodCard(1, "Pancakes", 120,
@@ -153,65 +219,19 @@ namespace Cafeteria_Dashboard
                 "Beverages", LoadFoodImage("tea.jpg"));
         }
 
-       
-
-        private Image LoadFoodImage(string fileName)
-        {
-            string imagePath = System.IO.Path.Combine(
-                Application.StartupPath,
-                "Images",
-                fileName
-            );
-
-            if (System.IO.File.Exists(imagePath))
-            {
-                using (Image original = Image.FromFile(imagePath))
-                {
-                    return new Bitmap(original);
-                }
-            }
-
-            // Show placeholder if image is missing
-            Bitmap placeholder = new Bitmap(210, 165);
-
-            using (Graphics g = Graphics.FromImage(placeholder))
-            {
-                g.Clear(Color.LightGray);
-
-                using (Font font = new Font("Arial", 11))
-                using (Brush brush = new SolidBrush(Color.Black))
-                {
-                    g.DrawString("Image not found", font, brush, 35, 70);
-                }
-            }
-
-            return placeholder;
-        }
-
         // =========================================
         // FILTER FOOD BY CATEGORY
         // =========================================
 
         private void FilterCategory(string category)
         {
-            flowMenuCatalog.Controls.Clear();
-
-            
             LoadSampleFoods();
 
             foreach (Control control in flowMenuCatalog.Controls)
             {
-                Panel card = control as Panel;
-
-                if (card != null)
+                if (control is Panel card)
                 {
-                    string foodCategory = "";
-
-                    foreach (Control item in card.Controls)
-                    {
-                        // Category is stored in the card's Tag
-                        foodCategory = card.Tag?.ToString() ?? "";
-                    }
+                    string foodCategory = card.Tag?.ToString() ?? "";
 
                     card.Visible =
                         category == "All" ||
@@ -235,7 +255,7 @@ namespace Cafeteria_Dashboard
 
         private void btnAll_Click(object sender, EventArgs e)
         {
-            LoadSampleFoods();
+            FilterCategory("All");
         }
 
         private void btnBreakfast_Click(object sender, EventArgs e)
@@ -262,10 +282,6 @@ namespace Cafeteria_Dashboard
         {
             FilterCategory("Desserts");
         }
-            var imagePath = Path.Combine(AppContext.BaseDirectory, "images", category, fileName);
-            using var imageStream = File.OpenRead(imagePath);
-            using var sourceImage = Image.FromStream(imageStream);
-            var cardImage = new Bitmap(sourceImage.Width, sourceImage.Height);
 
         private void btnBeverages_Click(object sender, EventArgs e)
         {
@@ -273,26 +289,63 @@ namespace Cafeteria_Dashboard
         }
 
         // =========================================
-        // WINDOW EVENTS
+        // SEARCH FOOD
         // =========================================
 
-        private void Minimizedlbl3_Click(object sender, EventArgs e)
+        private void SearchbarTxtbox_TextChanged(object sender, EventArgs e)
         {
-            ReturnToDashboard();
-        }
+            string searchText = SearchbarTxtbox.Text.Trim();
 
-        private void ReturnToDashboard()
-        {
-            if (this.WindowState == FormWindowState.Maximized)
-                this.WindowState = FormWindowState.Normal;
-            else
-                this.WindowState = FormWindowState.Maximized;
+            foreach (Control control in flowMenuCatalog.Controls)
+            {
+                if (control is Panel card)
+                {
+                    Label foodName = null;
+
+                    foreach (Control item in card.Controls)
+                    {
+                        if (item is Label label)
+                        {
+                            foodName = label;
+                            break;
+                        }
+                    }
+
+                    if (foodName != null)
+                    {
+                        card.Visible = foodName.Text.IndexOf(
+                            searchText,
+                            StringComparison.OrdinalIgnoreCase
+                        ) >= 0;
+                    }
+                }
             }
         }
 
-        private void Closelbl3_Click(object sender, EventArgs e)
+        // =========================================
+        // WINDOW EVENTS
+        // =========================================
+
+        private void Minimized_lbl_Click(object sender, EventArgs e)
         {
-            WindowControlActions.ExitApplication();
+            WindowState = FormWindowState.Minimized;
+        }
+
+        private void Maximized_lbl_Click(object sender, EventArgs e)
+        {
+            if (WindowState == FormWindowState.Maximized)
+            {
+                WindowState = FormWindowState.Normal;
+            }
+            else
+            {
+                WindowState = FormWindowState.Maximized;
+            }
+        }
+
+        private void Close_lbl_Click(object sender, EventArgs e)
+        {
+            Close();
         }
 
         private void greet_Click(object sender, EventArgs e)

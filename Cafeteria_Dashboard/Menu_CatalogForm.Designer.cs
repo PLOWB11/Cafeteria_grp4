@@ -74,19 +74,18 @@
             panel2.Controls.Add(Maximized_lbl);
             panel2.Controls.Add(label1);
             panel2.Controls.Add(Minimized_lbl);
-            panel2.Location = new Point(-63, 9);
-            panel2.Margin = new Padding(3, 2, 3, 2);
+            panel2.Location = new Point(-72, 12);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1599, 40);
+            panel2.Size = new Size(1727, 53);
             panel2.TabIndex = 5;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 14F);
-            label5.Location = new Point(207, 8);
+            label5.Location = new Point(237, 11);
             label5.Name = "label5";
-            label5.Size = new Size(176, 25);
+            label5.Size = new Size(222, 32);
             label5.TabIndex = 0;
             label5.Text = "CAFETERIA MENU'S";
             // 
@@ -96,9 +95,9 @@
             Close_lbl.AutoSize = true;
             Close_lbl.Font = new Font("Segoe UI", 12F);
             Close_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Close_lbl.Location = new Point(2973, 3);
+            Close_lbl.Location = new Point(3398, 4);
             Close_lbl.Name = "Close_lbl";
-            Close_lbl.Size = new Size(17, 21);
+            Close_lbl.Size = new Size(21, 28);
             Close_lbl.TabIndex = 6;
             Close_lbl.Text = "x";
             // 
@@ -108,18 +107,18 @@
             Maximized_lbl.AutoSize = true;
             Maximized_lbl.Font = new Font("Segoe UI", 12F);
             Maximized_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Maximized_lbl.Location = new Point(2947, 3);
+            Maximized_lbl.Location = new Point(3368, 4);
             Maximized_lbl.Name = "Maximized_lbl";
-            Maximized_lbl.Size = new Size(20, 21);
+            Maximized_lbl.Size = new Size(24, 28);
             Maximized_lbl.TabIndex = 5;
             Maximized_lbl.Text = "□";
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(89, 8);
+            label1.Location = new Point(102, 11);
             label1.Name = "label1";
-            label1.Size = new Size(66, 15);
+            label1.Size = new Size(82, 20);
             label1.TabIndex = 0;
             label1.Text = "CAFETERIA";
             // 
@@ -129,9 +128,9 @@
             Minimized_lbl.AutoSize = true;
             Minimized_lbl.Font = new Font("Segoe UI", 9F);
             Minimized_lbl.ForeColor = SystemColors.ActiveCaptionText;
-            Minimized_lbl.Location = new Point(2918, 8);
+            Minimized_lbl.Location = new Point(3335, 11);
             Minimized_lbl.Name = "Minimized_lbl";
-            Minimized_lbl.Size = new Size(22, 15);
+            Minimized_lbl.Size = new Size(27, 20);
             Minimized_lbl.TabIndex = 1;
             Minimized_lbl.Text = "___";
             // 
@@ -146,19 +145,17 @@
             Dashboardpanel_leftside.Controls.Add(label2);
             Dashboardpanel_leftside.Controls.Add(Favoritelbl);
             Dashboardpanel_leftside.Controls.Add(greet);
-            Dashboardpanel_leftside.Location = new Point(1, 82);
-            Dashboardpanel_leftside.Margin = new Padding(3, 2, 3, 2);
+            Dashboardpanel_leftside.Location = new Point(1, 109);
             Dashboardpanel_leftside.Name = "Dashboardpanel_leftside";
-            Dashboardpanel_leftside.Size = new Size(298, 603);
+            Dashboardpanel_leftside.Size = new Size(341, 804);
             Dashboardpanel_leftside.TabIndex = 6;
             // 
             // ds_icon
             // 
             ds_icon.Image = Properties.Resources.DS_icon;
-            ds_icon.Location = new Point(31, 305);
-            ds_icon.Margin = new Padding(3, 2, 3, 2);
+            ds_icon.Location = new Point(35, 407);
             ds_icon.Name = "ds_icon";
-            ds_icon.Size = new Size(35, 33);
+            ds_icon.Size = new Size(40, 44);
             ds_icon.SizeMode = PictureBoxSizeMode.Zoom;
             ds_icon.TabIndex = 7;
             ds_icon.TabStop = false;
@@ -166,10 +163,9 @@
             // menu_icon
             // 
             menu_icon.Image = Properties.Resources.menu_icon;
-            menu_icon.Location = new Point(31, 228);
-            menu_icon.Margin = new Padding(3, 2, 3, 2);
+            menu_icon.Location = new Point(35, 304);
             menu_icon.Name = "menu_icon";
-            menu_icon.Size = new Size(35, 33);
+            menu_icon.Size = new Size(40, 44);
             menu_icon.SizeMode = PictureBoxSizeMode.Zoom;
             menu_icon.TabIndex = 6;
             menu_icon.TabStop = false;
@@ -177,10 +173,9 @@
             // favorites_icon
             // 
             favorites_icon.Image = (Image)resources.GetObject("favorites_icon.Image");
-            favorites_icon.Location = new Point(31, 153);
-            favorites_icon.Margin = new Padding(3, 2, 3, 2);
+            favorites_icon.Location = new Point(35, 204);
             favorites_icon.Name = "favorites_icon";
-            favorites_icon.Size = new Size(35, 33);
+            favorites_icon.Size = new Size(40, 44);
             favorites_icon.SizeMode = PictureBoxSizeMode.Zoom;
             favorites_icon.TabIndex = 5;
             favorites_icon.TabStop = false;
@@ -190,9 +185,9 @@
             DinnerSuggestionlbl.AutoSize = true;
             DinnerSuggestionlbl.Font = new Font("Segoe UI", 16F);
             DinnerSuggestionlbl.ForeColor = SystemColors.ButtonHighlight;
-            DinnerSuggestionlbl.Location = new Point(64, 310);
+            DinnerSuggestionlbl.Location = new Point(73, 413);
             DinnerSuggestionlbl.Name = "DinnerSuggestionlbl";
-            DinnerSuggestionlbl.Size = new Size(191, 30);
+            DinnerSuggestionlbl.Size = new Size(236, 37);
             DinnerSuggestionlbl.TabIndex = 4;
             DinnerSuggestionlbl.Text = "Dinner Suggestion";
             // 
@@ -202,9 +197,9 @@
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 16F);
             label2.ForeColor = SystemColors.ButtonHighlight;
-            label2.Location = new Point(64, 233);
+            label2.Location = new Point(73, 311);
             label2.Name = "label2";
-            label2.Size = new Size(149, 30);
+            label2.Size = new Size(185, 37);
             label2.TabIndex = 3;
             label2.Text = "Menu Catalog";
             // 
@@ -213,9 +208,9 @@
             Favoritelbl.AutoSize = true;
             Favoritelbl.Font = new Font("Segoe UI", 16F);
             Favoritelbl.ForeColor = SystemColors.ButtonHighlight;
-            Favoritelbl.Location = new Point(64, 158);
+            Favoritelbl.Location = new Point(73, 211);
             Favoritelbl.Name = "Favoritelbl";
-            Favoritelbl.Size = new Size(99, 30);
+            Favoritelbl.Size = new Size(122, 37);
             Favoritelbl.TabIndex = 2;
             Favoritelbl.Text = "Favorites";
             // 
@@ -224,9 +219,9 @@
             greet.AutoSize = true;
             greet.Font = new Font("Segoe UI", 15F);
             greet.ForeColor = SystemColors.ButtonHighlight;
-            greet.Location = new Point(8, 10);
+            greet.Location = new Point(9, 13);
             greet.Name = "greet";
-            greet.Size = new Size(65, 28);
+            greet.Size = new Size(81, 35);
             greet.TabIndex = 1;
             greet.Text = "label2";
             greet.Click += greet_Click;
@@ -234,10 +229,9 @@
             // panel3
             // 
             panel3.BackColor = Color.Maroon;
-            panel3.Location = new Point(3, 32);
-            panel3.Margin = new Padding(3, 2, 3, 2);
+            panel3.Location = new Point(3, 44);
             panel3.Name = "panel3";
-            panel3.Size = new Size(739, 40);
+            panel3.Size = new Size(845, 53);
             panel3.TabIndex = 7;
             // 
             // flowLayoutPanel1
@@ -247,19 +241,17 @@
             flowLayoutPanel1.Controls.Add(pictureBox1);
             flowLayoutPanel1.Controls.Add(SearchbarTxtbox);
             flowLayoutPanel1.Controls.Add(panel3);
-            flowLayoutPanel1.Location = new Point(341, 53);
-            flowLayoutPanel1.Margin = new Padding(3, 2, 3, 2);
+            flowLayoutPanel1.Location = new Point(390, 71);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(724, 36);
+            flowLayoutPanel1.Size = new Size(827, 48);
             flowLayoutPanel1.TabIndex = 5;
             // 
             // pictureBox1
             // 
             pictureBox1.Image = Properties.Resources.searchicon;
-            pictureBox1.Location = new Point(3, 2);
-            pictureBox1.Margin = new Padding(3, 2, 3, 2);
+            pictureBox1.Location = new Point(3, 3);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(37, 26);
+            pictureBox1.Size = new Size(42, 35);
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox1.TabIndex = 6;
             pictureBox1.TabStop = false;
@@ -269,12 +261,11 @@
             SearchbarTxtbox.Anchor = AnchorStyles.Top;
             SearchbarTxtbox.BorderStyle = BorderStyle.None;
             SearchbarTxtbox.Font = new Font("Segoe UI", 12F);
-            SearchbarTxtbox.Location = new Point(46, 2);
-            SearchbarTxtbox.Margin = new Padding(3, 2, 3, 2);
+            SearchbarTxtbox.Location = new Point(51, 3);
             SearchbarTxtbox.Multiline = true;
             SearchbarTxtbox.Name = "SearchbarTxtbox";
             SearchbarTxtbox.PlaceholderText = "Search";
-            SearchbarTxtbox.Size = new Size(402, 26);
+            SearchbarTxtbox.Size = new Size(459, 35);
             SearchbarTxtbox.TabIndex = 7;
             // 
             // pnlCategories
@@ -286,70 +277,78 @@
             pnlCategories.Controls.Add(btnLunch);
             pnlCategories.Controls.Add(btnBreakfast);
             pnlCategories.Controls.Add(btnAll);
-            pnlCategories.Location = new Point(330, 110);
+            pnlCategories.Location = new Point(377, 147);
+            pnlCategories.Margin = new Padding(3, 4, 3, 4);
             pnlCategories.Name = "pnlCategories";
-            pnlCategories.Size = new Size(735, 55);
+            pnlCategories.Size = new Size(840, 73);
             pnlCategories.TabIndex = 7;
             // 
             // btnBeverages
             // 
-            btnBeverages.Location = new Point(548, 7);
+            btnBeverages.Location = new Point(626, 9);
+            btnBeverages.Margin = new Padding(3, 4, 3, 4);
             btnBeverages.Name = "btnBeverages";
-            btnBeverages.Size = new Size(90, 40);
+            btnBeverages.Size = new Size(103, 53);
             btnBeverages.TabIndex = 6;
             btnBeverages.Text = "BEVERAGES";
             btnBeverages.UseVisualStyleBackColor = true;
             // 
             // btnDesserts
             // 
-            btnDesserts.Location = new Point(463, 7);
+            btnDesserts.Location = new Point(529, 9);
+            btnDesserts.Margin = new Padding(3, 4, 3, 4);
             btnDesserts.Name = "btnDesserts";
-            btnDesserts.Size = new Size(80, 40);
+            btnDesserts.Size = new Size(91, 53);
             btnDesserts.TabIndex = 5;
             btnDesserts.Text = "DESSERTS";
             btnDesserts.UseVisualStyleBackColor = true;
             // 
             // btnSnacksAppetizers
             // 
-            btnSnacksAppetizers.Location = new Point(313, 7);
+            btnSnacksAppetizers.Location = new Point(358, 9);
+            btnSnacksAppetizers.Margin = new Padding(3, 4, 3, 4);
             btnSnacksAppetizers.Name = "btnSnacksAppetizers";
-            btnSnacksAppetizers.Size = new Size(145, 40);
+            btnSnacksAppetizers.Size = new Size(166, 53);
             btnSnacksAppetizers.TabIndex = 4;
             btnSnacksAppetizers.Text = "SNACKS & APPETIZERS";
             btnSnacksAppetizers.UseVisualStyleBackColor = true;
             // 
             // btnDinner
             // 
-            btnDinner.Location = new Point(238, 7);
+            btnDinner.Location = new Point(272, 9);
+            btnDinner.Margin = new Padding(3, 4, 3, 4);
             btnDinner.Name = "btnDinner";
-            btnDinner.Size = new Size(70, 40);
+            btnDinner.Size = new Size(80, 53);
             btnDinner.TabIndex = 3;
             btnDinner.Text = "DINNER";
             btnDinner.UseVisualStyleBackColor = true;
             // 
             // btnLunch
             // 
-            btnLunch.Location = new Point(163, 7);
+            btnLunch.Location = new Point(186, 9);
+            btnLunch.Margin = new Padding(3, 4, 3, 4);
             btnLunch.Name = "btnLunch";
-            btnLunch.Size = new Size(70, 40);
+            btnLunch.Size = new Size(80, 53);
             btnLunch.TabIndex = 2;
             btnLunch.Text = "LUNCH";
             btnLunch.UseVisualStyleBackColor = true;
             // 
             // btnBreakfast
             // 
-            btnBreakfast.Location = new Point(68, 7);
+            btnBreakfast.Location = new Point(78, 9);
+            btnBreakfast.Margin = new Padding(3, 4, 3, 4);
             btnBreakfast.Name = "btnBreakfast";
-            btnBreakfast.Size = new Size(90, 40);
+            btnBreakfast.Size = new Size(103, 53);
             btnBreakfast.TabIndex = 1;
             btnBreakfast.Text = "BREAKFAST";
             btnBreakfast.UseVisualStyleBackColor = true;
             // 
             // btnAll
             // 
-            btnAll.Location = new Point(3, 7);
+            btnAll.Location = new Point(3, 9);
+            btnAll.Margin = new Padding(3, 4, 3, 4);
             btnAll.Name = "btnAll";
-            btnAll.Size = new Size(60, 40);
+            btnAll.Size = new Size(69, 53);
             btnAll.TabIndex = 0;
             btnAll.Text = "ALL";
             btnAll.UseVisualStyleBackColor = true;
@@ -359,24 +358,26 @@
             flowMenuCatalog.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             flowMenuCatalog.AutoScroll = true;
             flowMenuCatalog.BackColor = Color.AntiqueWhite;
-            flowMenuCatalog.Location = new Point(330, 175);
+            flowMenuCatalog.Location = new Point(377, 233);
+            flowMenuCatalog.Margin = new Padding(3, 4, 3, 4);
             flowMenuCatalog.Name = "flowMenuCatalog";
-            flowMenuCatalog.Padding = new Padding(10);
-            flowMenuCatalog.Size = new Size(1120, 490);
+            flowMenuCatalog.Padding = new Padding(11, 13, 11, 13);
+            flowMenuCatalog.Size = new Size(1280, 653);
             flowMenuCatalog.TabIndex = 8;
             // 
             // Menu_CatalogForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.AntiqueWhite;
-            ClientSize = new Size(1473, 682);
+            ClientSize = new Size(1683, 909);
             Controls.Add(flowMenuCatalog);
             Controls.Add(pnlCategories);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(Dashboardpanel_leftside);
             Controls.Add(panel2);
             FormBorderStyle = FormBorderStyle.None;
+            Margin = new Padding(3, 4, 3, 4);
             Name = "Menu_CatalogForm";
             Text = "Menu Catalog";
             Load += Menu_CatalogForm_Load;
