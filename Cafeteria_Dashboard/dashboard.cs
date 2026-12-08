@@ -159,5 +159,10 @@ namespace Cafeteria_Dashboard
     Image.FromFile(Path.Combine(Application.StartupPath, "images", "breakfast", "bacon and eggs.jpg"))
 );
         }
+
+        private void BestSellerlbl_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

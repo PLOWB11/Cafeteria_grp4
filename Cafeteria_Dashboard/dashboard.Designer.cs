@@ -101,7 +101,7 @@ namespace Cafeteria_Dashboard
             Dashboardpanel_leftside.Controls.Add(greet);
             Dashboardpanel_leftside.Location = new Point(7, 51);
             Dashboardpanel_leftside.Name = "Dashboardpanel_leftside";
-            Dashboardpanel_leftside.Size = new Size(298, 755);
+            Dashboardpanel_leftside.Size = new Size(298, 784);
             Dashboardpanel_leftside.TabIndex = 1;
             Dashboardpanel_leftside.Paint += panel1_Paint;
             // 
@@ -209,7 +209,7 @@ namespace Cafeteria_Dashboard
             panel2.Controls.Add(label1);
             panel2.Location = new Point(5, 5);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1600, 37);
+            panel2.Size = new Size(1499, 37);
             panel2.TabIndex = 4;
             panel2.Paint += panel2_Paint;
             panel2.MouseDown += panel2_MouseDown;
@@ -221,7 +221,7 @@ namespace Cafeteria_Dashboard
             Close_lbl.Cursor = Cursors.Hand;
             Close_lbl.Font = new Font("Segoe UI", 12F);
             Close_lbl.ForeColor = Color.White;
-            Close_lbl.Location = new Point(1571, 4);
+            Close_lbl.Location = new Point(1470, 4);
             Close_lbl.Name = "Close_lbl";
             Close_lbl.Size = new Size(24, 28);
             Close_lbl.TabIndex = 6;
@@ -235,7 +235,7 @@ namespace Cafeteria_Dashboard
             Maximized_lbl.Cursor = Cursors.Hand;
             Maximized_lbl.Font = new Font("Segoe UI", 12F);
             Maximized_lbl.ForeColor = Color.White;
-            Maximized_lbl.Location = new Point(1542, 4);
+            Maximized_lbl.Location = new Point(1441, 4);
             Maximized_lbl.Name = "Maximized_lbl";
             Maximized_lbl.Size = new Size(24, 28);
             Maximized_lbl.TabIndex = 5;
@@ -249,7 +249,7 @@ namespace Cafeteria_Dashboard
             Minimized_lbl.Cursor = Cursors.Hand;
             Minimized_lbl.Font = new Font("Segoe UI", 12F);
             Minimized_lbl.ForeColor = Color.White;
-            Minimized_lbl.Location = new Point(1509, 11);
+            Minimized_lbl.Location = new Point(1408, 11);
             Minimized_lbl.Name = "Minimized_lbl";
             Minimized_lbl.Size = new Size(36, 28);
             Minimized_lbl.TabIndex = 1;
@@ -304,15 +304,15 @@ namespace Cafeteria_Dashboard
             // 
             Dashboardpanel_rightside.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             Dashboardpanel_rightside.BackColor = Color.Maroon;
-            Dashboardpanel_rightside.Location = new Point(1274, 51);
+            Dashboardpanel_rightside.Location = new Point(1204, 51);
             Dashboardpanel_rightside.Name = "Dashboardpanel_rightside";
-            Dashboardpanel_rightside.Size = new Size(317, 875);
+            Dashboardpanel_rightside.Size = new Size(290, 753);
             Dashboardpanel_rightside.TabIndex = 8;
             // 
             // Featured_Menu_Fpanel
             // 
             Featured_Menu_Fpanel.BackColor = Color.Maroon;
-            Featured_Menu_Fpanel.Location = new Point(354, 213);
+            Featured_Menu_Fpanel.Location = new Point(320, 158);
             Featured_Menu_Fpanel.Name = "Featured_Menu_Fpanel";
             Featured_Menu_Fpanel.Size = new Size(795, 301);
             Featured_Menu_Fpanel.TabIndex = 9;
@@ -323,17 +323,19 @@ namespace Cafeteria_Dashboard
             // 
             BestSellerlbl.AutoSize = true;
             BestSellerlbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            BestSellerlbl.Location = new Point(357, 181);
+            BestSellerlbl.Location = new Point(320, 127);
             BestSellerlbl.Name = "BestSellerlbl";
             BestSellerlbl.Size = new Size(112, 28);
             BestSellerlbl.TabIndex = 10;
             BestSellerlbl.Text = "Best Seller";
+            BestSellerlbl.Click += BestSellerlbl_Click;
             // 
             // Recently_added_lbl
             // 
             Recently_added_lbl.AutoSize = true;
+            Recently_added_lbl.BackColor = Color.Transparent;
             Recently_added_lbl.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            Recently_added_lbl.Location = new Point(313, 510);
+            Recently_added_lbl.Location = new Point(320, 489);
             Recently_added_lbl.Name = "Recently_added_lbl";
             Recently_added_lbl.Size = new Size(161, 28);
             Recently_added_lbl.TabIndex = 11;
@@ -342,7 +344,7 @@ namespace Cafeteria_Dashboard
             // Recently_Added_fpanel
             // 
             Recently_Added_fpanel.BackColor = Color.Maroon;
-            Recently_Added_fpanel.Location = new Point(310, 533);
+            Recently_Added_fpanel.Location = new Point(320, 519);
             Recently_Added_fpanel.Margin = new Padding(3, 2, 3, 2);
             Recently_Added_fpanel.Name = "Recently_Added_fpanel";
             Recently_Added_fpanel.Size = new Size(795, 271);
@@ -354,7 +356,7 @@ namespace Cafeteria_Dashboard
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Snow;
-            ClientSize = new Size(1400, 819);
+            ClientSize = new Size(1506, 848);
             Controls.Add(Recently_Added_fpanel);
             Controls.Add(Recently_added_lbl);
             Controls.Add(BestSellerlbl);
@@ -367,6 +369,7 @@ namespace Cafeteria_Dashboard
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "dashboard";
             Text = "Cafeteria";
+            WindowState = FormWindowState.Maximized;
             Load += dashboard_Load;
             Dashboardpanel_leftside.ResumeLayout(false);
             Dashboardpanel_leftside.PerformLayout();
