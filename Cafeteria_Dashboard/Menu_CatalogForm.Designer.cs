@@ -229,7 +229,7 @@
             greet.Size = new Size(65, 28);
             greet.TabIndex = 1;
             greet.Text = "label2";
-            greet.Click += greet_Click;
+            //greet.Click += greet_Click;
             // 
             // panel3
             // 
