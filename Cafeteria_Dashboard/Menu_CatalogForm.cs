@@ -10,6 +10,7 @@ namespace Cafeteria_Dashboard
         public Menu_CatalogForm()
         {
             InitializeComponent();
+            this.WindowState = FormWindowState.Maximized;
         }
 
         // =========================================
@@ -81,9 +82,7 @@ namespace Cafeteria_Dashboard
             flowMenuCatalog.Controls.Add(card);
         }
 
-        // =========================================
-        // LOAD SAMPLE FOOD ITEMS
-        // =========================================
+       
 
         private void LoadSampleFoods()
         {
@@ -123,9 +122,7 @@ namespace Cafeteria_Dashboard
                 "Beverages", LoadFoodImage("tea.jpg"));
         }
 
-        // =========================================
-        // LOAD FOOD IMAGE
-        // =========================================
+       
 
         private Image LoadFoodImage(string fileName)
         {
@@ -168,8 +165,7 @@ namespace Cafeteria_Dashboard
         {
             flowMenuCatalog.Controls.Clear();
 
-            // For now, reload sample items.
-            // Category filtering will be added next.
+            
             LoadSampleFoods();
 
             foreach (Control control in flowMenuCatalog.Controls)
@@ -256,6 +252,7 @@ namespace Cafeteria_Dashboard
                 this.WindowState = FormWindowState.Normal;
             else
                 this.WindowState = FormWindowState.Maximized;
+            }
         }
 
         private void Closelbl3_Click(object sender, EventArgs e)

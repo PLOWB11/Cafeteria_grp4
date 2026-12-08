@@ -22,4 +22,4 @@
 
 | **to install:** |
 |-----------------|
-**git clone https://github.com/rolandbernal/system_group4.git**
+**git clone https://github.com/PLOWB11/Cafeteria_grp4.git**

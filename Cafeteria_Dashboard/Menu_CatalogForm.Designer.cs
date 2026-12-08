@@ -393,6 +393,7 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             pnlCategories.ResumeLayout(false);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion

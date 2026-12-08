@@ -103,9 +103,9 @@ namespace Cafeteria_Dashboard.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap passport {
+        internal static System.Drawing.Bitmap nobg {
             get {
-                object obj = ResourceManager.GetObject("passport", resourceCulture);
+                object obj = ResourceManager.GetObject("nobg", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
