@@ -382,7 +382,8 @@ public static class CafeteriaDatabase
                     {
                         string relativeImagePath = Path.GetRelativePath(AppContext.BaseDirectory, imagePath).Replace('\\', '/');
                         string foodName = ToFoodName(Path.GetFileNameWithoutExtension(imagePath));
-                        decimal price = GetDefaultPrice(categoryName);
+                        decimal price = GetFoodPrice(foodName);
+                        string description = Cafeteria_Dashboard.DinnerSuggestionForm.GetFoodDescription(foodName);
 
                         using SqlCommand command = new(
                             """
@@ -391,6 +392,11 @@ public static class CafeteriaDatabase
                             FROM Categories AS c
                             WHERE c.FolderName = @FolderName
                               AND NOT EXISTS (SELECT 1 FROM Foods WHERE ImagePath = @ImagePath);
+
+                            UPDATE Foods
+                            SET Price = @Price,
+                                Description = @Description
+                            WHERE ImagePath = @ImagePath;
                             """,
                             connection,
                             transaction);
@@ -398,7 +404,7 @@ public static class CafeteriaDatabase
                         command.Parameters.Add("@Price", SqlDbType.Decimal).Value = price;
                         command.Parameters["@Price"].Precision = 10;
                         command.Parameters["@Price"].Scale = 2;
-                        command.Parameters.Add("@Description", SqlDbType.NVarChar, 1000).Value = $"{foodName} from the {categoryName.ToLowerInvariant()} menu.";
+                        command.Parameters.Add("@Description", SqlDbType.NVarChar, 1000).Value = description;
                         command.Parameters.Add("@ImagePath", SqlDbType.NVarChar, 500).Value = relativeImagePath;
                         command.Parameters.Add("@FolderName", SqlDbType.NVarChar, 100).Value = folderName;
                         command.ExecuteNonQuery();
@@ -455,13 +461,45 @@ public static class CafeteriaDatabase
         return CultureInfo.CurrentCulture.TextInfo.ToTitleCase(name);
     }
 
-    private static decimal GetDefaultPrice(string categoryName) => categoryName switch
+    private static decimal GetFoodPrice(string foodName) => foodName.ToLowerInvariant() switch
     {
-        "Breakfast" => 100m,
-        "Lunch" => 140m,
-        "Dinner" => 160m,
-        "Snacks & Appetizers" => 80m,
-        "Desserts" => 90m,
+        "waffles" => 55m,
+        "pancakes" => 20m,
+        "scrambled eggs" or "scarambled eggs" => 50m,
+        "bacon and eggs" => 80m,
+        "sausage" => 50m,
+        "french toast" => 80m,
+        "hash browns" => 100m,
+        "breakfast sandwich" => 50m,
+        "bagels" => 60m,
+        "oatmeal" => 55m,
+        "cheeseburger" => 30m,
+        "fried chicken" => 79m,
+        "grilled cheese sandwich" or "chicken sandwich" => 55m,
+        "hotdogs" => 30m,
+        "spaghetti" or "macaroni and cheese" => 70m,
+        "chicken nuggets" => 80m,
+        "meatloaf" => 100m,
+        "fish and chips" => 90m,
+        "grilled steak" => 250m,
+        "roasted chicken" or "baked lasagna" or "baked salmon" or "chicken alfredo" => 140m,
+        "roast beef" => 180m,
+        "bbq ribs" => 200m,
+        "pork chops" => 130m,
+        "mashed potatoes" or "grilled vegetables" => 100m,
+        "french fries" or "nachos" or "popcorn chicken" or "pretzels" => 50m,
+        "corn dogs" => 30m,
+        "chicken wings" or "mozzarella sticks" or "potato chips" => 100m,
+        "onion rings" => 60m,
+        "chocolate cake" => 100m,
+        "brownies" => 50m,
+        "apple pie" => 60m,
+        "donuts" or "cookies" => 30m,
+        "pudding" or "ice cream" => 20m,
+        "coffee" or "milk" or "hot chocolate" or "iced tea" => 30m,
+        "lemonade" => 20m,
+        "coca cola" => 40m,
+        "bottled water" => 12m,
         _ => 100m
     };
 }
