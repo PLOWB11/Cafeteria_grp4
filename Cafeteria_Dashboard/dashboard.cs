@@ -183,7 +183,7 @@ namespace Cafeteria_Dashboard
             Recently_Added_fpanel.Controls.Clear();
 
             List<FoodRecord> foods = CafeteriaDatabase.GetFoods();
-            foreach (FoodRecord food in foods.Take(4))
+            foreach (FoodRecord food in foods.Take(6))
             {
                 FoodCard.CreateFoodCard(
                     food.Name,
@@ -193,7 +193,7 @@ namespace Cafeteria_Dashboard
                     Featured_Menu_Fpanel);
             }
 
-            foreach (FoodRecord food in foods.Skip(4).Take(4))
+            foreach (FoodRecord food in CafeteriaDatabase.GetRecentlyAddedFoods(4))
             {
                 FoodCard.CreateFoodCard(
                     food.Name,

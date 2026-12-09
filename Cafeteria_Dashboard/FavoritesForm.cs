@@ -61,25 +61,33 @@ namespace Cafeteria_Dashboard
 
         private void FavoritesForm_Load(object sender, EventArgs e)
         {
+            LoadFavorites();
+        }
+
+        private void LoadFavorites()
+        {
+            flowFavorites.Controls.Clear();
+
             List<FavoriteRecord> favoriteItems = currentUserId == 0
                 ? new List<FavoriteRecord>()
                 : CafeteriaDatabase.GetFavorites(currentUserId);
 
             if (favoriteItems.Count == 0)
             {
-                favoriteCardPanel.Visible = false;
-                favoriteDescriptionLabel.Text = "Choose a menu item from the catalog to add it here.";
-                favoriteDescriptionLabel.Visible = true;
-                flowFavorites.Controls.Add(favoriteDescriptionLabel);
+                flowFavorites.Controls.Add(new Label
+                {
+                    AutoSize = true,
+                    Font = new Font("Segoe UI", 12F),
+                    ForeColor = Color.DimGray,
+                    Margin = new Padding(12),
+                    Text = "Choose a menu item from the catalog to add it here."
+                });
                 return;
             }
 
-            favoriteNameLabel.Text = favoriteItems[0].Name;
-            favoriteDescriptionLabel.Text = $"{favoriteItems[0].Category} • ₱{favoriteItems[0].Price:0.00}";
-
-            for (int i = 1; i < favoriteItems.Count; i++)
+            foreach (FavoriteRecord favorite in favoriteItems)
             {
-                flowFavorites.Controls.Add(CreateFavoriteCard(favoriteItems[i]));
+                flowFavorites.Controls.Add(CreateFavoriteCard(favorite));
             }
         }
 
@@ -90,7 +98,7 @@ namespace Cafeteria_Dashboard
                 BackColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle,
                 Margin = new Padding(12),
-                Size = new Size(320, 150)
+                Size = new Size(320, 180)
             };
 
             card.Controls.Add(new Label
@@ -118,7 +126,44 @@ namespace Cafeteria_Dashboard
                 ForeColor = Color.DimGray
             });
 
+            var unfavoriteButton = new Button
+            {
+                Text = "Unfavorite",
+                Location = new Point(20, 125),
+                Size = new Size(120, 32),
+                BackColor = Color.Maroon,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand,
+                Tag = favorite.FoodId
+            };
+            unfavoriteButton.Click += UnfavoriteButton_Click;
+            card.Controls.Add(unfavoriteButton);
+
             return card;
+        }
+
+        private void UnfavoriteButton_Click(object? sender, EventArgs e)
+        {
+            if (sender is not Button button || button.Tag is not int foodId)
+            {
+                return;
+            }
+
+            try
+            {
+                CafeteriaDatabase.RemoveFavorite(currentUserId, foodId);
+                LoadFavorites();
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(
+                    this,
+                    $"The favorite could not be removed.\n\n{exception.Message}",
+                    "Unable to remove favorite",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void navigationPanel_Paint(object sender, PaintEventArgs e)

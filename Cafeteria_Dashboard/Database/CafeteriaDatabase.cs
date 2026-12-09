@@ -75,6 +75,22 @@ public static class CafeteriaDatabase
         return ReadFoods(command);
     }
 
+    public static List<FoodRecord> GetRecentlyAddedFoods(int count)
+    {
+        const string sql = """
+            SELECT TOP (@Count) f.FoodId, f.Name, f.Price, c.Name, f.Description, f.ImagePath
+            FROM Foods AS f
+            INNER JOIN Categories AS c ON c.CategoryId = f.CategoryId
+            WHERE f.IsActive = 1
+            ORDER BY f.FoodId DESC;
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@Count", SqlDbType.Int).Value = count;
+        return ReadFoods(command);
+    }
+
     public static List<FoodRecord> GetRandomFoods(string? category, int count)
     {
         const string sql = """
