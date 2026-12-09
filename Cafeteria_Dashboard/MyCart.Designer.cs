@@ -110,9 +110,9 @@
             Checkoutbtn.FlatStyle = FlatStyle.Flat;
             Checkoutbtn.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             Checkoutbtn.ForeColor = SystemColors.ButtonHighlight;
-            Checkoutbtn.Location = new Point(1306, 730);
+            Checkoutbtn.Location = new Point(1287, 730);
             Checkoutbtn.Name = "Checkoutbtn";
-            Checkoutbtn.Size = new Size(115, 45);
+            Checkoutbtn.Size = new Size(139, 45);
             Checkoutbtn.TabIndex = 1;
             Checkoutbtn.Text = "Checkout";
             Checkoutbtn.UseVisualStyleBackColor = false;
@@ -148,7 +148,7 @@
             CancelBtn.FlatStyle = FlatStyle.Flat;
             CancelBtn.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             CancelBtn.ForeColor = SystemColors.ButtonHighlight;
-            CancelBtn.Location = new Point(1185, 730);
+            CancelBtn.Location = new Point(1166, 730);
             CancelBtn.Name = "CancelBtn";
             CancelBtn.Size = new Size(115, 45);
             CancelBtn.TabIndex = 4;
@@ -196,6 +196,7 @@
             MinimizeBox = false;
             Name = "MyCart";
             Text = "MyCart";
+            WindowState = FormWindowState.Maximized;
             Load += MyCart_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
