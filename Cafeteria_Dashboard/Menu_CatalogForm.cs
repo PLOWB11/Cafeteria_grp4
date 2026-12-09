@@ -11,6 +11,7 @@ namespace Cafeteria_Dashboard
     {//ghfghfg
         private readonly dashboard? dashboardForm;
         private string? selectedCategory;
+        private FoodRecord? selectedFood;
 
         public Menu_CatalogForm() : this(null)
         {
@@ -52,6 +53,13 @@ namespace Cafeteria_Dashboard
             //Minimized_lbl.Click += Minimized_lbl_Click;
             // Maximized_lbl.Click += Maximized_lbl_Click;
 
+            addtocart.Enabled = false;
+            addtocart.Visible = false;
+            addtocart.Click += AddToCart_Click;
+
+            Go_to_Cart.Visible = false;
+            Go_to_Cart.Click += GoToCart_Click;
+
             // Search event
             SearchbarTxtbox.TextChanged += SearchbarTxtbox_TextChanged;
         }
@@ -66,6 +74,7 @@ namespace Cafeteria_Dashboard
             decimal price,
             string category,
             string description,
+            string imagePath,
             Image foodImage)
         {
             Panel card = new Panel();
@@ -118,7 +127,9 @@ namespace Cafeteria_Dashboard
 
             btnDetails.Click += (sender, e) =>
             {
-                ShowFoodDetails(foodName, price, description, foodImage);
+                ShowFoodDetails(
+                    new FoodRecord(foodId, foodName, price, category, description, imagePath),
+                    foodImage);
             };
 
             Button btnFavorite = new Button
@@ -224,21 +235,25 @@ namespace Cafeteria_Dashboard
                     food.Price,
                     food.Category,
                     food.Description,
+                    food.ImagePath,
                     LoadFoodImage(food.ImagePath));
             }
         }
 
-        private void ShowFoodDetails(string foodName, decimal foodPrice, string description, Image foodImage)
+        private void ShowFoodDetails(FoodRecord food, Image foodImage)
         {
             Image? previousImage = picturebox_pic.Image;
             picturebox_pic.Image = new Bitmap(foodImage);
             previousImage?.Dispose();
+            selectedFood = food;
+            addtocart.Enabled = true;
+            addtocart.Visible = true;
 
             (string descriptionText, string ingredientsText, string nutritionText) =
-                DinnerSuggestionForm.GetFoodDetails(foodName);
+                DinnerSuggestionForm.GetFoodDetails(food.Name);
 
-            label1.Text = foodName;
-            Price.Text = $"Price: ₱{foodPrice:0.00}";
+            label1.Text = food.Name;
+            Price.Text = $"Price: ₱{food.Price:0.00}";
             Fooddescription.Text = $"Food Description:\n{descriptionText}";
             Ingredients.Text = $"Ingredients:\n{ingredientsText}";
             Nutritional_Information.Text = $"Nutritional Information:\n{nutritionText}";
@@ -255,6 +270,31 @@ namespace Cafeteria_Dashboard
             Fooddescription.BringToFront();
             Ingredients.BringToFront();
             Nutritional_Information.BringToFront();
+        }
+
+        private void AddToCart_Click(object? sender, EventArgs e)
+        {
+            if (selectedFood == null)
+            {
+                return;
+            }
+
+            CartContents.Add(selectedFood);
+            addtocart.Visible = false;
+            Go_to_Cart.Text = $"Go to Cart ({CartContents.ItemCount})";
+            Go_to_Cart.Visible = true;
+            MessageBox.Show(
+                $"{selectedFood.Name} was added to your cart.",
+                "Added to Cart",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
+        private void GoToCart_Click(object? sender, EventArgs e)
+        {
+            MyCart cartForm = new(this, dashboardForm);
+            cartForm.Show();
+            Hide();
         }
 
         // =========================================
@@ -274,6 +314,11 @@ namespace Cafeteria_Dashboard
         private void Menu_CatalogForm_Load(object sender, EventArgs e)
         {
             LoadFoods();
+            if (CartContents.ItemCount > 0)
+            {
+                Go_to_Cart.Text = $"Go to Cart ({CartContents.ItemCount})";
+                Go_to_Cart.Visible = true;
+            }
         }
 
         // =========================================

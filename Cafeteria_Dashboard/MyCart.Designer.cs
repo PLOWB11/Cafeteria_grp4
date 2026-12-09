@@ -62,7 +62,7 @@
             label4.ForeColor = Color.White;
             label4.Location = new Point(5, 4);
             label4.Name = "label4";
-            label4.Size = new Size(98, 32);
+            label4.Size = new Size(78, 25);
             label4.TabIndex = 4;
             label4.Text = "My Cart";
             // 
@@ -73,7 +73,7 @@
             close__lbl_cart.ForeColor = Color.White;
             close__lbl_cart.Location = new Point(1400, 16);
             close__lbl_cart.Name = "close__lbl_cart";
-            close__lbl_cart.Size = new Size(19, 20);
+            close__lbl_cart.Size = new Size(15, 15);
             close__lbl_cart.TabIndex = 3;
             close__lbl_cart.Text = "X";
             close__lbl_cart.Click += close__lbl_cart_Click;
@@ -86,7 +86,7 @@
             maximized_lbl_cart.ForeColor = Color.White;
             maximized_lbl_cart.Location = new Point(1364, 10);
             maximized_lbl_cart.Name = "maximized_lbl_cart";
-            maximized_lbl_cart.Size = new Size(24, 28);
+            maximized_lbl_cart.Size = new Size(20, 21);
             maximized_lbl_cart.TabIndex = 2;
             maximized_lbl_cart.Text = "□";
             maximized_lbl_cart.Click += maximized_lbl_cart_Click;
@@ -98,7 +98,7 @@
             minimized_lbl_cart.ForeColor = Color.White;
             minimized_lbl_cart.Location = new Point(1325, 15);
             minimized_lbl_cart.Name = "minimized_lbl_cart";
-            minimized_lbl_cart.Size = new Size(27, 20);
+            minimized_lbl_cart.Size = new Size(22, 15);
             minimized_lbl_cart.TabIndex = 1;
             minimized_lbl_cart.Text = "___";
             minimized_lbl_cart.Click += minimized_lbl_cart_Click;
@@ -157,11 +157,11 @@
             // 
             // Receipt_panel
             // 
-            Receipt_panel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Receipt_panel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             Receipt_panel.BackColor = Color.Maroon;
-            Receipt_panel.Location = new Point(790, 66);
+            Receipt_panel.Location = new Point(755, 66);
             Receipt_panel.Name = "Receipt_panel";
-            Receipt_panel.Size = new Size(636, 643);
+            Receipt_panel.Size = new Size(671, 643);
             Receipt_panel.TabIndex = 5;
             // 
             // Add_moreBTN
@@ -180,7 +180,7 @@
             // 
             // MyCart
             // 
-            AutoScaleDimensions = new SizeF(9F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.AntiqueWhite;
             ClientSize = new Size(1438, 787);

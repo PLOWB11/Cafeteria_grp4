@@ -35,7 +35,10 @@
             minimizedlbl_mcatalog = new Label();
             label5 = new Label();
             Dashboardpanel_leftside = new Panel();
-            this.Fooddescription = new Label();
+            addtocart = new Button();
+            Nutritional_Information = new Label();
+            Ingredients = new Label();
+            Fooddescription = new Label();
             label1 = new Label();
             picturebox_pic = new PictureBox();
             Price = new Label();
@@ -52,8 +55,7 @@
             btnBreakfast = new Button();
             btnAll = new Button();
             flowMenuCatalog = new FlowLayoutPanel();
-            Ingredients = new Label();
-            Nutritional_Information = new Label();
+            Go_to_Cart = new Button();
             panel2.SuspendLayout();
             Dashboardpanel_leftside.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picturebox_pic).BeginInit();
@@ -151,27 +153,59 @@
             // 
             Dashboardpanel_leftside.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             Dashboardpanel_leftside.BackColor = Color.Maroon;
+            Dashboardpanel_leftside.Controls.Add(Go_to_Cart);
+            Dashboardpanel_leftside.Controls.Add(addtocart);
             Dashboardpanel_leftside.Controls.Add(Nutritional_Information);
             Dashboardpanel_leftside.Controls.Add(Ingredients);
-            Dashboardpanel_leftside.Controls.Add(this.Fooddescription);
+            Dashboardpanel_leftside.Controls.Add(Fooddescription);
             Dashboardpanel_leftside.Controls.Add(label1);
             Dashboardpanel_leftside.Controls.Add(picturebox_pic);
             Dashboardpanel_leftside.Controls.Add(Price);
             Dashboardpanel_leftside.Location = new Point(1, 82);
             Dashboardpanel_leftside.Margin = new Padding(3, 2, 3, 2);
             Dashboardpanel_leftside.Name = "Dashboardpanel_leftside";
-            Dashboardpanel_leftside.Size = new Size(298, 603);
+            Dashboardpanel_leftside.Size = new Size(298, 777);
             Dashboardpanel_leftside.TabIndex = 6;
+            // 
+            // addtocart
+            // 
+            addtocart.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            addtocart.Location = new Point(27, 600);
+            addtocart.Name = "addtocart";
+            addtocart.Size = new Size(197, 51);
+            addtocart.TabIndex = 6;
+            addtocart.Text = "Add to cart";
+            addtocart.UseVisualStyleBackColor = true;
+            // 
+            // Nutritional_Information
+            // 
+            Nutritional_Information.Font = new Font("Segoe UI Light", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Nutritional_Information.ForeColor = Color.White;
+            Nutritional_Information.Location = new Point(8, 496);
+            Nutritional_Information.Name = "Nutritional_Information";
+            Nutritional_Information.Size = new Size(269, 72);
+            Nutritional_Information.TabIndex = 5;
+            Nutritional_Information.Text = "Nutritional Information:";
+            // 
+            // Ingredients
+            // 
+            Ingredients.Font = new Font("Segoe UI Light", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Ingredients.ForeColor = Color.White;
+            Ingredients.Location = new Point(8, 420);
+            Ingredients.Name = "Ingredients";
+            Ingredients.Size = new Size(269, 72);
+            Ingredients.TabIndex = 4;
+            Ingredients.Text = "Ingredients:";
             // 
             // Fooddescription
             // 
-            this.Fooddescription.Font = new Font("Segoe UI Light", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            this.Fooddescription.ForeColor = Color.White;
-            this.Fooddescription.Location = new Point(8, 344);
-            this.Fooddescription.Name = "Fooddescription";
-            this.Fooddescription.Size = new Size(269, 72);
-            this.Fooddescription.TabIndex = 2;
-            this.Fooddescription.Text = "Food Description:";
+            Fooddescription.Font = new Font("Segoe UI Light", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Fooddescription.ForeColor = Color.White;
+            Fooddescription.Location = new Point(8, 344);
+            Fooddescription.Name = "Fooddescription";
+            Fooddescription.Size = new Size(269, 72);
+            Fooddescription.TabIndex = 2;
+            Fooddescription.Text = "Food Description:";
             // 
             // label1
             // 
@@ -334,36 +368,26 @@
             flowMenuCatalog.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             flowMenuCatalog.Location = new Point(330, 175);
             flowMenuCatalog.Name = "flowMenuCatalog";
-            flowMenuCatalog.Padding = new Padding(10, 10, 10, 10);
-            flowMenuCatalog.Size = new Size(1120, 490);
+            flowMenuCatalog.Padding = new Padding(10);
+            flowMenuCatalog.Size = new Size(1120, 664);
             flowMenuCatalog.TabIndex = 8;
             // 
-            // Ingredients
+            // Go_to_Cart
             // 
-            Ingredients.Font = new Font("Segoe UI Light", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            Ingredients.ForeColor = Color.White;
-            Ingredients.Location = new Point(8, 420);
-            Ingredients.Name = "Ingredients";
-            Ingredients.Size = new Size(269, 72);
-            Ingredients.TabIndex = 4;
-            Ingredients.Text = "Ingredients:";
-            // 
-            // Nutritional_Information
-            // 
-            Nutritional_Information.Font = new Font("Segoe UI Light", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            Nutritional_Information.ForeColor = Color.White;
-            Nutritional_Information.Location = new Point(8, 496);
-            Nutritional_Information.Name = "Nutritional_Information";
-            Nutritional_Information.Size = new Size(269, 72);
-            Nutritional_Information.TabIndex = 5;
-            Nutritional_Information.Text = "Nutritional Information:";
+            Go_to_Cart.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Go_to_Cart.Location = new Point(27, 686);
+            Go_to_Cart.Name = "Go_to_Cart";
+            Go_to_Cart.Size = new Size(110, 45);
+            Go_to_Cart.TabIndex = 7;
+            Go_to_Cart.Text = "Go to cart";
+            Go_to_Cart.UseVisualStyleBackColor = true;
             // 
             // Menu_CatalogForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.AntiqueWhite;
-            ClientSize = new Size(1473, 682);
+            ClientSize = new Size(1473, 856);
             Controls.Add(flowMenuCatalog);
             Controls.Add(pnlCategories);
             Controls.Add(flowLayoutPanel1);
@@ -416,5 +440,7 @@
         private Label Price;
         private Label Ingredients;
         private Label Nutritional_Information;
+        private Button addtocart;
+        private Button Go_to_Cart;
     }
 }
