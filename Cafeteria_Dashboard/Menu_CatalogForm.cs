@@ -22,6 +22,15 @@ namespace Cafeteria_Dashboard
             FormDragHelper.EnableDrag(this, panel2);
             this.dashboardForm = dashboardForm;
 
+            picturebox_pic.SizeMode = PictureBoxSizeMode.Zoom;
+            label1.ForeColor = Color.White;
+            viewdescriptionlabel.ForeColor = Color.White;
+            viewdescriptionlabel.MaximumSize = new Size(300, 260);
+            picturebox_pic.Visible = false;
+            label1.Visible = false;
+            viewdescriptionlabel.Visible = false;
+            Price.Visible = false;
+
             // Window settings
             WindowState = FormWindowState.Maximized;
 
@@ -35,9 +44,9 @@ namespace Cafeteria_Dashboard
             btnBeverages.Click += btnBeverages_Click;
 
             // Window control events
-          //  Close_lbl.Click += Close_lbl_Click;
+            //  Close_lbl.Click += Close_lbl_Click;
             //Minimized_lbl.Click += Minimized_lbl_Click;
-           // Maximized_lbl.Click += Maximized_lbl_Click;
+            // Maximized_lbl.Click += Maximized_lbl_Click;
 
             // Search event
             SearchbarTxtbox.TextChanged += SearchbarTxtbox_TextChanged;
@@ -52,6 +61,7 @@ namespace Cafeteria_Dashboard
             string foodName,
             decimal price,
             string category,
+            string description,
             Image foodImage)
         {
             Panel card = new Panel();
@@ -104,13 +114,7 @@ namespace Cafeteria_Dashboard
 
             btnDetails.Click += (sender, e) =>
             {
-                MessageBox.Show(
-                    "Food ID: " + foodId +
-                    "\nFood Name: " + foodName +
-                    "\nPrice: ₱" + price.ToString("0.00") +
-                    "\nCategory: " + category,
-                    "Food Details"
-                );
+                ShowFoodDetails(foodName, price, description, foodImage);
             };
 
             Button btnFavorite = new Button
@@ -215,8 +219,24 @@ namespace Cafeteria_Dashboard
                     food.Name,
                     food.Price,
                     food.Category,
+                    food.Description,
                     LoadFoodImage(food.ImagePath));
             }
+        }
+
+        private void ShowFoodDetails(string foodName, decimal foodPrice, string description, Image foodImage)
+        {
+            Image? previousImage = picturebox_pic.Image;
+            picturebox_pic.Image = new Bitmap(foodImage);
+            previousImage?.Dispose();
+
+            label1.Text = foodName;
+            Price.Text = $"Price: ₱{foodPrice:0.00}";
+            viewdescriptionlabel.Text = description;
+            picturebox_pic.Visible = true;
+            label1.Visible = true;
+            viewdescriptionlabel.Visible = true;
+            Price.Visible = true;
         }
 
         // =========================================
@@ -295,9 +315,9 @@ namespace Cafeteria_Dashboard
             WindowState = FormWindowState.Minimized;
         }
 
-        
 
-       
+
+
 
         private void greet_Click(object sender, EventArgs e)
         {
@@ -327,6 +347,11 @@ namespace Cafeteria_Dashboard
         private void closelbl_mcatalog_Click(object sender, EventArgs e)
         {
             WindowControlActions.ExitApplication();
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
