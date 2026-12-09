@@ -12,7 +12,7 @@ namespace Cafeteria_Dashboard
             greet.Text = "Welcome " + username + "!";
             favorites_icon.Click += Favoritelbl_Click;
             menu_icon.Click += label2_Click_1;
-            ds_icon.Click += ds_icon_Click;
+            ds_icon.Click += DinnerSuggestionlbl_Click;
 
         }
 
@@ -96,17 +96,9 @@ namespace Cafeteria_Dashboard
 
         private void Favoritelbl_Click(object sender, EventArgs e)
         {
-            FavoritesForm favoritesForm = new FavoritesForm(this)
-            {
-                TopLevel = false,
-                FormBorderStyle = FormBorderStyle.None,
-                WindowState = FormWindowState.Normal,
-                Dock = DockStyle.Fill
-            };
-
-            Controls.Add(favoritesForm);
-            favoritesForm.Show();
-            favoritesForm.BringToFront();
+            FavoritesForm favoritesForm = new FavoritesForm(this);
+          favoritesForm.Show();
+            this.Hide();
         }
 
         private void DinnerSuggestionlbl_Click(object sender, EventArgs e)
