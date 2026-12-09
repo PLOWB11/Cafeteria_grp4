@@ -16,6 +16,33 @@ BEGIN
 END;
 GO
 
+IF OBJECT_ID(N'dbo.Orders', N'U') IS NULL
+BEGIN
+	CREATE TABLE dbo.Orders
+	(
+		OrderId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Orders PRIMARY KEY,
+		UserId INT NOT NULL CONSTRAINT FK_Orders_Users REFERENCES dbo.Users(UserId),
+		Username NVARCHAR(100) NOT NULL,
+		OrderDate DATETIME2 NOT NULL CONSTRAINT DF_Orders_OrderDate DEFAULT SYSUTCDATETIME(),
+		TotalAmount DECIMAL(12,2) NOT NULL,
+		Status NVARCHAR(30) NOT NULL CONSTRAINT DF_Orders_Status DEFAULT N'Placed'
+	);
+END;
+GO
+
+IF OBJECT_ID(N'dbo.OrderItems', N'U') IS NULL
+BEGIN
+	CREATE TABLE dbo.OrderItems
+	(
+		OrderItemId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_OrderItems PRIMARY KEY,
+		OrderId INT NOT NULL CONSTRAINT FK_OrderItems_Orders REFERENCES dbo.Orders(OrderId) ON DELETE CASCADE,
+		FoodId INT NOT NULL CONSTRAINT FK_OrderItems_Foods REFERENCES dbo.Foods(FoodId),
+		Quantity INT NOT NULL CONSTRAINT CK_OrderItems_Quantity_Positive CHECK (Quantity > 0),
+		UnitPrice DECIMAL(10,2) NOT NULL
+	);
+END;
+GO
+
 IF OBJECT_ID(N'dbo.Categories', N'U') IS NULL
 BEGIN
 	CREATE TABLE dbo.Categories

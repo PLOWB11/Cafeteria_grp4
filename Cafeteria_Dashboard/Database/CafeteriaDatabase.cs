@@ -156,6 +156,69 @@ public static class CafeteriaDatabase
         ExecuteFavoriteCommand(sql, userId, foodId);
     }
 
+    public static int CreateOrder(
+        int userId,
+        IReadOnlyList<(int FoodId, int Quantity, decimal UnitPrice)> items)
+    {
+        if (items.Count == 0)
+        {
+            throw new ArgumentException("An order must contain at least one item.", nameof(items));
+        }
+
+        using SqlConnection connection = OpenConnection();
+        using SqlTransaction transaction = connection.BeginTransaction();
+
+        try
+        {
+            const string orderSql = """
+                INSERT INTO Orders (UserId, Username, TotalAmount)
+                SELECT @UserId, Username, @TotalAmount
+                FROM Users
+                WHERE UserId = @UserId;
+                SELECT CONVERT(int, SCOPE_IDENTITY());
+                """;
+
+            decimal total = items.Sum(item => item.UnitPrice * item.Quantity);
+            using SqlCommand orderCommand = new(orderSql, connection, transaction);
+            orderCommand.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+            orderCommand.Parameters.Add("@TotalAmount", SqlDbType.Decimal).Value = total;
+            orderCommand.Parameters["@TotalAmount"].Precision = 12;
+            orderCommand.Parameters["@TotalAmount"].Scale = 2;
+
+            object? orderResult = orderCommand.ExecuteScalar();
+            if (orderResult is null || orderResult == DBNull.Value)
+            {
+                throw new InvalidOperationException("The selected user could not be found.");
+            }
+
+            int orderId = Convert.ToInt32(orderResult, CultureInfo.InvariantCulture);
+            const string itemSql = """
+                INSERT INTO OrderItems (OrderId, FoodId, Quantity, UnitPrice)
+                VALUES (@OrderId, @FoodId, @Quantity, @UnitPrice);
+                """;
+
+            foreach ((int foodId, int quantity, decimal unitPrice) in items)
+            {
+                using SqlCommand itemCommand = new(itemSql, connection, transaction);
+                itemCommand.Parameters.Add("@OrderId", SqlDbType.Int).Value = orderId;
+                itemCommand.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
+                itemCommand.Parameters.Add("@Quantity", SqlDbType.Int).Value = quantity;
+                itemCommand.Parameters.Add("@UnitPrice", SqlDbType.Decimal).Value = unitPrice;
+                itemCommand.Parameters["@UnitPrice"].Precision = 10;
+                itemCommand.Parameters["@UnitPrice"].Scale = 2;
+                itemCommand.ExecuteNonQuery();
+            }
+
+            transaction.Commit();
+            return orderId;
+        }
+        catch
+        {
+            transaction.Rollback();
+            throw;
+        }
+    }
+
     public static void RemoveFavorite(int userId, int foodId)
     {
         const string sql = "DELETE FROM Favorites WHERE UserId = @UserId AND FoodId = @FoodId;";
@@ -269,6 +332,31 @@ public static class CafeteriaDatabase
                     Username NVARCHAR(100) NOT NULL,
                     CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Favorites_CreatedAt DEFAULT SYSUTCDATETIME(),
                     CONSTRAINT PK_Favorites PRIMARY KEY (UserId, FoodId)
+                );
+            END;
+
+            IF OBJECT_ID(N'dbo.Orders', N'U') IS NULL
+            BEGIN
+                CREATE TABLE dbo.Orders
+                (
+                    OrderId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Orders PRIMARY KEY,
+                    UserId INT NOT NULL CONSTRAINT FK_Orders_Users REFERENCES dbo.Users(UserId),
+                    Username NVARCHAR(100) NOT NULL,
+                    OrderDate DATETIME2 NOT NULL CONSTRAINT DF_Orders_OrderDate DEFAULT SYSUTCDATETIME(),
+                    TotalAmount DECIMAL(12,2) NOT NULL,
+                    Status NVARCHAR(30) NOT NULL CONSTRAINT DF_Orders_Status DEFAULT N'Placed'
+                );
+            END;
+
+            IF OBJECT_ID(N'dbo.OrderItems', N'U') IS NULL
+            BEGIN
+                CREATE TABLE dbo.OrderItems
+                (
+                    OrderItemId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_OrderItems PRIMARY KEY,
+                    OrderId INT NOT NULL CONSTRAINT FK_OrderItems_Orders REFERENCES dbo.Orders(OrderId) ON DELETE CASCADE,
+                    FoodId INT NOT NULL CONSTRAINT FK_OrderItems_Foods REFERENCES dbo.Foods(FoodId),
+                    Quantity INT NOT NULL CONSTRAINT CK_OrderItems_Quantity_Positive CHECK (Quantity > 0),
+                    UnitPrice DECIMAL(10,2) NOT NULL
                 );
             END;
 

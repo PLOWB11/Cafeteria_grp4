@@ -219,16 +219,87 @@ namespace Cafeteria_Dashboard
                 return;
             }
 
+            if (dashboardForm is null || dashboardForm.CurrentUserId == 0)
+            {
+                MessageBox.Show(this, "Please sign in before checking out.", "Checkout unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             int itemCount = CartContents.ItemCount;
             decimal total = CartContents.Items.Sum(item => item.Food.Price * item.Quantity);
-            CartContents.Clear();
-            RefreshCart();
-            MessageBox.Show(
-                this,
-                $"Checkout successful! Your order of {itemCount} item(s), totaling ₱{total:0.00}, has been placed.",
-                "Order Placed",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            var items = CartContents.Items
+                .Select(item => (item.Food.FoodId, item.Quantity, item.Food.Price))
+                .ToList();
+
+            try
+            {
+                int orderId = CafeteriaDatabase.CreateOrder(dashboardForm.CurrentUserId, items);
+                CartContents.Clear();
+                RefreshCart();
+                ShowOrderConfirmation(orderId, itemCount, total);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, $"The order could not be saved.\n\n{exception.Message}", "Checkout failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ShowOrderConfirmation(int orderId, int itemCount, decimal total)
+        {
+            using Form confirmation = new()
+            {
+                Text = "Order Placed",
+                ClientSize = new Size(430, 250),
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                StartPosition = FormStartPosition.CenterParent,
+                BackColor = Color.White,
+                MaximizeBox = false,
+                MinimizeBox = false,
+                ShowInTaskbar = false,
+                Font = new Font("Segoe UI", 10F)
+            };
+
+            confirmation.Controls.Add(new Label
+            {
+                Text = "CHECKOUT SUCCESSFUL",
+                Location = new Point(20, 18),
+                Size = new Size(390, 30),
+                Font = new Font("Segoe UI", 14F, FontStyle.Bold),
+                ForeColor = Color.Maroon,
+                TextAlign = ContentAlignment.MiddleCenter
+            });
+            confirmation.Controls.Add(new Label
+            {
+                Text = $"ORDER #{orderId}",
+                Location = new Point(20, 58),
+                Size = new Size(390, 48),
+                Font = new Font("Segoe UI", 22F, FontStyle.Bold),
+                ForeColor = Color.Maroon,
+                TextAlign = ContentAlignment.MiddleCenter
+            });
+            confirmation.Controls.Add(new Label
+            {
+                Text = $"{itemCount} item(s)  •  Total: ₱{total:0.00}\nPlease proceed to the counter and provide this order number.",
+                Location = new Point(25, 115),
+                Size = new Size(380, 58),
+                Font = new Font("Segoe UI", 10F, FontStyle.Regular),
+                ForeColor = Color.Maroon,
+                TextAlign = ContentAlignment.MiddleCenter
+            });
+
+            Button okButton = new()
+            {
+                Text = "OK",
+                DialogResult = DialogResult.OK,
+                Location = new Point(165, 190),
+                Size = new Size(100, 34),
+                BackColor = Color.Maroon,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat
+            };
+            confirmation.AcceptButton = okButton;
+            confirmation.Controls.Add(okButton);
+            confirmation.ShowDialog(this);
         }
 
         private void CancelBtn_Click(object? sender, EventArgs e)
