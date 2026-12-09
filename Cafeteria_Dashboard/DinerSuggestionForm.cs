@@ -145,6 +145,16 @@ namespace Cafeteria_Dashboard
             ShowFoodsFromCategory("dinner foods");
         }
 
+        private void Dessertbutton_Click(object sender, EventArgs e)
+        {
+            ShowFoodsFromCategory("dessert");
+        }
+
+        private void Beveragesbutton_Click(object sender, EventArgs e)
+        {
+            ShowFoodsFromCategory("beverages");
+        }
+
         private void button2_Click(object sender, EventArgs e)
         {
             ShowFoodsFromCategory(null);
@@ -157,6 +167,8 @@ namespace Cafeteria_Dashboard
                 "breakfast" => "Breakfast",
                 "lunch foods" => "Lunch",
                 "dinner foods" => "Dinner",
+                "dessert" => "Desserts",
+                "beverages" => "Beverages",
                 _ => null
             };
 

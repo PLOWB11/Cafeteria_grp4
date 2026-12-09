@@ -127,9 +127,11 @@ public static class CafeteriaDatabase
     public static void AddFavorite(int userId, int foodId)
     {
         const string sql = """
-            INSERT INTO Favorites (UserId, FoodId)
-            SELECT @UserId, @FoodId
-            WHERE NOT EXISTS
+            INSERT INTO Favorites (UserId, FoodId, Food_Name)
+            SELECT @UserId, f.FoodId, f.Name
+            FROM Foods AS f
+            WHERE f.FoodId = @FoodId
+              AND NOT EXISTS
             (
                 SELECT 1 FROM Favorites WHERE UserId = @UserId AND FoodId = @FoodId
             );
@@ -246,13 +248,50 @@ public static class CafeteriaDatabase
                 (
                     UserId INT NOT NULL CONSTRAINT FK_Favorites_Users REFERENCES dbo.Users(UserId),
                     FoodId INT NOT NULL CONSTRAINT FK_Favorites_Foods REFERENCES dbo.Foods(FoodId),
+                    Food_Name NVARCHAR(200) NOT NULL,
                     CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Favorites_CreatedAt DEFAULT SYSUTCDATETIME(),
                     CONSTRAINT PK_Favorites PRIMARY KEY (UserId, FoodId)
                 );
             END;
+
             """;
 
         using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.ExecuteNonQuery();
+
+        // SQL Server compiles a batch before executing ALTER TABLE. Keep each
+        // migration step in its own command so the newly added column is
+        // visible when the backfill statement is compiled. This also repairs
+        // databases left between any of the migration steps.
+        ExecuteSchemaCommand(connection, """
+            IF COL_LENGTH(N'dbo.Favorites', N'Food_Name') IS NULL
+                ALTER TABLE dbo.Favorites ADD Food_Name NVARCHAR(200) NULL;
+            """);
+
+        ExecuteSchemaCommand(connection, """
+            UPDATE fav
+            SET Food_Name = f.Name
+            FROM dbo.Favorites AS fav
+            INNER JOIN dbo.Foods AS f ON f.FoodId = fav.FoodId
+            WHERE fav.Food_Name IS NULL;
+            """);
+
+        ExecuteSchemaCommand(connection, """
+            IF EXISTS
+            (
+                SELECT 1
+                FROM sys.columns
+                WHERE object_id = OBJECT_ID(N'dbo.Favorites')
+                  AND name = N'Food_Name'
+                  AND is_nullable = 1
+            )
+                ALTER TABLE dbo.Favorites ALTER COLUMN Food_Name NVARCHAR(200) NOT NULL;
+            """);
+    }
+
+    private static void ExecuteSchemaCommand(SqlConnection connection, string sql)
+    {
         using SqlCommand command = new(sql, connection);
         command.ExecuteNonQuery();
     }
@@ -265,7 +304,8 @@ public static class CafeteriaDatabase
             ["lunch foods"] = "Lunch",
             ["dinner foods"] = "Dinner",
             ["snacks and appetizers"] = "Snacks & Appetizers",
-            ["dessert"] = "Desserts"
+            ["dessert"] = "Desserts",
+            ["beverages"] = "Beverages"
         };
 
         using SqlConnection connection = OpenConnection();

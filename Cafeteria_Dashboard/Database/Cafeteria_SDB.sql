@@ -48,10 +48,35 @@ BEGIN
 	(
 		UserId INT NOT NULL CONSTRAINT FK_Favorites_Users REFERENCES dbo.Users(UserId),
 		FoodId INT NOT NULL CONSTRAINT FK_Favorites_Foods REFERENCES dbo.Foods(FoodId),
+		Food_Name NVARCHAR(200) NOT NULL,
 		CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Favorites_CreatedAt DEFAULT SYSUTCDATETIME(),
 		CONSTRAINT PK_Favorites PRIMARY KEY (UserId, FoodId)
 	);
 END;
+GO
+
+IF COL_LENGTH(N'dbo.Favorites', N'Food_Name') IS NULL
+BEGIN
+	ALTER TABLE dbo.Favorites ADD Food_Name NVARCHAR(200) NULL;
+END;
+GO
+
+UPDATE fav
+SET Food_Name = f.Name
+FROM dbo.Favorites AS fav
+INNER JOIN dbo.Foods AS f ON f.FoodId = fav.FoodId
+WHERE fav.Food_Name IS NULL;
+GO
+
+IF EXISTS
+(
+	SELECT 1
+	FROM sys.columns
+	WHERE object_id = OBJECT_ID(N'dbo.Favorites')
+	  AND name = N'Food_Name'
+	  AND is_nullable = 1
+)
+	ALTER TABLE dbo.Favorites ALTER COLUMN Food_Name NVARCHAR(200) NOT NULL;
 GO
 
 INSERT INTO Categories (Name, FolderName)
@@ -61,7 +86,8 @@ FROM (VALUES
 	(N'Lunch', N'lunch foods'),
 	(N'Dinner', N'dinner foods'),
 	(N'Snacks & Appetizers', N'snacks and appetizers'),
-	(N'Desserts', N'dessert')
+	(N'Desserts', N'dessert'),
+	(N'Beverages', N'beverages')
 ) AS v(Name, FolderName)
 WHERE NOT EXISTS
 (

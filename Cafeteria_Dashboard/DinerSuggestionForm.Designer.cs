@@ -36,6 +36,8 @@
             Minimizedlbl2 = new Label();
             panel2 = new Panel();
             Dinnerfoodsbutton = new Button();
+            Dessertbutton = new Button();
+            Beveragesbutton = new Button();
             lunchfoodsbutton = new Button();
             Breakfastbutton = new Button();
             Randombutton = new Button();
@@ -152,6 +154,8 @@
             // 
             panel2.BackColor = Color.Maroon;
             panel2.Controls.Add(Dinnerfoodsbutton);
+            panel2.Controls.Add(Dessertbutton);
+            panel2.Controls.Add(Beveragesbutton);
             panel2.Controls.Add(lunchfoodsbutton);
             panel2.Controls.Add(Breakfastbutton);
             panel2.Controls.Add(Randombutton);
@@ -173,6 +177,32 @@
             Dinnerfoodsbutton.Text = "Dinner Foods";
             Dinnerfoodsbutton.UseVisualStyleBackColor = true;
             Dinnerfoodsbutton.Click += Dinnerfoodsbutton_Click;
+            // 
+            // Dessertbutton
+            // 
+            Dessertbutton.Cursor = Cursors.Hand;
+            Dessertbutton.Font = new Font("Microsoft Sans Serif", 19.7999973F, FontStyle.Bold);
+            Dessertbutton.ForeColor = Color.Maroon;
+            Dessertbutton.Location = new Point(21, 642);
+            Dessertbutton.Name = "Dessertbutton";
+            Dessertbutton.Size = new Size(299, 76);
+            Dessertbutton.TabIndex = 5;
+            Dessertbutton.Text = "Desserts";
+            Dessertbutton.UseVisualStyleBackColor = true;
+            Dessertbutton.Click += Dessertbutton_Click;
+            // 
+            // Beveragesbutton
+            // 
+            Beveragesbutton.Cursor = Cursors.Hand;
+            Beveragesbutton.Font = new Font("Microsoft Sans Serif", 19.7999973F, FontStyle.Bold);
+            Beveragesbutton.ForeColor = Color.Maroon;
+            Beveragesbutton.Location = new Point(21, 791);
+            Beveragesbutton.Name = "Beveragesbutton";
+            Beveragesbutton.Size = new Size(299, 76);
+            Beveragesbutton.TabIndex = 6;
+            Beveragesbutton.Text = "Beverages";
+            Beveragesbutton.UseVisualStyleBackColor = true;
+            Beveragesbutton.Click += Beveragesbutton_Click;
             // 
             // lunchfoodsbutton
             // 
@@ -209,7 +239,7 @@
             Randombutton.Name = "Randombutton";
             Randombutton.Size = new Size(299, 76);
             Randombutton.TabIndex = 1;
-            Randombutton.Text = "All Foods";
+            Randombutton.Text = "For you";
             Randombutton.UseVisualStyleBackColor = true;
             Randombutton.Click += button2_Click;
             // 
@@ -442,6 +472,8 @@
         private Panel panel2;
         private Button Randombutton;
         private Button Dinnerfoodsbutton;
+        private Button Dessertbutton;
+        private Button Beveragesbutton;
         private Button lunchfoodsbutton;
         private Button Breakfastbutton;
         private Label label1;
