@@ -1,0 +1,330 @@
+using System.Data;
+using System.Globalization;
+using Microsoft.Data.SqlClient;
+
+namespace Cafeteria_Dashboard.Database;
+
+public sealed record FoodRecord(
+    int FoodId,
+    string Name,
+    decimal Price,
+    string Category,
+    string Description,
+    string ImagePath);
+
+public sealed record FavoriteRecord(
+    int FoodId,
+    string Name,
+    decimal Price,
+    string Category,
+    string Description,
+    string ImagePath);
+
+public static class CafeteriaDatabase
+{
+    private const string ServerName = @"PLOWB\SQLEXPRESS";
+    private const string DatabaseName = "Cafeteria_SDB";
+    private static readonly string MasterConnectionString =
+        $"Server={ServerName};Database=master;Integrated Security=True;TrustServerCertificate=True;Encrypt=False;";
+    private static readonly string ConnectionString =
+        $"Server={ServerName};Database={DatabaseName};Integrated Security=True;TrustServerCertificate=True;Encrypt=False;";
+
+    public static void Initialize()
+    {
+        CreateDatabaseIfNeeded();
+        CreateTablesIfNeeded();
+        SeedCategoriesAndFoods();
+    }
+
+    public static int GetOrCreateUser(string username)
+    {
+        const string sql = """
+            INSERT INTO Users (Username)
+            SELECT @Username
+            WHERE NOT EXISTS (SELECT 1 FROM Users WHERE Username = @Username);
+            SELECT UserId FROM Users WHERE Username = @Username;
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@Username", SqlDbType.NVarChar, 100).Value = username.Trim();
+        return Convert.ToInt32(command.ExecuteScalar(), CultureInfo.InvariantCulture);
+    }
+
+    public static List<FoodRecord> GetFoods(string? category = null, string? searchText = null)
+    {
+        const string sql = """
+            SELECT f.FoodId, f.Name, f.Price, c.Name, f.Description, f.ImagePath
+            FROM Foods AS f
+            INNER JOIN Categories AS c ON c.CategoryId = f.CategoryId
+            WHERE f.IsActive = 1
+              AND (@Category IS NULL OR c.Name = @Category)
+              AND (@SearchText IS NULL OR f.Name LIKE @SearchPattern OR c.Name LIKE @SearchPattern)
+            ORDER BY f.Name;
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@Category", SqlDbType.NVarChar, 100).Value = (object?)category ?? DBNull.Value;
+        command.Parameters.Add("@SearchText", SqlDbType.NVarChar, 200).Value = (object?)searchText ?? DBNull.Value;
+        command.Parameters.Add("@SearchPattern", SqlDbType.NVarChar, 202).Value = $"%{searchText}%";
+        return ReadFoods(command);
+    }
+
+    public static List<FoodRecord> GetRandomFoods(string? category, int count)
+    {
+        const string sql = """
+            SELECT TOP (@Count) f.FoodId, f.Name, f.Price, c.Name, f.Description, f.ImagePath
+            FROM Foods AS f
+            INNER JOIN Categories AS c ON c.CategoryId = f.CategoryId
+            WHERE f.IsActive = 1
+              AND (@Category IS NULL OR c.FolderName = @Category)
+            ORDER BY NEWID();
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@Count", SqlDbType.Int).Value = count;
+        command.Parameters.Add("@Category", SqlDbType.NVarChar, 100).Value = (object?)category ?? DBNull.Value;
+        return ReadFoods(command);
+    }
+
+    public static List<FavoriteRecord> GetFavorites(int userId)
+    {
+        const string sql = """
+            SELECT f.FoodId, f.Name, f.Price, c.Name, f.Description, f.ImagePath
+            FROM Favorites AS fav
+            INNER JOIN Foods AS f ON f.FoodId = fav.FoodId
+            INNER JOIN Categories AS c ON c.CategoryId = f.CategoryId
+            WHERE fav.UserId = @UserId AND f.IsActive = 1
+            ORDER BY fav.CreatedAt DESC;
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+
+        var favorites = new List<FavoriteRecord>();
+        using SqlDataReader reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            favorites.Add(new FavoriteRecord(
+                reader.GetInt32(0),
+                reader.GetString(1),
+                reader.GetDecimal(2),
+                reader.GetString(3),
+                reader.GetString(4),
+                reader.GetString(5)));
+        }
+
+        return favorites;
+    }
+
+    public static void AddFavorite(int userId, int foodId)
+    {
+        const string sql = """
+            INSERT INTO Favorites (UserId, FoodId)
+            SELECT @UserId, @FoodId
+            WHERE NOT EXISTS
+            (
+                SELECT 1 FROM Favorites WHERE UserId = @UserId AND FoodId = @FoodId
+            );
+            """;
+        ExecuteFavoriteCommand(sql, userId, foodId);
+    }
+
+    public static void RemoveFavorite(int userId, int foodId)
+    {
+        const string sql = "DELETE FROM Favorites WHERE UserId = @UserId AND FoodId = @FoodId;";
+        ExecuteFavoriteCommand(sql, userId, foodId);
+    }
+
+    private static void CreateDatabaseIfNeeded()
+    {
+        using SqlConnection connection = new(MasterConnectionString);
+        connection.Open();
+        using SqlCommand command = new(
+            $"IF DB_ID(N'{DatabaseName}') IS NULL CREATE DATABASE [{DatabaseName}];",
+            connection);
+        command.ExecuteNonQuery();
+    }
+
+    private static void CreateTablesIfNeeded()
+    {
+        const string sql = """
+            IF OBJECT_ID(N'dbo.Users', N'U') IS NULL
+            BEGIN
+                CREATE TABLE dbo.Users
+                (
+                    UserId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Users PRIMARY KEY,
+                    Username NVARCHAR(100) NOT NULL CONSTRAINT UQ_Users_Username UNIQUE,
+                    CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Users_CreatedAt DEFAULT SYSUTCDATETIME()
+                );
+            END;
+
+            IF OBJECT_ID(N'dbo.Categories', N'U') IS NULL
+            BEGIN
+                CREATE TABLE dbo.Categories
+                (
+                    CategoryId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Categories PRIMARY KEY,
+                    Name NVARCHAR(100) NOT NULL CONSTRAINT UQ_Categories_Name UNIQUE,
+                    FolderName NVARCHAR(100) NOT NULL CONSTRAINT UQ_Categories_FolderName UNIQUE
+                );
+            END;
+
+            IF OBJECT_ID(N'dbo.Foods', N'U') IS NULL
+            BEGIN
+                CREATE TABLE dbo.Foods
+                (
+                    FoodId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Foods PRIMARY KEY,
+                    CategoryId INT NOT NULL CONSTRAINT FK_Foods_Categories REFERENCES dbo.Categories(CategoryId),
+                    Name NVARCHAR(200) NOT NULL,
+                    Price DECIMAL(10,2) NOT NULL CONSTRAINT DF_Foods_Price DEFAULT 0,
+                    Description NVARCHAR(1000) NOT NULL CONSTRAINT DF_Foods_Description DEFAULT N'',
+                    ImagePath NVARCHAR(500) NOT NULL CONSTRAINT UQ_Foods_ImagePath UNIQUE,
+                    IsActive BIT NOT NULL CONSTRAINT DF_Foods_IsActive DEFAULT 1
+                );
+            END;
+
+            IF OBJECT_ID(N'dbo.Favorites', N'U') IS NULL
+            BEGIN
+                CREATE TABLE dbo.Favorites
+                (
+                    UserId INT NOT NULL CONSTRAINT FK_Favorites_Users REFERENCES dbo.Users(UserId),
+                    FoodId INT NOT NULL CONSTRAINT FK_Favorites_Foods REFERENCES dbo.Foods(FoodId),
+                    CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Favorites_CreatedAt DEFAULT SYSUTCDATETIME(),
+                    CONSTRAINT PK_Favorites PRIMARY KEY (UserId, FoodId)
+                );
+            END;
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.ExecuteNonQuery();
+    }
+
+    private static void SeedCategoriesAndFoods()
+    {
+        var categories = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["breakfast"] = "Breakfast",
+            ["lunch foods"] = "Lunch",
+            ["dinner foods"] = "Dinner",
+            ["snacks and appetizers"] = "Snacks & Appetizers",
+            ["dessert"] = "Desserts"
+        };
+
+        using SqlConnection connection = OpenConnection();
+        using SqlTransaction transaction = connection.BeginTransaction();
+
+        try
+        {
+            foreach ((string folderName, string categoryName) in categories)
+            {
+                using SqlCommand command = new(
+                    "INSERT INTO Categories (Name, FolderName) SELECT @Name, @FolderName WHERE NOT EXISTS (SELECT 1 FROM Categories WHERE FolderName = @FolderName);",
+                    connection,
+                    transaction);
+                command.Parameters.Add("@Name", SqlDbType.NVarChar, 100).Value = categoryName;
+                command.Parameters.Add("@FolderName", SqlDbType.NVarChar, 100).Value = folderName;
+                command.ExecuteNonQuery();
+            }
+
+            string imagesDirectory = Path.Combine(AppContext.BaseDirectory, "images");
+            if (Directory.Exists(imagesDirectory))
+            {
+                foreach ((string folderName, string categoryName) in categories)
+                {
+                    string categoryDirectory = Path.Combine(imagesDirectory, folderName);
+                    if (!Directory.Exists(categoryDirectory))
+                    {
+                        continue;
+                    }
+
+                    foreach (string imagePath in Directory.EnumerateFiles(categoryDirectory, "*.jpg"))
+                    {
+                        string relativeImagePath = Path.GetRelativePath(AppContext.BaseDirectory, imagePath).Replace('\\', '/');
+                        string foodName = ToFoodName(Path.GetFileNameWithoutExtension(imagePath));
+                        decimal price = GetDefaultPrice(categoryName);
+
+                        using SqlCommand command = new(
+                            """
+                            INSERT INTO Foods (CategoryId, Name, Price, Description, ImagePath)
+                            SELECT c.CategoryId, @Name, @Price, @Description, @ImagePath
+                            FROM Categories AS c
+                            WHERE c.FolderName = @FolderName
+                              AND NOT EXISTS (SELECT 1 FROM Foods WHERE ImagePath = @ImagePath);
+                            """,
+                            connection,
+                            transaction);
+                        command.Parameters.Add("@Name", SqlDbType.NVarChar, 200).Value = foodName;
+                        command.Parameters.Add("@Price", SqlDbType.Decimal).Value = price;
+                        command.Parameters["@Price"].Precision = 10;
+                        command.Parameters["@Price"].Scale = 2;
+                        command.Parameters.Add("@Description", SqlDbType.NVarChar, 1000).Value = $"{foodName} from the {categoryName.ToLowerInvariant()} menu.";
+                        command.Parameters.Add("@ImagePath", SqlDbType.NVarChar, 500).Value = relativeImagePath;
+                        command.Parameters.Add("@FolderName", SqlDbType.NVarChar, 100).Value = folderName;
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+
+            transaction.Commit();
+        }
+        catch
+        {
+            transaction.Rollback();
+            throw;
+        }
+    }
+
+    private static List<FoodRecord> ReadFoods(SqlCommand command)
+    {
+        var foods = new List<FoodRecord>();
+        using SqlDataReader reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            foods.Add(new FoodRecord(
+                reader.GetInt32(0),
+                reader.GetString(1),
+                reader.GetDecimal(2),
+                reader.GetString(3),
+                reader.GetString(4),
+                reader.GetString(5)));
+        }
+
+        return foods;
+    }
+
+    private static void ExecuteFavoriteCommand(string sql, int userId, int foodId)
+    {
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+        command.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
+        command.ExecuteNonQuery();
+    }
+
+    private static SqlConnection OpenConnection()
+    {
+        var connection = new SqlConnection(ConnectionString);
+        connection.Open();
+        return connection;
+    }
+
+    private static string ToFoodName(string fileName)
+    {
+        string name = fileName.Replace('_', ' ').Trim().ToLowerInvariant();
+        return CultureInfo.CurrentCulture.TextInfo.ToTitleCase(name);
+    }
+
+    private static decimal GetDefaultPrice(string categoryName) => categoryName switch
+    {
+        "Breakfast" => 100m,
+        "Lunch" => 140m,
+        "Dinner" => 160m,
+        "Snacks & Appetizers" => 80m,
+        "Desserts" => 90m,
+        _ => 100m
+    };
+}

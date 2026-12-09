@@ -5,13 +5,14 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using Cafeteria_Dashboard.Database;
 
 namespace Cafeteria_Dashboard
 {
     public partial class FavoritesForm : Form
     {
-        private static readonly List<string> favoriteItems = new();
         private readonly dashboard? dashboardForm;
+        private readonly int currentUserId;
 
         public FavoritesForm() : this(null)
         {
@@ -21,12 +22,9 @@ namespace Cafeteria_Dashboard
         {
             InitializeComponent();
             this.dashboardForm = dashboardForm;
+            currentUserId = dashboardForm?.CurrentUserId ?? 0;
             WindowState = FormWindowState.Maximized;
 
-            if (!string.IsNullOrWhiteSpace(selectedMenuItem) && !favoriteItems.Contains(selectedMenuItem))
-            {
-                favoriteItems.Add(selectedMenuItem);
-            }
             FormDragHelper.EnableDrag(this, navigationPanel);
         }
 
@@ -63,6 +61,10 @@ namespace Cafeteria_Dashboard
 
         private void FavoritesForm_Load(object sender, EventArgs e)
         {
+            List<FavoriteRecord> favoriteItems = currentUserId == 0
+                ? new List<FavoriteRecord>()
+                : CafeteriaDatabase.GetFavorites(currentUserId);
+
             if (favoriteItems.Count == 0)
             {
                 favoriteCardPanel.Visible = false;
@@ -72,8 +74,8 @@ namespace Cafeteria_Dashboard
                 return;
             }
 
-            favoriteNameLabel.Text = favoriteItems[0];
-            favoriteDescriptionLabel.Text = "Added from the menu catalog";
+            favoriteNameLabel.Text = favoriteItems[0].Name;
+            favoriteDescriptionLabel.Text = $"{favoriteItems[0].Category} • ₱{favoriteItems[0].Price:0.00}";
 
             for (int i = 1; i < favoriteItems.Count; i++)
             {
@@ -81,7 +83,7 @@ namespace Cafeteria_Dashboard
             }
         }
 
-        private Panel CreateFavoriteCard(string menuName)
+        private Panel CreateFavoriteCard(FavoriteRecord favorite)
         {
             var card = new Panel
             {
@@ -93,7 +95,7 @@ namespace Cafeteria_Dashboard
 
             card.Controls.Add(new Label
             {
-                Text = menuName,
+                Text = favorite.Name,
                 Location = new Point(20, 32),
                 Size = new Size(245, 40),
                 Font = new Font("Segoe UI", 16, FontStyle.Bold),
@@ -109,7 +111,7 @@ namespace Cafeteria_Dashboard
             });
             card.Controls.Add(new Label
             {
-                Text = "Added from the menu catalog",
+                Text = $"{favorite.Category} • ₱{favorite.Price:0.00}",
                 Location = new Point(20, 82),
                 AutoSize = true,
                 Font = new Font("Segoe UI", 10),

@@ -6,6 +6,7 @@ using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
+using Cafeteria_Dashboard.Database;
 
 namespace Cafeteria_Dashboard
 {
@@ -151,31 +152,20 @@ namespace Cafeteria_Dashboard
 
         private void ShowFoodsFromCategory(string? categoryFolder)
         {
-            string imagesDirectory = Path.Combine(AppContext.BaseDirectory, "images");
-            if (!Directory.Exists(imagesDirectory))
+            string? categoryName = categoryFolder switch
             {
-                MessageBox.Show(this, "The food image folder could not be found.", "Images unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+                "breakfast" => "Breakfast",
+                "lunch foods" => "Lunch",
+                "dinner foods" => "Dinner",
+                _ => null
+            };
 
-            string searchDirectory = categoryFolder == null
-                ? imagesDirectory
-                : Path.Combine(imagesDirectory, categoryFolder);
-
-            if (!Directory.Exists(searchDirectory))
-            {
-                MessageBox.Show(this, "The selected food image folder could not be found.", "Images unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            SearchOption searchOption = categoryFolder == null
-                ? SearchOption.AllDirectories
-                : SearchOption.TopDirectoryOnly;
-            string[] imagePaths = Directory
-                .EnumerateFiles(searchDirectory, "*.*", searchOption)
-                .Where(path => path.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase)
-                    || path.EndsWith(".jpeg", StringComparison.OrdinalIgnoreCase)
-                    || path.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
+            List<FoodRecord> foods = CafeteriaDatabase.GetFoods(categoryName);
+            string[] imagePaths = foods
+                .Select(food => Path.Combine(
+                    AppContext.BaseDirectory,
+                    food.ImagePath.Replace('/', Path.DirectorySeparatorChar)))
+                .Where(File.Exists)
                 .OrderBy(path => GetFoodName(path), StringComparer.CurrentCultureIgnoreCase)
                 .ToArray();
 

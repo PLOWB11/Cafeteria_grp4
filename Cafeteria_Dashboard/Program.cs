@@ -1,4 +1,5 @@
 using Microsoft.VisualBasic.ApplicationServices;
+using Cafeteria_Dashboard.Database;
 
 namespace Cafeteria_Dashboard
 {
@@ -14,6 +15,21 @@ namespace Cafeteria_Dashboard
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+
+            try
+            {
+                CafeteriaDatabase.Initialize();
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(
+                    $"The cafeteria database could not be initialized. Make sure SQL Server Express (PLOWB\\SQLEXPRESS) is running and Windows authentication is available.\n\n{exception.Message}",
+                    "Database connection error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+
             using (Username usernameForm = new Username())
             {
                 if (usernameForm.ShowDialog() == DialogResult.OK)

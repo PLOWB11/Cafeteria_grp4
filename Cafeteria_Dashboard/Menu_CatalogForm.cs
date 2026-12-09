@@ -3,12 +3,14 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
+using Cafeteria_Dashboard.Database;
 
 namespace Cafeteria_Dashboard
 {
     public partial class Menu_CatalogForm : Form
     {//ghfghfg
         private readonly dashboard? dashboardForm;
+        private string? selectedCategory;
 
         public Menu_CatalogForm() : this(null)
         {
@@ -55,7 +57,7 @@ namespace Cafeteria_Dashboard
             Panel card = new Panel();
 
             card.Width = 230;
-            card.Height = 300;
+            card.Height = 335;
             card.Margin = new Padding(10);
             card.BackColor = Color.White;
             card.BorderStyle = BorderStyle.FixedSingle;
@@ -95,7 +97,7 @@ namespace Cafeteria_Dashboard
 
             btnDetails.Text = "View Details";
             btnDetails.Location = new Point(10, 250);
-            btnDetails.Size = new Size(210, 35);
+            btnDetails.Size = new Size(100, 35);
             btnDetails.BackColor = Color.Maroon;
             btnDetails.ForeColor = Color.White;
             btnDetails.FlatStyle = FlatStyle.Flat;
@@ -111,10 +113,33 @@ namespace Cafeteria_Dashboard
                 );
             };
 
+            Button btnFavorite = new Button
+            {
+                Text = "Favorite",
+                Location = new Point(120, 250),
+                Size = new Size(100, 35),
+                BackColor = Color.Maroon,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat
+            };
+
+            btnFavorite.Click += (sender, e) =>
+            {
+                if (dashboardForm == null)
+                {
+                    MessageBox.Show("Open the catalog from the dashboard to save favorites.", "Favorites");
+                    return;
+                }
+
+                CafeteriaDatabase.AddFavorite(dashboardForm.CurrentUserId, foodId);
+                MessageBox.Show($"{foodName} was added to your favorites.", "Favorites");
+            };
+
             card.Controls.Add(picture);
             card.Controls.Add(name);
             card.Controls.Add(foodPrice);
             card.Controls.Add(btnDetails);
+            card.Controls.Add(btnFavorite);
 
             flowMenuCatalog.Controls.Add(card);
         }
@@ -123,13 +148,11 @@ namespace Cafeteria_Dashboard
         // LOAD FOOD IMAGE
         // =========================================
 
-        private Image LoadFoodImage(string fileName)
+        private Image LoadFoodImage(string relativePath)
         {
             string imagePath = Path.Combine(
                 Application.StartupPath,
-                "Images",
-                fileName
-            );
+                relativePath.Replace('/', Path.DirectorySeparatorChar));
 
             if (File.Exists(imagePath))
             {
@@ -181,42 +204,19 @@ namespace Cafeteria_Dashboard
         // LOAD SAMPLE FOODS
         // =========================================
 
-        private void LoadSampleFoods()
+        private void LoadFoods(string? category = null, string? searchText = null)
         {
             ClearFoodCards();
 
-            // BREAKFAST
-            CreateFoodCard(1, "Pancakes", 120,
-                "Breakfast", LoadFoodImage("pancakes.jpg"));
-
-            CreateFoodCard(2, "Ham and Egg", 100,
-                "Breakfast", LoadFoodImage("ham.jpg"));
-
-            // LUNCH
-            CreateFoodCard(3, "Chicken Adobo", 150,
-                "Lunch", LoadFoodImage("adobo.jpg"));
-
-            CreateFoodCard(4, "Beef Steak", 180,
-                "Lunch", LoadFoodImage("beef.jpg"));
-
-            // DINNER
-            CreateFoodCard(5, "Grilled Fish", 160,
-                "Dinner", LoadFoodImage("fish.jpg"));
-
-            // SNACKS AND APPETIZERS
-            CreateFoodCard(6, "French Fries", 70,
-                "Snacks & Appetizers", LoadFoodImage("fries.jpg"));
-
-            CreateFoodCard(7, "Lumpia", 80,
-                "Snacks & Appetizers", LoadFoodImage("lumpia.jpg"));
-
-            // DESSERTS
-            CreateFoodCard(8, "Chocolate Cake", 90,
-                "Desserts", LoadFoodImage("cake.jpg"));
-
-            // BEVERAGES
-            CreateFoodCard(9, "Iced Tea", 45,
-                "Beverages", LoadFoodImage("tea.jpg"));
+            foreach (FoodRecord food in CafeteriaDatabase.GetFoods(category, searchText))
+            {
+                CreateFoodCard(
+                    food.FoodId,
+                    food.Name,
+                    food.Price,
+                    food.Category,
+                    LoadFoodImage(food.ImagePath));
+            }
         }
 
         // =========================================
@@ -225,19 +225,8 @@ namespace Cafeteria_Dashboard
 
         private void FilterCategory(string category)
         {
-            LoadSampleFoods();
-
-            foreach (Control control in flowMenuCatalog.Controls)
-            {
-                if (control is Panel card)
-                {
-                    string foodCategory = card.Tag?.ToString() ?? "";
-
-                    card.Visible =
-                        category == "All" ||
-                        foodCategory == category;
-                }
-            }
+            selectedCategory = category == "All" ? null : category;
+            LoadFoods(selectedCategory, SearchbarTxtbox.Text.Trim());
         }
 
         // =========================================
@@ -246,7 +235,7 @@ namespace Cafeteria_Dashboard
 
         private void Menu_CatalogForm_Load(object sender, EventArgs e)
         {
-            LoadSampleFoods();
+            LoadFoods();
         }
 
         // =========================================
@@ -294,32 +283,7 @@ namespace Cafeteria_Dashboard
 
         private void SearchbarTxtbox_TextChanged(object sender, EventArgs e)
         {
-            string searchText = SearchbarTxtbox.Text.Trim();
-
-            foreach (Control control in flowMenuCatalog.Controls)
-            {
-                if (control is Panel card)
-                {
-                    Label foodName = null;
-
-                    foreach (Control item in card.Controls)
-                    {
-                        if (item is Label label)
-                        {
-                            foodName = label;
-                            break;
-                        }
-                    }
-
-                    if (foodName != null)
-                    {
-                        card.Visible = foodName.Text.IndexOf(
-                            searchText,
-                            StringComparison.OrdinalIgnoreCase
-                        ) >= 0;
-                    }
-                }
-            }
+            LoadFoods(selectedCategory, SearchbarTxtbox.Text.Trim());
         }
 
         // =========================================
