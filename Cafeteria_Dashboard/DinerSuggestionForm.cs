@@ -76,6 +76,31 @@ namespace Cafeteria_Dashboard
                 : $"{foodName} from the cafeteria menu.";
         }
 
+        public static (string Description, string Ingredients, string Nutrition) GetFoodDetails(string foodName)
+        {
+            string text = GetFoodDescription(foodName);
+            return (
+                GetSection(text, "Food Description:", "Ingredients:"),
+                GetSection(text, "Ingredients:", "Dietary Restrictions:"),
+                GetSection(text, "Nutritional Information:", null));
+        }
+
+        private static string GetSection(string text, string startMarker, string? endMarker)
+        {
+            int start = text.IndexOf(startMarker, StringComparison.OrdinalIgnoreCase);
+            if (start < 0)
+            {
+                return string.Empty;
+            }
+
+            start += startMarker.Length;
+            int end = endMarker == null
+                ? text.Length
+                : text.IndexOf(endMarker, start, StringComparison.OrdinalIgnoreCase);
+
+            return (end < 0 ? text[start..] : text[start..end]).Trim();
+        }
+
         private const int FoodsPerPage = 6;
         private string[] currentFoodImagePaths = Array.Empty<string>();
         private int currentPageIndex;
