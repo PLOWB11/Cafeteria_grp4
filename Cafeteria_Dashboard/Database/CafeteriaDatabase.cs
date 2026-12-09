@@ -127,9 +127,10 @@ public static class CafeteriaDatabase
     public static void AddFavorite(int userId, int foodId)
     {
         const string sql = """
-            INSERT INTO Favorites (UserId, FoodId, Food_Name)
-            SELECT @UserId, f.FoodId, f.Name
+            INSERT INTO Favorites (UserId, FoodId, Food_Name, Username)
+            SELECT @UserId, f.FoodId, f.Name, u.Username
             FROM Foods AS f
+            INNER JOIN Users AS u ON u.UserId = @UserId
             WHERE f.FoodId = @FoodId
               AND NOT EXISTS
             (
@@ -249,6 +250,7 @@ public static class CafeteriaDatabase
                     UserId INT NOT NULL CONSTRAINT FK_Favorites_Users REFERENCES dbo.Users(UserId),
                     FoodId INT NOT NULL CONSTRAINT FK_Favorites_Foods REFERENCES dbo.Foods(FoodId),
                     Food_Name NVARCHAR(200) NOT NULL,
+                    Username NVARCHAR(100) NOT NULL,
                     CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Favorites_CreatedAt DEFAULT SYSUTCDATETIME(),
                     CONSTRAINT PK_Favorites PRIMARY KEY (UserId, FoodId)
                 );
@@ -287,6 +289,31 @@ public static class CafeteriaDatabase
                   AND is_nullable = 1
             )
                 ALTER TABLE dbo.Favorites ALTER COLUMN Food_Name NVARCHAR(200) NOT NULL;
+            """);
+
+        ExecuteSchemaCommand(connection, """
+            IF COL_LENGTH(N'dbo.Favorites', N'Username') IS NULL
+                ALTER TABLE dbo.Favorites ADD Username NVARCHAR(100) NULL;
+            """);
+
+        ExecuteSchemaCommand(connection, """
+            UPDATE fav
+            SET Username = u.Username
+            FROM dbo.Favorites AS fav
+            INNER JOIN dbo.Users AS u ON u.UserId = fav.UserId
+            WHERE fav.Username IS NULL;
+            """);
+
+        ExecuteSchemaCommand(connection, """
+            IF EXISTS
+            (
+                SELECT 1
+                FROM sys.columns
+                WHERE object_id = OBJECT_ID(N'dbo.Favorites')
+                  AND name = N'Username'
+                  AND is_nullable = 1
+            )
+                ALTER TABLE dbo.Favorites ALTER COLUMN Username NVARCHAR(100) NOT NULL;
             """);
     }
 
