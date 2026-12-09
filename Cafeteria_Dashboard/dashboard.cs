@@ -222,7 +222,9 @@ namespace Cafeteria_Dashboard
 
         private void MyCartlbl_Click(object sender, EventArgs e)
         {
-
+            MyCart myCartForm = new MyCart();
+            myCartForm.Show();
+            this.Hide();
         }
     }
 }
