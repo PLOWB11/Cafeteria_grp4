@@ -24,12 +24,16 @@ namespace Cafeteria_Dashboard
 
             picturebox_pic.SizeMode = PictureBoxSizeMode.Zoom;
             label1.ForeColor = Color.White;
-            viewdescriptionlabel.ForeColor = Color.White;
-            viewdescriptionlabel.MaximumSize = new Size(300, 260);
+            Fooddescription.ForeColor = Color.White;
+            Ingredients.ForeColor = Color.White;
+            Nutritional_Information.ForeColor = Color.White;
+
             picturebox_pic.Visible = false;
             label1.Visible = false;
-            viewdescriptionlabel.Visible = false;
             Price.Visible = false;
+            Fooddescription.Visible = false;
+            Ingredients.Visible = false;
+            Nutritional_Information.Visible = false;
 
             // Window settings
             WindowState = FormWindowState.Maximized;
@@ -230,13 +234,27 @@ namespace Cafeteria_Dashboard
             picturebox_pic.Image = new Bitmap(foodImage);
             previousImage?.Dispose();
 
+            (string descriptionText, string ingredientsText, string nutritionText) =
+                DinnerSuggestionForm.GetFoodDetails(foodName);
+
             label1.Text = foodName;
             Price.Text = $"Price: ₱{foodPrice:0.00}";
-            viewdescriptionlabel.Text = description;
+            Fooddescription.Text = $"Food Description:\n{descriptionText}";
+            Ingredients.Text = $"Ingredients:\n{ingredientsText}";
+            Nutritional_Information.Text = $"Nutritional Information:\n{nutritionText}";
+
             picturebox_pic.Visible = true;
             label1.Visible = true;
-            viewdescriptionlabel.Visible = true;
             Price.Visible = true;
+            Fooddescription.Visible = true;
+            Ingredients.Visible = true;
+            Nutritional_Information.Visible = true;
+
+            label1.BringToFront();
+            Price.BringToFront();
+            Fooddescription.BringToFront();
+            Ingredients.BringToFront();
+            Nutritional_Information.BringToFront();
         }
 
         // =========================================
