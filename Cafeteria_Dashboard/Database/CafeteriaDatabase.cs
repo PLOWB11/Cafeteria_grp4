@@ -22,15 +22,19 @@ public sealed record FavoriteRecord(
 
 public static class CafeteriaDatabase
 {
-    private const string ServerName = @"PLOWB\SQLEXPRESS";
     private const string DatabaseName = "Cafeteria_SDB";
-    private static readonly string MasterConnectionString =
-        $"Server={ServerName};Database=master;Integrated Security=True;TrustServerCertificate=True;Encrypt=False;";
-    private static readonly string ConnectionString =
-        $"Server={ServerName};Database={DatabaseName};Integrated Security=True;TrustServerCertificate=True;Encrypt=False;";
+    private static string? serverName;
+
+    private static string ServerName => serverName
+        ?? throw new InvalidOperationException("The SQL Server instance has not been resolved.");
+
+    private static string MasterConnectionString => BuildConnectionString(ServerName, "master");
+
+    private static string ConnectionString => BuildConnectionString(ServerName, DatabaseName);
 
     public static void Initialize()
     {
+        serverName = ResolveServerName();
         CreateDatabaseIfNeeded();
         CreateTablesIfNeeded();
         SeedCategoriesAndFoods();
@@ -147,6 +151,56 @@ public static class CafeteriaDatabase
             $"IF DB_ID(N'{DatabaseName}') IS NULL CREATE DATABASE [{DatabaseName}];",
             connection);
         command.ExecuteNonQuery();
+    }
+
+    private static string ResolveServerName()
+    {
+        var candidates = new[]
+        {
+            Environment.GetEnvironmentVariable("CAFETERIA_SQL_SERVER"),
+            $"{Environment.MachineName}\\SQLEXPRESS",
+            @".\SQLEXPRESS",
+            @"localhost\SQLEXPRESS",
+            @"(localdb)\MSSQLLocalDB",
+            "localhost"
+        }
+        .Where(candidate => !string.IsNullOrWhiteSpace(candidate))
+        .Select(candidate => candidate!.Trim())
+        .Distinct(StringComparer.OrdinalIgnoreCase);
+
+        var failures = new List<string>();
+        foreach (string candidate in candidates)
+        {
+            try
+            {
+                using SqlConnection connection = new(BuildConnectionString(candidate, "master"));
+                connection.Open();
+                return candidate;
+            }
+            catch (Exception exception) when (exception is SqlException or InvalidOperationException)
+            {
+                failures.Add($"{candidate}: {exception.Message}");
+            }
+        }
+
+        throw new InvalidOperationException(
+            "No local SQL Server instance could be reached. Install SQL Server Express or LocalDB, or set the CAFETERIA_SQL_SERVER environment variable.\n\n" +
+            string.Join("\n", failures));
+    }
+
+    private static string BuildConnectionString(string server, string database)
+    {
+        var builder = new SqlConnectionStringBuilder
+        {
+            DataSource = server,
+            InitialCatalog = database,
+            IntegratedSecurity = true,
+            TrustServerCertificate = true,
+            Encrypt = false,
+            ConnectTimeout = 3
+        };
+
+        return builder.ConnectionString;
     }
 
     private static void CreateTablesIfNeeded()

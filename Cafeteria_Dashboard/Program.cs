@@ -23,7 +23,7 @@ namespace Cafeteria_Dashboard
             catch (Exception exception)
             {
                 MessageBox.Show(
-                    $"The cafeteria database could not be initialized. Make sure SQL Server Express (PLOWB\\SQLEXPRESS) is running and Windows authentication is available.\n\n{exception.Message}",
+                    $"The cafeteria database could not be initialized. Make sure SQL Server Express or LocalDB is installed, running, and available through Windows authentication. You can set the CAFETERIA_SQL_SERVER environment variable for a custom SQL Server instance.\n\n{exception.Message}",
                     "Database connection error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
