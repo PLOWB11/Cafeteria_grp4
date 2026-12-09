@@ -66,6 +66,8 @@ namespace Cafeteria_Dashboard
             BestSellerlbl = new Label();
             Recently_added_lbl = new Label();
             Recently_Added_fpanel = new FlowLayoutPanel();
+            cartlogo = new PictureBox();
+            MyCartlbl = new Label();
             Dashboardpanel_leftside.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)ds_icon).BeginInit();
             ((System.ComponentModel.ISupportInitialize)menu_icon).BeginInit();
@@ -74,6 +76,7 @@ namespace Cafeteria_Dashboard
             flowLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)cartlogo).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -91,6 +94,8 @@ namespace Cafeteria_Dashboard
             // 
             Dashboardpanel_leftside.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             Dashboardpanel_leftside.BackColor = Color.Maroon;
+            Dashboardpanel_leftside.Controls.Add(MyCartlbl);
+            Dashboardpanel_leftside.Controls.Add(cartlogo);
             Dashboardpanel_leftside.Controls.Add(ds_icon);
             Dashboardpanel_leftside.Controls.Add(menu_icon);
             Dashboardpanel_leftside.Controls.Add(favorites_icon);
@@ -348,6 +353,28 @@ namespace Cafeteria_Dashboard
             Recently_Added_fpanel.TabIndex = 12;
             Recently_Added_fpanel.Paint += Recently_Added_fpanel_Paint;
             // 
+            // cartlogo
+            // 
+            cartlogo.Image = Properties.Resources.cart;
+            cartlogo.Location = new Point(29, 500);
+            cartlogo.Name = "cartlogo";
+            cartlogo.Size = new Size(43, 44);
+            cartlogo.SizeMode = PictureBoxSizeMode.StretchImage;
+            cartlogo.TabIndex = 8;
+            cartlogo.TabStop = false;
+            // 
+            // MyCartlbl
+            // 
+            MyCartlbl.AutoSize = true;
+            MyCartlbl.Font = new Font("Segoe UI", 16F);
+            MyCartlbl.ForeColor = SystemColors.ButtonHighlight;
+            MyCartlbl.Location = new Point(73, 506);
+            MyCartlbl.Name = "MyCartlbl";
+            MyCartlbl.Size = new Size(110, 37);
+            MyCartlbl.TabIndex = 9;
+            MyCartlbl.Text = "My Cart";
+            MyCartlbl.Click += MyCartlbl_Click;
+            // 
             // dashboard
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -378,6 +405,7 @@ namespace Cafeteria_Dashboard
             flowLayoutPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)cartlogo).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -411,5 +439,7 @@ namespace Cafeteria_Dashboard
         private Label BestSellerlbl;
         private Label Recently_added_lbl;
         private FlowLayoutPanel Recently_Added_fpanel;
+        private Label MyCartlbl;
+        private PictureBox cartlogo;
     }
 }

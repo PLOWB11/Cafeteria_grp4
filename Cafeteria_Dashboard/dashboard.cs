@@ -19,6 +19,7 @@ namespace Cafeteria_Dashboard
             favorites_icon.Click += Favoritelbl_Click;
             menu_icon.Click += label2_Click_1;
             ds_icon.Click += DinnerSuggestionlbl_Click;
+            cartlogo.Click += MyCartlbl_Click;
 
             searchResultsListBox.Location = new Point(panel3.Left, panel3.Bottom);
             searchResultsListBox.Size = new Size(panel3.Width, 180);
@@ -131,7 +132,7 @@ namespace Cafeteria_Dashboard
         private void Favoritelbl_Click(object sender, EventArgs e)
         {
             FavoritesForm favoritesForm = new FavoritesForm(this);
-          favoritesForm.Show();
+            favoritesForm.Show();
             this.Hide();
         }
 
@@ -215,6 +216,11 @@ namespace Cafeteria_Dashboard
         }
 
         private void BestSellerlbl_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void MyCartlbl_Click(object sender, EventArgs e)
         {
 
         }

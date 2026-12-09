@@ -35,6 +35,7 @@
             minimizedlbl_mcatalog = new Label();
             label5 = new Label();
             Dashboardpanel_leftside = new Panel();
+            Price = new Label();
             viewdescriptionlabel = new Label();
             label1 = new Label();
             picturebox_pic = new PictureBox();
@@ -51,7 +52,6 @@
             btnBreakfast = new Button();
             btnAll = new Button();
             flowMenuCatalog = new FlowLayoutPanel();
-            Price = new Label();
             panel2.SuspendLayout();
             Dashboardpanel_leftside.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picturebox_pic).BeginInit();
@@ -147,7 +147,6 @@
             // 
             Dashboardpanel_leftside.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             Dashboardpanel_leftside.BackColor = Color.Maroon;
-            Dashboardpanel_leftside.Controls.Add(Price);
             Dashboardpanel_leftside.Controls.Add(viewdescriptionlabel);
             Dashboardpanel_leftside.Controls.Add(label1);
             Dashboardpanel_leftside.Controls.Add(picturebox_pic);
@@ -156,6 +155,18 @@
             Dashboardpanel_leftside.Name = "Dashboardpanel_leftside";
             Dashboardpanel_leftside.Size = new Size(341, 804);
             Dashboardpanel_leftside.TabIndex = 6;
+            // 
+            // Price
+            // 
+            Price.AutoSize = true;
+            Price.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Price.ForeColor = Color.White;
+            Price.Location = new Point(37, 505);
+            Price.Name = "Price";
+            Price.Size = new Size(73, 31);
+            Price.TabIndex = 3;
+            Price.Text = "Price:";
+            Price.Click += label2_Click;
             // 
             // viewdescriptionlabel
             // 
@@ -200,9 +211,9 @@
             flowLayoutPanel1.Controls.Add(pictureBox1);
             flowLayoutPanel1.Controls.Add(SearchbarTxtbox);
             flowLayoutPanel1.Controls.Add(panel3);
-            flowLayoutPanel1.Location = new Point(390, 71);
+            flowLayoutPanel1.Location = new Point(402, 71);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(827, 48);
+            flowLayoutPanel1.Size = new Size(565, 48);
             flowLayoutPanel1.TabIndex = 5;
             // 
             // pictureBox1
@@ -324,18 +335,6 @@
             flowMenuCatalog.Padding = new Padding(11, 13, 11, 13);
             flowMenuCatalog.Size = new Size(1280, 653);
             flowMenuCatalog.TabIndex = 8;
-            // 
-            // Price
-            // 
-            Price.AutoSize = true;
-            Price.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            Price.ForeColor = Color.White;
-            Price.Location = new Point(37, 505);
-            Price.Name = "Price";
-            Price.Size = new Size(73, 31);
-            Price.TabIndex = 3;
-            Price.Text = "Price:";
-            Price.Click += label2_Click;
             // 
             // Menu_CatalogForm
             // 
