@@ -17,7 +17,7 @@
 | **Dashboard Page** | BERBON, PAOLO |
 | ----------- | ----------- |
 | **Menu Catalog Page** | GARDE, CIAN HARLLEM |
-| **Dinner Suggestion Page** | ODTOHAN, RENEIL |
+| **Diner Suggestion Page** | ODTOHAN, RENEIL |
 | **Food Favorite Page** | NOYNAY, AARON JESS|
 
 | **to install:** |
@@ -49,3 +49,16 @@ database/collection browser.
 
 **Home Page**
 <img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/66ac36ba-4eda-49cd-853c-d0e55478cdae" />
+
+**Cafeteria Menu's Page**
+<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/c54f3d1c-f5c8-4587-ba6c-e610947d3632" />
+
+**Diner Suggestion Page**
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/c91f14b8-c365-4b84-8fdd-13110a25a715" />
+
+**MyCart Page**
+<img width="1917" height="1077" alt="image" src="https://github.com/user-attachments/assets/61e31db2-9218-4f6c-a1ab-addc47e362ea" />
+
+**Favorites Page**
+<img width="1917" height="1072" alt="image" src="https://github.com/user-attachments/assets/2a07ce2a-bfb9-41f8-83c8-202802d92600" />
+
