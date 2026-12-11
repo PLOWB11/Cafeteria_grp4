@@ -5,6 +5,8 @@ namespace Cafeteria_Dashboard
     public partial class dashboard : Form
     {
         private readonly ListBox searchResultsListBox = new();
+        private readonly Button recentPurchasesPreviousButton = new();
+        private readonly Button recentPurchasesNextButton = new();
         private List<FoodRecord> currentSearchResults = new();
         public int CurrentCustomerId { get; }
         public string CurrentCustomerName { get; }
@@ -30,7 +32,82 @@ namespace Cafeteria_Dashboard
             Controls.Add(searchResultsListBox);
             searchResultsListBox.MouseClick += SearchResultsListBox_MouseClick;
             SearchbarTxtbox.TextChanged += SearchbarTxtbox_TextChanged;
+            ConfigureRecentPurchasesCarousel();
 
+        }
+
+        private void ConfigureRecentPurchasesCarousel()
+        {
+            Recently_Added_fpanel.FlowDirection = FlowDirection.LeftToRight;
+            Recently_Added_fpanel.WrapContents = false;
+            Recently_Added_fpanel.AutoScroll = true;
+            Recently_Added_fpanel.HorizontalScroll.SmallChange = 220;
+            Recently_Added_fpanel.HorizontalScroll.LargeChange = Recently_Added_fpanel.ClientSize.Width;
+
+            ConfigureRecentPurchasesNavigationButton(recentPurchasesPreviousButton, "‹", ScrollRecentPurchasesLeft);
+            ConfigureRecentPurchasesNavigationButton(recentPurchasesNextButton, "›", ScrollRecentPurchasesRight);
+            Controls.Add(recentPurchasesPreviousButton);
+            Controls.Add(recentPurchasesNextButton);
+            Resize += Dashboard_Resize;
+            PositionRecentPurchasesNavigation();
+        }
+
+        private static void ConfigureRecentPurchasesNavigationButton(Button button, string text, EventHandler clickHandler)
+        {
+            button.Text = text;
+            button.Size = new Size(36, 54);
+            button.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            button.BackColor = Color.White;
+            button.ForeColor = Color.Maroon;
+            button.FlatStyle = FlatStyle.Flat;
+            button.FlatAppearance.BorderSize = 0;
+            button.Cursor = Cursors.Hand;
+            button.Visible = false;
+            button.Click += clickHandler;
+        }
+
+        private void Dashboard_Resize(object? sender, EventArgs e)
+        {
+            PositionRecentPurchasesNavigation();
+        }
+
+        private void PositionRecentPurchasesNavigation()
+        {
+            int y = Recently_Added_fpanel.Top + (Recently_Added_fpanel.Height - recentPurchasesPreviousButton.Height) / 2;
+            recentPurchasesPreviousButton.Location = new Point(Recently_Added_fpanel.Left + 8, y);
+            recentPurchasesNextButton.Location = new Point(
+                Recently_Added_fpanel.Right - recentPurchasesNextButton.Width - 8,
+                y);
+        }
+
+        private void ScrollRecentPurchasesLeft(object? sender, EventArgs e)
+        {
+            ScrollRecentPurchases(-Recently_Added_fpanel.ClientSize.Width);
+        }
+
+        private void ScrollRecentPurchasesRight(object? sender, EventArgs e)
+        {
+            ScrollRecentPurchases(Recently_Added_fpanel.ClientSize.Width);
+        }
+
+        private void ScrollRecentPurchases(int amount)
+        {
+            int maximum = Math.Max(0, Recently_Added_fpanel.HorizontalScroll.Maximum - Recently_Added_fpanel.HorizontalScroll.LargeChange + 1);
+            Recently_Added_fpanel.HorizontalScroll.Value = Math.Clamp(
+                Recently_Added_fpanel.HorizontalScroll.Value + amount,
+                0,
+                maximum);
+            UpdateRecentPurchasesNavigation();
+        }
+
+        private void UpdateRecentPurchasesNavigation()
+        {
+            bool canScroll = Recently_Added_fpanel.HorizontalScroll.Maximum > Recently_Added_fpanel.ClientSize.Width;
+            recentPurchasesPreviousButton.Visible = canScroll;
+            recentPurchasesNextButton.Visible = canScroll;
+            recentPurchasesPreviousButton.Enabled = Recently_Added_fpanel.HorizontalScroll.Value > 0;
+            recentPurchasesNextButton.Enabled = Recently_Added_fpanel.HorizontalScroll.Value <
+                Recently_Added_fpanel.HorizontalScroll.Maximum - Recently_Added_fpanel.HorizontalScroll.LargeChange + 1;
         }
 
 
@@ -255,11 +332,11 @@ namespace Cafeteria_Dashboard
 
         private void dashboard_Load(object sender, EventArgs e)
         {
-            Recently_Added_fpanel.Controls.Clear();
-
             RenderFeaturedFoods(CafeteriaDatabase.GetFoods().Take(6));
-            Recently_added_lbl.Text = "Recently Purchased";
-            ShowNoPurchasesMessage();
+            // Load the persisted order history for this customer.  Checkout refreshes
+            // this panel in the current session, but the dashboard is recreated after
+            // the application is restarted, so it must use the same database query.
+            RefreshRecentlyPurchasedFoods();
         }
 
         public void RefreshRecentlyPurchasedFoods()
@@ -267,11 +344,14 @@ namespace Cafeteria_Dashboard
             Recently_Added_fpanel.Controls.Clear();
             Recently_added_lbl.Text = "Recently Purchased";
 
-            List<FoodRecord> recentFoods = CafeteriaDatabase.GetRecentlyPurchasedFoods(CurrentCustomerId, 4);
+            // Load more than the four cards that fit initially; the carousel lets
+            // customers browse the rest without making the dashboard taller.
+            List<FoodRecord> recentFoods = CafeteriaDatabase.GetRecentlyPurchasedFoods(CurrentCustomerId, 100);
 
             if (recentFoods.Count == 0)
             {
                 ShowNoPurchasesMessage();
+                UpdateRecentPurchasesNavigation();
                 return;
             }
 
@@ -286,6 +366,9 @@ namespace Cafeteria_Dashboard
                     CafeteriaDatabase.IsFavorite(CurrentCustomerId, food.FoodId),
                     () => AddToFavorites(food));
             }
+
+            Recently_Added_fpanel.PerformLayout();
+            UpdateRecentPurchasesNavigation();
         }
 
         private void ShowNoPurchasesMessage()
