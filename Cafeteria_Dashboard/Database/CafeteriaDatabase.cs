@@ -183,9 +183,14 @@ public static class CafeteriaDatabase
         try
         {
             const string updateSql = """
-                UPDATE CartItems WITH (UPDLOCK, HOLDLOCK)
-                SET Quantity = Quantity + 1
-                WHERE UserId = @UserId AND FoodId = @FoodId;
+                UPDATE cart WITH (UPDLOCK, HOLDLOCK)
+                SET Quantity = cart.Quantity + 1,
+                    Food_Name = f.Name,
+                    Username = u.Username
+                FROM CartItems AS cart
+                INNER JOIN Foods AS f ON f.FoodId = cart.FoodId
+                INNER JOIN Users AS u ON u.UserId = cart.UserId
+                WHERE cart.UserId = @UserId AND cart.FoodId = @FoodId;
                 """;
             using SqlCommand updateCommand = new(updateSql, connection, transaction);
             updateCommand.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
@@ -194,8 +199,8 @@ public static class CafeteriaDatabase
             if (updateCommand.ExecuteNonQuery() == 0)
             {
                 const string insertSql = """
-                    INSERT INTO CartItems (UserId, FoodId, Quantity)
-                    SELECT @UserId, f.FoodId, 1
+                    INSERT INTO CartItems (UserId, FoodId, Quantity, Food_Name, Username)
+                    SELECT @UserId, f.FoodId, 1, f.Name, u.Username
                     FROM Foods AS f
                     INNER JOIN Users AS u ON u.UserId = @UserId
                     WHERE f.FoodId = @FoodId AND f.IsActive = 1;
@@ -460,6 +465,8 @@ public static class CafeteriaDatabase
                     UserId INT NOT NULL CONSTRAINT FK_CartItems_Users REFERENCES dbo.Users(UserId),
                     FoodId INT NOT NULL CONSTRAINT FK_CartItems_Foods REFERENCES dbo.Foods(FoodId),
                     Quantity INT NOT NULL CONSTRAINT CK_CartItems_Quantity_Positive CHECK (Quantity > 0),
+                    Food_Name NVARCHAR(200) NOT NULL,
+                    Username NVARCHAR(100) NOT NULL,
                     CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_CartItems_CreatedAt DEFAULT SYSUTCDATETIME(),
                     CONSTRAINT PK_CartItems PRIMARY KEY (UserId, FoodId)
                 );
@@ -495,6 +502,69 @@ public static class CafeteriaDatabase
         using SqlConnection connection = OpenConnection();
         using SqlCommand command = new(sql, connection);
         command.ExecuteNonQuery();
+
+        ExecuteSchemaCommand(connection, """
+            IF COL_LENGTH(N'dbo.CartItems', N'Food_Name') IS NULL
+                ALTER TABLE dbo.CartItems ADD Food_Name NVARCHAR(200) NULL;
+            """);
+
+        ExecuteSchemaCommand(connection, """
+            UPDATE cart
+            SET Food_Name = food.Name
+            FROM dbo.CartItems AS cart
+            INNER JOIN dbo.Foods AS food ON food.FoodId = cart.FoodId
+            WHERE cart.Food_Name IS NULL;
+            """);
+
+        ExecuteSchemaCommand(connection, """
+            IF EXISTS
+            (
+                SELECT 1 FROM sys.columns
+                WHERE object_id = OBJECT_ID(N'dbo.CartItems')
+                  AND name = N'Food_Name' AND is_nullable = 1
+            )
+                ALTER TABLE dbo.CartItems ALTER COLUMN Food_Name NVARCHAR(200) NOT NULL;
+            """);
+
+        ExecuteSchemaCommand(connection, """
+            IF COL_LENGTH(N'dbo.CartItems', N'Username') IS NULL
+                ALTER TABLE dbo.CartItems ADD Username NVARCHAR(100) NULL;
+            """);
+
+        ExecuteSchemaCommand(connection, """
+            UPDATE cart
+            SET Username = users.Username
+            FROM dbo.CartItems AS cart
+            INNER JOIN dbo.Users AS users ON users.UserId = cart.UserId
+            WHERE cart.Username IS NULL;
+            """);
+
+        ExecuteSchemaCommand(connection, """
+            IF EXISTS
+            (
+                SELECT 1 FROM sys.columns
+                WHERE object_id = OBJECT_ID(N'dbo.CartItems')
+                  AND name = N'Username' AND is_nullable = 1
+            )
+                ALTER TABLE dbo.CartItems ALTER COLUMN Username NVARCHAR(100) NOT NULL;
+            """);
+
+        ExecuteSchemaCommand(connection, """
+            IF OBJECT_ID(N'dbo.MyCart', N'U') IS NOT NULL
+            BEGIN
+                EXEC(N'
+                    INSERT INTO dbo.CartItems (UserId, FoodId, Quantity, Food_Name, Username, CreatedAt)
+                    SELECT oldCart.UserId, oldCart.FoodId, oldCart.Quantity, food.Name, users.Username, oldCart.CreatedAt
+                    FROM dbo.MyCart AS oldCart
+                    INNER JOIN dbo.Foods AS food ON food.FoodId = oldCart.FoodId
+                    INNER JOIN dbo.Users AS users ON users.UserId = oldCart.UserId
+                    WHERE NOT EXISTS
+                    (
+                        SELECT 1 FROM dbo.CartItems AS newCart
+                        WHERE newCart.UserId = oldCart.UserId AND newCart.FoodId = oldCart.FoodId
+                    );');
+            END;
+            """);
 
         // SQL Server compiles a batch before executing ALTER TABLE. Keep each
         // migration step in its own command so the newly added column is
