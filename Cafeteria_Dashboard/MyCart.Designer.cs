@@ -120,6 +120,7 @@
             // addedtocartfoodspanel_fl
             // 
             addedtocartfoodspanel_fl.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            addedtocartfoodspanel_fl.AutoScroll = true;
             addedtocartfoodspanel_fl.BackColor = Color.Maroon;
             addedtocartfoodspanel_fl.Location = new Point(12, 66);
             addedtocartfoodspanel_fl.Name = "addedtocartfoodspanel_fl";
@@ -182,6 +183,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoScroll = true;
             BackColor = Color.AntiqueWhite;
             ClientSize = new Size(1438, 787);
             Controls.Add(Add_moreBTN);

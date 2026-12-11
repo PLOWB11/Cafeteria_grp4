@@ -9,6 +9,7 @@ namespace Cafeteria_Dashboard
     {
         private readonly Form? returnForm;
         private readonly dashboard? dashboardForm;
+        private readonly int currentUserId;
 
         public MyCart() : this(null, null)
         {
@@ -19,6 +20,7 @@ namespace Cafeteria_Dashboard
             InitializeComponent();
             this.returnForm = returnForm;
             this.dashboardForm = dashboardForm;
+            currentUserId = dashboardForm?.CurrentUserId ?? 0;
             Checkoutbtn.Click += Checkoutbtn_Click;
             CancelBtn.Click += CancelBtn_Click;
             Add_moreBTN.Click += Add_moreBTN_Click;
@@ -38,7 +40,28 @@ namespace Cafeteria_Dashboard
             ClearControls(addedtocartfoodspanel_fl);
             ClearControls(Receipt_panel);
 
-            if (CartContents.Items.Count == 0)
+            List<CartItemRecord> cartItems;
+            try
+            {
+                cartItems = currentUserId == 0
+                    ? new List<CartItemRecord>()
+                    : CafeteriaDatabase.GetCart(currentUserId);
+            }
+            catch (Exception exception)
+            {
+                addedtocartfoodspanel_fl.Controls.Add(new Label
+                {
+                    Text = $"The cart could not be loaded.\n{exception.Message}",
+                    ForeColor = Color.White,
+                    Font = new Font("Segoe UI", 11F),
+                    AutoSize = true,
+                    Margin = new Padding(20)
+                });
+                Checkoutbtn.Enabled = false;
+                return;
+            }
+
+            if (cartItems.Count == 0)
             {
                 addedtocartfoodspanel_fl.Controls.Add(new Label
                 {
@@ -51,14 +74,14 @@ namespace Cafeteria_Dashboard
             }
 
             decimal total = 0m;
-            foreach (CartLine line in CartContents.Items)
+            foreach (CartItemRecord item in cartItems)
             {
-                total += line.Food.Price * line.Quantity;
-                AddCartItemCard(line);
+                total += item.Food.Price * item.Quantity;
+                AddCartItemCard(item);
             }
 
-            AddReceiptSummary(total);
-            Checkoutbtn.Enabled = CartContents.Items.Count > 0;
+            AddReceiptSummary(cartItems, total);
+            Checkoutbtn.Enabled = cartItems.Count > 0;
         }
 
         private static void ClearControls(Control container)
@@ -71,7 +94,7 @@ namespace Cafeteria_Dashboard
             }
         }
 
-        private void AddCartItemCard(CartLine line)
+        private void AddCartItemCard(CartItemRecord line)
         {
             Panel itemPanel = new()
             {
@@ -125,11 +148,7 @@ namespace Cafeteria_Dashboard
                 Font = new Font("Segoe UI", 12F, FontStyle.Bold),
                 Enabled = line.Quantity > 1
             };
-            decreaseButton.Click += (_, _) =>
-            {
-                line.Decrement();
-                RefreshCart();
-            };
+            decreaseButton.Click += (_, _) => UpdateCartQuantity(line, line.Quantity - 1);
             itemPanel.Controls.Add(decreaseButton);
 
             Button increaseButton = new()
@@ -139,11 +158,7 @@ namespace Cafeteria_Dashboard
                 Size = new Size(32, 30),
                 Font = new Font("Segoe UI", 12F, FontStyle.Bold)
             };
-            increaseButton.Click += (_, _) =>
-            {
-                line.Increment();
-                RefreshCart();
-            };
+            increaseButton.Click += (_, _) => UpdateCartQuantity(line, line.Quantity + 1);
             itemPanel.Controls.Add(increaseButton);
 
             itemPanel.Controls.Add(new Label
@@ -159,7 +174,20 @@ namespace Cafeteria_Dashboard
             addedtocartfoodspanel_fl.Controls.Add(itemPanel);
         }
 
-        private void AddReceiptSummary(decimal total)
+        private void UpdateCartQuantity(CartItemRecord line, int quantity)
+        {
+            try
+            {
+                CafeteriaDatabase.SetCartItemQuantity(currentUserId, line.Food.FoodId, quantity);
+                RefreshCart();
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, $"The cart quantity could not be updated.\n\n{exception.Message}", "Cart update failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void AddReceiptSummary(IReadOnlyList<CartItemRecord> cartItems, decimal total)
         {
             Receipt_panel.Controls.Add(new Label
             {
@@ -170,7 +198,7 @@ namespace Cafeteria_Dashboard
                 Margin = new Padding(15)
             });
 
-            foreach (CartLine line in CartContents.Items)
+            foreach (CartItemRecord line in cartItems)
             {
                 Receipt_panel.Controls.Add(new Label
                 {
@@ -214,27 +242,37 @@ namespace Cafeteria_Dashboard
 
         private void Checkoutbtn_Click(object? sender, EventArgs e)
         {
-            if (CartContents.Items.Count == 0)
-            {
-                return;
-            }
-
-            if (dashboardForm is null || dashboardForm.CurrentUserId == 0)
+            if (dashboardForm is null || currentUserId == 0)
             {
                 MessageBox.Show(this, "Please sign in before checking out.", "Checkout unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            int itemCount = CartContents.ItemCount;
-            decimal total = CartContents.Items.Sum(item => item.Food.Price * item.Quantity);
-            var items = CartContents.Items
+            List<CartItemRecord> cartItems;
+            try
+            {
+                cartItems = CafeteriaDatabase.GetCart(currentUserId);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, $"The cart could not be loaded.\n\n{exception.Message}", "Checkout failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (cartItems.Count == 0)
+            {
+                return;
+            }
+
+            int itemCount = cartItems.Sum(item => item.Quantity);
+            decimal total = cartItems.Sum(item => item.Food.Price * item.Quantity);
+            var items = cartItems
                 .Select(item => (item.Food.FoodId, item.Quantity, item.Food.Price))
                 .ToList();
 
             try
             {
-                int orderId = CafeteriaDatabase.CreateOrder(dashboardForm.CurrentUserId, items);
-                CartContents.Clear();
+                int orderId = CafeteriaDatabase.CreateOrder(currentUserId, items);
                 RefreshCart();
                 ShowOrderConfirmation(orderId, itemCount, total);
             }
@@ -304,7 +342,18 @@ namespace Cafeteria_Dashboard
 
         private void CancelBtn_Click(object? sender, EventArgs e)
         {
-            if (CartContents.Items.Count == 0)
+            List<CartItemRecord> cartItems;
+            try
+            {
+                cartItems = CafeteriaDatabase.GetCart(currentUserId);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, $"The cart could not be loaded.\n\n{exception.Message}", "Cart update failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (cartItems.Count == 0)
             {
                 return;
             }
@@ -317,8 +366,15 @@ namespace Cafeteria_Dashboard
                 MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
-                CartContents.Clear();
-                RefreshCart();
+                try
+                {
+                    CafeteriaDatabase.ClearCart(currentUserId);
+                    RefreshCart();
+                }
+                catch (Exception exception)
+                {
+                    MessageBox.Show(this, $"The cart could not be cleared.\n\n{exception.Message}", "Cart update failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
 
@@ -358,41 +414,4 @@ namespace Cafeteria_Dashboard
         }
     }
 
-    internal sealed class CartLine(FoodRecord food)
-    {
-        public FoodRecord Food { get; } = food;
-        public int Quantity { get; private set; } = 1;
-
-        public void Increment() => Quantity++;
-
-        public void Decrement()
-        {
-            if (Quantity > 1)
-            {
-                Quantity--;
-            }
-        }
-    }
-
-    internal static class CartContents
-    {
-        private static readonly List<CartLine> items = new();
-
-        public static IReadOnlyList<CartLine> Items => items;
-        public static int ItemCount => items.Sum(item => item.Quantity);
-
-        public static void Add(FoodRecord food)
-        {
-            CartLine? existing = items.FirstOrDefault(item => item.Food.FoodId == food.FoodId);
-            if (existing == null)
-            {
-                items.Add(new CartLine(food));
-                return;
-            }
-
-            existing.Increment();
-        }
-
-        public static void Clear() => items.Clear();
-    }
 }

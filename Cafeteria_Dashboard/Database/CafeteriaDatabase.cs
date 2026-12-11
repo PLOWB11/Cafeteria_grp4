@@ -20,6 +20,8 @@ public sealed record FavoriteRecord(
     string Description,
     string ImagePath);
 
+public sealed record CartItemRecord(FoodRecord Food, int Quantity);
+
 public static class CafeteriaDatabase
 {
     private const string DatabaseName = "Cafeteria_SDB";
@@ -140,6 +142,115 @@ public static class CafeteriaDatabase
         return favorites;
     }
 
+    public static List<CartItemRecord> GetCart(int userId)
+    {
+        const string sql = """
+            SELECT f.FoodId, f.Name, f.Price, c.Name, f.Description, f.ImagePath, cart.Quantity
+            FROM CartItems AS cart
+            INNER JOIN Foods AS f ON f.FoodId = cart.FoodId
+            INNER JOIN Categories AS c ON c.CategoryId = f.CategoryId
+            WHERE cart.UserId = @UserId AND f.IsActive = 1
+            ORDER BY f.Name;
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+
+        var cartItems = new List<CartItemRecord>();
+        using SqlDataReader reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            cartItems.Add(new CartItemRecord(
+                new FoodRecord(
+                    reader.GetInt32(0),
+                    reader.GetString(1),
+                    reader.GetDecimal(2),
+                    reader.GetString(3),
+                    reader.GetString(4),
+                    reader.GetString(5)),
+                reader.GetInt32(6)));
+        }
+
+        return cartItems;
+    }
+
+    public static void AddCartItem(int userId, int foodId)
+    {
+        using SqlConnection connection = OpenConnection();
+        using SqlTransaction transaction = connection.BeginTransaction();
+
+        try
+        {
+            const string updateSql = """
+                UPDATE CartItems WITH (UPDLOCK, HOLDLOCK)
+                SET Quantity = Quantity + 1
+                WHERE UserId = @UserId AND FoodId = @FoodId;
+                """;
+            using SqlCommand updateCommand = new(updateSql, connection, transaction);
+            updateCommand.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+            updateCommand.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
+
+            if (updateCommand.ExecuteNonQuery() == 0)
+            {
+                const string insertSql = """
+                    INSERT INTO CartItems (UserId, FoodId, Quantity)
+                    SELECT @UserId, f.FoodId, 1
+                    FROM Foods AS f
+                    INNER JOIN Users AS u ON u.UserId = @UserId
+                    WHERE f.FoodId = @FoodId AND f.IsActive = 1;
+                    """;
+                using SqlCommand insertCommand = new(insertSql, connection, transaction);
+                insertCommand.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+                insertCommand.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
+                if (insertCommand.ExecuteNonQuery() != 1)
+                {
+                    throw new InvalidOperationException("The selected user or food item could not be found.");
+                }
+            }
+
+            transaction.Commit();
+        }
+        catch
+        {
+            transaction.Rollback();
+            throw;
+        }
+    }
+
+    public static void SetCartItemQuantity(int userId, int foodId, int quantity)
+    {
+        if (quantity < 1)
+        {
+            throw new ArgumentOutOfRangeException(nameof(quantity), "Cart quantity must be at least one.");
+        }
+
+        const string sql = """
+            UPDATE CartItems
+            SET Quantity = @Quantity
+            WHERE UserId = @UserId AND FoodId = @FoodId;
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+        command.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
+        command.Parameters.Add("@Quantity", SqlDbType.Int).Value = quantity;
+        if (command.ExecuteNonQuery() != 1)
+        {
+            throw new InvalidOperationException("The selected cart item could not be found.");
+        }
+    }
+
+    public static void ClearCart(int userId)
+    {
+        const string sql = "DELETE FROM CartItems WHERE UserId = @UserId;";
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+        command.ExecuteNonQuery();
+    }
+
     public static void AddFavorite(int userId, int foodId)
     {
         const string sql = """
@@ -208,6 +319,13 @@ public static class CafeteriaDatabase
                 itemCommand.Parameters["@UnitPrice"].Scale = 2;
                 itemCommand.ExecuteNonQuery();
             }
+
+            using SqlCommand clearCartCommand = new(
+                "DELETE FROM CartItems WHERE UserId = @UserId;",
+                connection,
+                transaction);
+            clearCartCommand.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+            clearCartCommand.ExecuteNonQuery();
 
             transaction.Commit();
             return orderId;
@@ -332,6 +450,18 @@ public static class CafeteriaDatabase
                     Username NVARCHAR(100) NOT NULL,
                     CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Favorites_CreatedAt DEFAULT SYSUTCDATETIME(),
                     CONSTRAINT PK_Favorites PRIMARY KEY (UserId, FoodId)
+                );
+            END;
+
+            IF OBJECT_ID(N'dbo.CartItems', N'U') IS NULL
+            BEGIN
+                CREATE TABLE dbo.CartItems
+                (
+                    UserId INT NOT NULL CONSTRAINT FK_CartItems_Users REFERENCES dbo.Users(UserId),
+                    FoodId INT NOT NULL CONSTRAINT FK_CartItems_Foods REFERENCES dbo.Foods(FoodId),
+                    Quantity INT NOT NULL CONSTRAINT CK_CartItems_Quantity_Positive CHECK (Quantity > 0),
+                    CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_CartItems_CreatedAt DEFAULT SYSUTCDATETIME(),
+                    CONSTRAINT PK_CartItems PRIMARY KEY (UserId, FoodId)
                 );
             END;
 

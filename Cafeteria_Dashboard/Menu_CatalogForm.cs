@@ -279,15 +279,48 @@ namespace Cafeteria_Dashboard
                 return;
             }
 
-            CartContents.Add(selectedFood);
-            addtocart.Visible = false;
-            Go_to_Cart.Text = $"Go to Cart ({CartContents.ItemCount})";
-            Go_to_Cart.Visible = true;
-            MessageBox.Show(
-                $"{selectedFood.Name} was added to your cart.",
-                "Added to Cart",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            if (dashboardForm == null || dashboardForm.CurrentUserId == 0)
+            {
+                MessageBox.Show(
+                    this,
+                    "Open the catalog from a signed-in dashboard to save items to your cart.",
+                    "Cart unavailable",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                CafeteriaDatabase.AddCartItem(dashboardForm.CurrentUserId, selectedFood.FoodId);
+                RefreshCartButton();
+                addtocart.Visible = false;
+                MessageBox.Show(
+                    this,
+                    $"{selectedFood.Name} was added to your cart.",
+                    "Added to Cart",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(
+                    this,
+                    $"The item could not be saved to your cart.\n\n{exception.Message}",
+                    "Unable to add to cart",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void RefreshCartButton()
+        {
+            int itemCount = dashboardForm == null || dashboardForm.CurrentUserId == 0
+                ? 0
+                : CafeteriaDatabase.GetCart(dashboardForm.CurrentUserId).Sum(item => item.Quantity);
+
+            Go_to_Cart.Text = $"Go to Cart ({itemCount})";
+            Go_to_Cart.Visible = itemCount > 0;
         }
 
         private void GoToCart_Click(object? sender, EventArgs e)
@@ -314,11 +347,7 @@ namespace Cafeteria_Dashboard
         private void Menu_CatalogForm_Load(object sender, EventArgs e)
         {
             LoadFoods();
-            if (CartContents.ItemCount > 0)
-            {
-                Go_to_Cart.Text = $"Go to Cart ({CartContents.ItemCount})";
-                Go_to_Cart.Visible = true;
-            }
+            RefreshCartButton();
         }
 
         // =========================================

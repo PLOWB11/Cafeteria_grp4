@@ -9,7 +9,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Update="MyCart.cs" />
+    <Compile Update="MyCart.cs">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Compile>
     <Compile Update="MyCart.Designer.cs">
       <DependentUpon>MyCart.cs</DependentUpon>
     </Compile>
