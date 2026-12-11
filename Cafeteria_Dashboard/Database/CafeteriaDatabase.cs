@@ -22,6 +22,11 @@ public sealed record FavoriteRecord(
 
 public sealed record CartItemRecord(FoodRecord Food, int Quantity);
 
+public sealed record FoodReviewRecord(
+    string CustomerName,
+    string Comment,
+    DateTime CreatedAt);
+
 public static class CafeteriaDatabase
 {
     private const string DatabaseName = "Cafeteria_SDB";
@@ -307,6 +312,48 @@ public static class CafeteriaDatabase
         return Convert.ToInt32(command.ExecuteScalar(), CultureInfo.InvariantCulture) > 0;
     }
 
+    public static List<FoodReviewRecord> GetFoodReviews(int foodId)
+    {
+        const string sql = """
+            SELECT c.CustomerName, r.Comment, r.CreatedAt
+            FROM FoodReviews AS r
+            INNER JOIN Customers AS c ON c.CustomerId = r.CustomerId
+            WHERE r.FoodId = @FoodId
+            ORDER BY r.CreatedAt DESC;
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
+
+        var reviews = new List<FoodReviewRecord>();
+        using SqlDataReader reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            reviews.Add(new FoodReviewRecord(
+                reader.GetString(0),
+                reader.GetString(1),
+                reader.GetDateTime(2)));
+        }
+
+        return reviews;
+    }
+
+    public static void AddFoodReview(int customerId, int foodId, string comment)
+    {
+        const string sql = """
+            INSERT INTO FoodReviews (CustomerId, FoodId, Comment)
+            VALUES (@CustomerId, @FoodId, @Comment);
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
+        command.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
+        command.Parameters.Add("@Comment", SqlDbType.NVarChar, 1000).Value = comment.Trim();
+        command.ExecuteNonQuery();
+    }
+
     public static int CreateOrder(
         int customerId,
         IReadOnlyList<(int FoodId, int Quantity, decimal UnitPrice)> items)
@@ -510,6 +557,18 @@ public static class CafeteriaDatabase
                     CustomerName NVARCHAR(100) NOT NULL,
                     CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Favorites_CreatedAt DEFAULT SYSUTCDATETIME(),
                     CONSTRAINT PK_Favorites PRIMARY KEY (CustomerId, FoodId)
+                );
+            END;
+
+            IF OBJECT_ID(N'dbo.FoodReviews', N'U') IS NULL
+            BEGIN
+                CREATE TABLE dbo.FoodReviews
+                (
+                    ReviewId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_FoodReviews PRIMARY KEY,
+                    CustomerId INT NOT NULL CONSTRAINT FK_FoodReviews_Customers REFERENCES dbo.Customers(CustomerId),
+                    FoodId INT NOT NULL CONSTRAINT FK_FoodReviews_Foods REFERENCES dbo.Foods(FoodId),
+                    Comment NVARCHAR(1000) NOT NULL,
+                    CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_FoodReviews_CreatedAt DEFAULT SYSUTCDATETIME()
                 );
             END;
 

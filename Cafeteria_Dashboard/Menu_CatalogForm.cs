@@ -94,6 +94,12 @@ namespace Cafeteria_Dashboard
             picture.Location = new Point(10, 10);
             picture.SizeMode = PictureBoxSizeMode.Zoom;
             picture.Image = foodImage;
+            picture.Cursor = Cursors.Hand;
+            picture.AccessibleName = $"View reviews for {foodName}";
+            ToolTip reviewsToolTip = new();
+            reviewsToolTip.SetToolTip(picture, "Click to view reviews and comments");
+            picture.Click += (sender, e) => ShowFoodReviews(
+                new FoodRecord(foodId, foodName, price, category, description, imagePath));
 
             // Dispose image when card is removed
             card.Disposed += (s, e) =>
@@ -465,6 +471,173 @@ namespace Cafeteria_Dashboard
         private void btnBeverages_Click(object sender, EventArgs e)
         {
             FilterCategory("Beverages");
+        }
+
+        private void ShowFoodReviews(FoodRecord food)
+        {
+            using Form reviewsForm = new()
+            {
+                Text = $"Reviews - {food.Name}",
+                StartPosition = FormStartPosition.CenterParent,
+                Size = new Size(600, 500),
+                MinimumSize = new Size(500, 400),
+                BackColor = Color.White
+            };
+
+            Label heading = new()
+            {
+                Text = $"{food.Name} reviews",
+                Dock = DockStyle.Top,
+                Height = 45,
+                Font = new Font("Segoe UI", 14, FontStyle.Bold),
+                ForeColor = Color.Maroon,
+                Padding = new Padding(12, 10, 0, 0)
+            };
+
+            FlowLayoutPanel reviewList = new()
+            {
+                Dock = DockStyle.Fill,
+                FlowDirection = FlowDirection.TopDown,
+                WrapContents = false,
+                AutoScroll = true,
+                Padding = new Padding(12),
+                BackColor = Color.WhiteSmoke
+            };
+
+            TextBox commentBox = new()
+            {
+                Multiline = true,
+                MaxLength = 1000,
+                ScrollBars = ScrollBars.Vertical,
+                Dock = DockStyle.Fill,
+                Height = 70,
+                PlaceholderText = "Write a comment about this food..."
+            };
+
+            Button postButton = new()
+            {
+                Text = "Post comment",
+                Width = 125,
+                Height = 35,
+                BackColor = Color.Maroon,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Dock = DockStyle.Right
+            };
+
+            Panel commentPanel = new()
+            {
+                Dock = DockStyle.Bottom,
+                Height = 105,
+                Padding = new Padding(12)
+            };
+            commentPanel.Controls.Add(commentBox);
+            commentPanel.Controls.Add(postButton);
+
+            void LoadReviews()
+            {
+                try
+                {
+                    reviewList.Controls.Clear();
+                    List<FoodReviewRecord> reviews;
+                    if (!MongoFoodReviewStorage.TryGetFoodReviews(
+                        food.FoodId,
+                        out reviews,
+                        out _))
+                    {
+                        reviews = CafeteriaDatabase.GetFoodReviews(food.FoodId);
+                    }
+
+                    if (reviews.Count == 0)
+                    {
+                        reviewList.Controls.Add(new Label
+                        {
+                            Text = "No reviews yet. Be the first to comment!",
+                            AutoSize = true,
+                            Font = new Font("Segoe UI", 10),
+                            Padding = new Padding(4)
+                        });
+                        return;
+                    }
+
+                    foreach (FoodReviewRecord review in reviews)
+                    {
+                        reviewList.Controls.Add(new Label
+                        {
+                            Text = $"{review.CustomerName}  •  {review.CreatedAt.ToLocalTime():MMM d, yyyy h:mm tt}\r\n{review.Comment}",
+                            AutoSize = true,
+                            MaximumSize = new Size(520, 0),
+                            BackColor = Color.White,
+                            BorderStyle = BorderStyle.FixedSingle,
+                            Padding = new Padding(8),
+                            Margin = new Padding(0, 0, 0, 8)
+                        });
+                    }
+                }
+                catch (Exception exception)
+                {
+                    reviewList.Controls.Add(new Label
+                    {
+                        Text = $"Reviews could not be loaded.\r\n{exception.Message}",
+                        AutoSize = true,
+                        MaximumSize = new Size(520, 0),
+                        ForeColor = Color.Maroon,
+                        BorderStyle = BorderStyle.FixedSingle,
+                        Padding = new Padding(8),
+                        Margin = new Padding(0, 0, 0, 8)
+                    });
+                }
+            }
+
+            postButton.Click += (sender, e) =>
+            {
+                string comment = commentBox.Text.Trim();
+                if (string.IsNullOrWhiteSpace(comment))
+                {
+                    MessageBox.Show("Please enter a comment first.", "Food review", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    commentBox.Focus();
+                    return;
+                }
+
+                if (dashboardForm == null || dashboardForm.CurrentCustomerId == 0)
+                {
+                    MessageBox.Show("Open the catalog from the dashboard to post a comment.", "Food review", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                try
+                {
+                    bool storedInMongo = MongoFoodReviewStorage.TryAddFoodReview(
+                        dashboardForm.CurrentCustomerId,
+                        dashboardForm.CurrentCustomerName,
+                        food,
+                        comment,
+                        out string? mongoError);
+
+                    if (!storedInMongo)
+                    {
+                        MessageBox.Show(
+                            $"The comment was not saved. MongoDB Atlas must be available to save food reviews.\r\n\r\n{mongoError}",
+                            "MongoDB Atlas unavailable",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+                        return;
+                    }
+
+                    commentBox.Clear();
+                    LoadReviews();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"The comment could not be posted.\r\n{ex.Message}", "Food review", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            };
+
+            reviewsForm.Controls.Add(reviewList);
+            reviewsForm.Controls.Add(commentPanel);
+            reviewsForm.Controls.Add(heading);
+            LoadReviews();
+            reviewsForm.ShowDialog(this);
         }
 
         // =========================================
