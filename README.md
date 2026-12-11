@@ -45,3 +45,7 @@ If the upload fails, the catalog now displays the reason instead of implying
 that MongoDB was updated. In Atlas Data Explorer, open the **Data** view, expand
 **Cluster0**, and select the configured database; **My Queries** is not the
 database/collection browser.
+
+
+**Home Page**
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/66ac36ba-4eda-49cd-853c-d0e55478cdae" />
