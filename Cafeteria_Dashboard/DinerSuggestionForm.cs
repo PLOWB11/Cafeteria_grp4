@@ -113,6 +113,7 @@ namespace Cafeteria_Dashboard
         public DinnerSuggestionForm(dashboard? dashboardForm)
         {
             InitializeComponent();
+            CapsuleButtonStyle.Apply(backButton, Color.Black);
             this.dashboardForm = dashboardForm;
             WindowState = FormWindowState.Maximized;
 

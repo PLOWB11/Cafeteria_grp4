@@ -18,6 +18,10 @@ namespace Cafeteria_Dashboard
         public MyCart(Form? returnForm, dashboard? dashboardForm)
         {
             InitializeComponent();
+            CapsuleButtonStyle.Apply(BackBtn, Color.Black);
+            CapsuleButtonStyle.Apply(Add_moreBTN, Color.Black);
+            CapsuleButtonStyle.Apply(CancelBtn, Color.Black);
+            CapsuleButtonStyle.Apply(Checkoutbtn, Color.Black);
             this.returnForm = returnForm;
             this.dashboardForm = dashboardForm;
             currentCustomerId = dashboardForm?.CurrentCustomerId ?? 0;

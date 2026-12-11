@@ -21,6 +21,7 @@ namespace Cafeteria_Dashboard
         public FavoritesForm(dashboard? dashboardForm, string? selectedMenuItem = null)
         {
             InitializeComponent();
+            CapsuleButtonStyle.Apply(backButton);
             this.dashboardForm = dashboardForm;
             currentCustomerId = dashboardForm?.CurrentCustomerId ?? 0;
             WindowState = FormWindowState.Maximized;

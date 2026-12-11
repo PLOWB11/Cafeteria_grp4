@@ -19,6 +19,7 @@ namespace Cafeteria_Dashboard
         public Menu_CatalogForm(dashboard? dashboardForm)
         {
             InitializeComponent();
+            CapsuleButtonStyle.Apply(Backbtn, Color.Black);
             FormDragHelper.EnableDrag(this, panel2);
             this.dashboardForm = dashboardForm;
 
@@ -129,6 +130,7 @@ namespace Cafeteria_Dashboard
             btnDetails.BackColor = Color.Maroon;
             btnDetails.ForeColor = Color.White;
             btnDetails.FlatStyle = FlatStyle.Flat;
+            CapsuleButtonStyle.Apply(btnDetails, Color.Black);
 
             btnDetails.Click += (sender, e) =>
             {
@@ -144,7 +146,7 @@ namespace Cafeteria_Dashboard
             {
                 Text = isFavorite ? "Unfavorite" : "Add to favorite",
                 Location = new Point(110, 250),
-                Size = new Size(155, 35),
+                Size = new Size(140, 35),
                 BackColor = Color.Maroon,
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
@@ -152,6 +154,7 @@ namespace Cafeteria_Dashboard
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 TextAlign = ContentAlignment.MiddleCenter
             };
+            CapsuleButtonStyle.Apply(btnFavorite, Color.Black);
 
             Label heartButton = new Label
             {
@@ -693,6 +696,11 @@ namespace Cafeteria_Dashboard
         }
 
         private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Dashboardpanel_leftside_Paint(object sender, PaintEventArgs e)
         {
 
         }

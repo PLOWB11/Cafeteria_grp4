@@ -62,7 +62,7 @@
             label4.ForeColor = Color.White;
             label4.Location = new Point(5, 4);
             label4.Name = "label4";
-            label4.Size = new Size(78, 25);
+            label4.Size = new Size(98, 32);
             label4.TabIndex = 4;
             label4.Text = "My Cart";
             // 
@@ -73,7 +73,7 @@
             close__lbl_cart.ForeColor = Color.White;
             close__lbl_cart.Location = new Point(1400, 16);
             close__lbl_cart.Name = "close__lbl_cart";
-            close__lbl_cart.Size = new Size(15, 15);
+            close__lbl_cart.Size = new Size(19, 20);
             close__lbl_cart.TabIndex = 3;
             close__lbl_cart.Text = "X";
             close__lbl_cart.Click += close__lbl_cart_Click;
@@ -86,7 +86,7 @@
             maximized_lbl_cart.ForeColor = Color.White;
             maximized_lbl_cart.Location = new Point(1364, 10);
             maximized_lbl_cart.Name = "maximized_lbl_cart";
-            maximized_lbl_cart.Size = new Size(20, 21);
+            maximized_lbl_cart.Size = new Size(24, 28);
             maximized_lbl_cart.TabIndex = 2;
             maximized_lbl_cart.Text = "□";
             maximized_lbl_cart.Click += maximized_lbl_cart_Click;
@@ -98,7 +98,7 @@
             minimized_lbl_cart.ForeColor = Color.White;
             minimized_lbl_cart.Location = new Point(1325, 15);
             minimized_lbl_cart.Name = "minimized_lbl_cart";
-            minimized_lbl_cart.Size = new Size(22, 15);
+            minimized_lbl_cart.Size = new Size(27, 20);
             minimized_lbl_cart.TabIndex = 1;
             minimized_lbl_cart.Text = "___";
             minimized_lbl_cart.Click += minimized_lbl_cart_Click;
@@ -131,7 +131,6 @@
             // 
             BackBtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             BackBtn.BackColor = Color.White;
-            BackBtn.FlatStyle = FlatStyle.Flat;
             BackBtn.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             BackBtn.ForeColor = Color.Black;
             BackBtn.Location = new Point(12, 730);
@@ -181,7 +180,7 @@
             // 
             // MyCart
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             BackColor = Color.AntiqueWhite;
