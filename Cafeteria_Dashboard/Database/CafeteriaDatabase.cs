@@ -42,18 +42,18 @@ public static class CafeteriaDatabase
         SeedCategoriesAndFoods();
     }
 
-    public static int GetOrCreateUser(string username)
+    public static int GetOrCreateCustomer(string customerName)
     {
         const string sql = """
-            INSERT INTO Users (Username)
-            SELECT @Username
-            WHERE NOT EXISTS (SELECT 1 FROM Users WHERE Username = @Username);
-            SELECT UserId FROM Users WHERE Username = @Username;
+            INSERT INTO Customers (CustomerName)
+            SELECT @CustomerName
+            WHERE NOT EXISTS (SELECT 1 FROM Customers WHERE CustomerName = @CustomerName);
+            SELECT CustomerId FROM Customers WHERE CustomerName = @CustomerName;
             """;
 
         using SqlConnection connection = OpenConnection();
         using SqlCommand command = new(sql, connection);
-        command.Parameters.Add("@Username", SqlDbType.NVarChar, 100).Value = username.Trim();
+        command.Parameters.Add("@CustomerName", SqlDbType.NVarChar, 100).Value = customerName.Trim();
         return Convert.ToInt32(command.ExecuteScalar(), CultureInfo.InvariantCulture);
     }
 
@@ -74,6 +74,26 @@ public static class CafeteriaDatabase
         command.Parameters.Add("@Category", SqlDbType.NVarChar, 100).Value = (object?)category ?? DBNull.Value;
         command.Parameters.Add("@SearchText", SqlDbType.NVarChar, 200).Value = (object?)searchText ?? DBNull.Value;
         command.Parameters.Add("@SearchPattern", SqlDbType.NVarChar, 202).Value = $"%{searchText}%";
+        return ReadFoods(command);
+    }
+
+    public static List<FoodRecord> GetRecentlyPurchasedFoods(int customerId, int count)
+    {
+        const string sql = """
+            SELECT TOP (@Count) f.FoodId, f.Name, f.Price, c.Name, f.Description, f.ImagePath
+            FROM OrderItems AS oi
+            INNER JOIN Orders AS o ON o.OrderId = oi.OrderId
+            INNER JOIN Foods AS f ON f.FoodId = oi.FoodId
+            INNER JOIN Categories AS c ON c.CategoryId = f.CategoryId
+            WHERE o.CustomerId = @CustomerId AND f.IsActive = 1
+            GROUP BY f.FoodId, f.Name, f.Price, c.Name, f.Description, f.ImagePath
+            ORDER BY MAX(o.OrderDate) DESC;
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
+        command.Parameters.Add("@Count", SqlDbType.Int).Value = count;
         return ReadFoods(command);
     }
 
@@ -111,20 +131,20 @@ public static class CafeteriaDatabase
         return ReadFoods(command);
     }
 
-    public static List<FavoriteRecord> GetFavorites(int userId)
+    public static List<FavoriteRecord> GetFavorites(int customerId)
     {
         const string sql = """
             SELECT f.FoodId, f.Name, f.Price, c.Name, f.Description, f.ImagePath
             FROM Favorites AS fav
             INNER JOIN Foods AS f ON f.FoodId = fav.FoodId
             INNER JOIN Categories AS c ON c.CategoryId = f.CategoryId
-            WHERE fav.UserId = @UserId AND f.IsActive = 1
+            WHERE fav.CustomerId = @CustomerId AND f.IsActive = 1
             ORDER BY fav.CreatedAt DESC;
             """;
 
         using SqlConnection connection = OpenConnection();
         using SqlCommand command = new(sql, connection);
-        command.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+        command.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
 
         var favorites = new List<FavoriteRecord>();
         using SqlDataReader reader = command.ExecuteReader();
@@ -142,20 +162,20 @@ public static class CafeteriaDatabase
         return favorites;
     }
 
-    public static List<CartItemRecord> GetCart(int userId)
+    public static List<CartItemRecord> GetCart(int customerId)
     {
         const string sql = """
             SELECT f.FoodId, f.Name, f.Price, c.Name, f.Description, f.ImagePath, cart.Quantity
             FROM CartItems AS cart
             INNER JOIN Foods AS f ON f.FoodId = cart.FoodId
             INNER JOIN Categories AS c ON c.CategoryId = f.CategoryId
-            WHERE cart.UserId = @UserId AND f.IsActive = 1
+            WHERE cart.CustomerId = @CustomerId AND f.IsActive = 1
             ORDER BY f.Name;
             """;
 
         using SqlConnection connection = OpenConnection();
         using SqlCommand command = new(sql, connection);
-        command.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+        command.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
 
         var cartItems = new List<CartItemRecord>();
         using SqlDataReader reader = command.ExecuteReader();
@@ -175,7 +195,7 @@ public static class CafeteriaDatabase
         return cartItems;
     }
 
-    public static void AddCartItem(int userId, int foodId)
+    public static void AddCartItem(int customerId, int foodId)
     {
         using SqlConnection connection = OpenConnection();
         using SqlTransaction transaction = connection.BeginTransaction();
@@ -186,31 +206,31 @@ public static class CafeteriaDatabase
                 UPDATE cart WITH (UPDLOCK, HOLDLOCK)
                 SET Quantity = cart.Quantity + 1,
                     Food_Name = f.Name,
-                    Username = u.Username
+                    CustomerName = c.CustomerName
                 FROM CartItems AS cart
                 INNER JOIN Foods AS f ON f.FoodId = cart.FoodId
-                INNER JOIN Users AS u ON u.UserId = cart.UserId
-                WHERE cart.UserId = @UserId AND cart.FoodId = @FoodId;
+                INNER JOIN Customers AS c ON c.CustomerId = cart.CustomerId
+                WHERE cart.CustomerId = @CustomerId AND cart.FoodId = @FoodId;
                 """;
             using SqlCommand updateCommand = new(updateSql, connection, transaction);
-            updateCommand.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+            updateCommand.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
             updateCommand.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
 
             if (updateCommand.ExecuteNonQuery() == 0)
             {
                 const string insertSql = """
-                    INSERT INTO CartItems (UserId, FoodId, Quantity, Food_Name, Username)
-                    SELECT @UserId, f.FoodId, 1, f.Name, u.Username
+                    INSERT INTO CartItems (CustomerId, FoodId, Quantity, Food_Name, CustomerName)
+                    SELECT @CustomerId, f.FoodId, 1, f.Name, c.CustomerName
                     FROM Foods AS f
-                    INNER JOIN Users AS u ON u.UserId = @UserId
+                    INNER JOIN Customers AS c ON c.CustomerId = @CustomerId
                     WHERE f.FoodId = @FoodId AND f.IsActive = 1;
                     """;
                 using SqlCommand insertCommand = new(insertSql, connection, transaction);
-                insertCommand.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+                insertCommand.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
                 insertCommand.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
                 if (insertCommand.ExecuteNonQuery() != 1)
                 {
-                    throw new InvalidOperationException("The selected user or food item could not be found.");
+                    throw new InvalidOperationException("The selected customer or food item could not be found.");
                 }
             }
 
@@ -223,7 +243,7 @@ public static class CafeteriaDatabase
         }
     }
 
-    public static void SetCartItemQuantity(int userId, int foodId, int quantity)
+    public static void SetCartItemQuantity(int customerId, int foodId, int quantity)
     {
         if (quantity < 1)
         {
@@ -233,12 +253,12 @@ public static class CafeteriaDatabase
         const string sql = """
             UPDATE CartItems
             SET Quantity = @Quantity
-            WHERE UserId = @UserId AND FoodId = @FoodId;
+            WHERE CustomerId = @CustomerId AND FoodId = @FoodId;
             """;
 
         using SqlConnection connection = OpenConnection();
         using SqlCommand command = new(sql, connection);
-        command.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+        command.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
         command.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
         command.Parameters.Add("@Quantity", SqlDbType.Int).Value = quantity;
         if (command.ExecuteNonQuery() != 1)
@@ -247,33 +267,48 @@ public static class CafeteriaDatabase
         }
     }
 
-    public static void ClearCart(int userId)
+    public static void ClearCart(int customerId)
     {
-        const string sql = "DELETE FROM CartItems WHERE UserId = @UserId;";
+        const string sql = "DELETE FROM CartItems WHERE CustomerId = @CustomerId;";
         using SqlConnection connection = OpenConnection();
         using SqlCommand command = new(sql, connection);
-        command.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+        command.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
         command.ExecuteNonQuery();
     }
 
-    public static void AddFavorite(int userId, int foodId)
+    public static void AddFavorite(int customerId, int foodId)
     {
         const string sql = """
-            INSERT INTO Favorites (UserId, FoodId, Food_Name, Username)
-            SELECT @UserId, f.FoodId, f.Name, u.Username
+            INSERT INTO Favorites (CustomerId, FoodId, Food_Name, CustomerName)
+            SELECT @CustomerId, f.FoodId, f.Name, c.CustomerName
             FROM Foods AS f
-            INNER JOIN Users AS u ON u.UserId = @UserId
+            INNER JOIN Customers AS c ON c.CustomerId = @CustomerId
             WHERE f.FoodId = @FoodId
               AND NOT EXISTS
             (
-                SELECT 1 FROM Favorites WHERE UserId = @UserId AND FoodId = @FoodId
+                SELECT 1 FROM Favorites WHERE CustomerId = @CustomerId AND FoodId = @FoodId
             );
             """;
-        ExecuteFavoriteCommand(sql, userId, foodId);
+        ExecuteFavoriteCommand(sql, customerId, foodId);
+    }
+
+    public static bool IsFavorite(int customerId, int foodId)
+    {
+        const string sql = """
+            SELECT COUNT(1)
+            FROM Favorites
+            WHERE CustomerId = @CustomerId AND FoodId = @FoodId;
+            """;
+
+        using SqlConnection connection = OpenConnection();
+        using SqlCommand command = new(sql, connection);
+        command.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
+        command.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
+        return Convert.ToInt32(command.ExecuteScalar(), CultureInfo.InvariantCulture) > 0;
     }
 
     public static int CreateOrder(
-        int userId,
+        int customerId,
         IReadOnlyList<(int FoodId, int Quantity, decimal UnitPrice)> items)
     {
         if (items.Count == 0)
@@ -287,16 +322,16 @@ public static class CafeteriaDatabase
         try
         {
             const string orderSql = """
-                INSERT INTO Orders (UserId, Username, TotalAmount)
-                SELECT @UserId, Username, @TotalAmount
-                FROM Users
-                WHERE UserId = @UserId;
+                INSERT INTO Orders (CustomerId, CustomerName, TotalAmount)
+                SELECT @CustomerId, CustomerName, @TotalAmount
+                FROM Customers
+                WHERE CustomerId = @CustomerId;
                 SELECT CONVERT(int, SCOPE_IDENTITY());
                 """;
 
             decimal total = items.Sum(item => item.UnitPrice * item.Quantity);
             using SqlCommand orderCommand = new(orderSql, connection, transaction);
-            orderCommand.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+            orderCommand.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
             orderCommand.Parameters.Add("@TotalAmount", SqlDbType.Decimal).Value = total;
             orderCommand.Parameters["@TotalAmount"].Precision = 12;
             orderCommand.Parameters["@TotalAmount"].Scale = 2;
@@ -304,7 +339,7 @@ public static class CafeteriaDatabase
             object? orderResult = orderCommand.ExecuteScalar();
             if (orderResult is null || orderResult == DBNull.Value)
             {
-                throw new InvalidOperationException("The selected user could not be found.");
+                throw new InvalidOperationException("The selected customer could not be found.");
             }
 
             int orderId = Convert.ToInt32(orderResult, CultureInfo.InvariantCulture);
@@ -326,10 +361,10 @@ public static class CafeteriaDatabase
             }
 
             using SqlCommand clearCartCommand = new(
-                "DELETE FROM CartItems WHERE UserId = @UserId;",
+                "DELETE FROM CartItems WHERE CustomerId = @CustomerId;",
                 connection,
                 transaction);
-            clearCartCommand.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+            clearCartCommand.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
             clearCartCommand.ExecuteNonQuery();
 
             transaction.Commit();
@@ -342,10 +377,10 @@ public static class CafeteriaDatabase
         }
     }
 
-    public static void RemoveFavorite(int userId, int foodId)
+    public static void RemoveFavorite(int customerId, int foodId)
     {
-        const string sql = "DELETE FROM Favorites WHERE UserId = @UserId AND FoodId = @FoodId;";
-        ExecuteFavoriteCommand(sql, userId, foodId);
+        const string sql = "DELETE FROM Favorites WHERE CustomerId = @CustomerId AND FoodId = @FoodId;";
+        ExecuteFavoriteCommand(sql, customerId, foodId);
     }
 
     private static void CreateDatabaseIfNeeded()
@@ -411,13 +446,33 @@ public static class CafeteriaDatabase
     private static void CreateTablesIfNeeded()
     {
         const string sql = """
-            IF OBJECT_ID(N'dbo.Users', N'U') IS NULL
+            IF OBJECT_ID(N'dbo.Customers', N'U') IS NULL AND OBJECT_ID(N'dbo.Users', N'U') IS NOT NULL
+                EXEC sp_rename N'dbo.Users', N'Customers';
+
+            IF COL_LENGTH(N'dbo.Customers', N'UserId') IS NOT NULL
+                EXEC sp_rename N'dbo.Customers.UserId', N'CustomerId', N'COLUMN';
+            IF COL_LENGTH(N'dbo.Customers', N'Username') IS NOT NULL
+                EXEC sp_rename N'dbo.Customers.Username', N'CustomerName', N'COLUMN';
+            IF COL_LENGTH(N'dbo.Orders', N'UserId') IS NOT NULL
+                EXEC sp_rename N'dbo.Orders.UserId', N'CustomerId', N'COLUMN';
+            IF COL_LENGTH(N'dbo.Orders', N'Username') IS NOT NULL
+                EXEC sp_rename N'dbo.Orders.Username', N'CustomerName', N'COLUMN';
+            IF COL_LENGTH(N'dbo.Favorites', N'UserId') IS NOT NULL
+                EXEC sp_rename N'dbo.Favorites.UserId', N'CustomerId', N'COLUMN';
+            IF COL_LENGTH(N'dbo.Favorites', N'Username') IS NOT NULL
+                EXEC sp_rename N'dbo.Favorites.Username', N'CustomerName', N'COLUMN';
+            IF COL_LENGTH(N'dbo.CartItems', N'UserId') IS NOT NULL
+                EXEC sp_rename N'dbo.CartItems.UserId', N'CustomerId', N'COLUMN';
+            IF COL_LENGTH(N'dbo.CartItems', N'Username') IS NOT NULL
+                EXEC sp_rename N'dbo.CartItems.Username', N'CustomerName', N'COLUMN';
+
+            IF OBJECT_ID(N'dbo.Customers', N'U') IS NULL
             BEGIN
-                CREATE TABLE dbo.Users
+                CREATE TABLE dbo.Customers
                 (
-                    UserId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Users PRIMARY KEY,
-                    Username NVARCHAR(100) NOT NULL CONSTRAINT UQ_Users_Username UNIQUE,
-                    CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Users_CreatedAt DEFAULT SYSUTCDATETIME()
+                    CustomerId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Customers PRIMARY KEY,
+                    CustomerName NVARCHAR(100) NOT NULL CONSTRAINT UQ_Customers_CustomerName UNIQUE,
+                    CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Customers_CreatedAt DEFAULT SYSUTCDATETIME()
                 );
             END;
 
@@ -449,12 +504,12 @@ public static class CafeteriaDatabase
             BEGIN
                 CREATE TABLE dbo.Favorites
                 (
-                    UserId INT NOT NULL CONSTRAINT FK_Favorites_Users REFERENCES dbo.Users(UserId),
+                    CustomerId INT NOT NULL CONSTRAINT FK_Favorites_Customers REFERENCES dbo.Customers(CustomerId),
                     FoodId INT NOT NULL CONSTRAINT FK_Favorites_Foods REFERENCES dbo.Foods(FoodId),
                     Food_Name NVARCHAR(200) NOT NULL,
-                    Username NVARCHAR(100) NOT NULL,
+                    CustomerName NVARCHAR(100) NOT NULL,
                     CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Favorites_CreatedAt DEFAULT SYSUTCDATETIME(),
-                    CONSTRAINT PK_Favorites PRIMARY KEY (UserId, FoodId)
+                    CONSTRAINT PK_Favorites PRIMARY KEY (CustomerId, FoodId)
                 );
             END;
 
@@ -462,13 +517,13 @@ public static class CafeteriaDatabase
             BEGIN
                 CREATE TABLE dbo.CartItems
                 (
-                    UserId INT NOT NULL CONSTRAINT FK_CartItems_Users REFERENCES dbo.Users(UserId),
+                    CustomerId INT NOT NULL CONSTRAINT FK_CartItems_Customers REFERENCES dbo.Customers(CustomerId),
                     FoodId INT NOT NULL CONSTRAINT FK_CartItems_Foods REFERENCES dbo.Foods(FoodId),
                     Quantity INT NOT NULL CONSTRAINT CK_CartItems_Quantity_Positive CHECK (Quantity > 0),
                     Food_Name NVARCHAR(200) NOT NULL,
-                    Username NVARCHAR(100) NOT NULL,
+                    CustomerName NVARCHAR(100) NOT NULL,
                     CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_CartItems_CreatedAt DEFAULT SYSUTCDATETIME(),
-                    CONSTRAINT PK_CartItems PRIMARY KEY (UserId, FoodId)
+                    CONSTRAINT PK_CartItems PRIMARY KEY (CustomerId, FoodId)
                 );
             END;
 
@@ -477,8 +532,8 @@ public static class CafeteriaDatabase
                 CREATE TABLE dbo.Orders
                 (
                     OrderId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Orders PRIMARY KEY,
-                    UserId INT NOT NULL CONSTRAINT FK_Orders_Users REFERENCES dbo.Users(UserId),
-                    Username NVARCHAR(100) NOT NULL,
+                    CustomerId INT NOT NULL CONSTRAINT FK_Orders_Customers REFERENCES dbo.Customers(CustomerId),
+                    CustomerName NVARCHAR(100) NOT NULL,
                     OrderDate DATETIME2 NOT NULL CONSTRAINT DF_Orders_OrderDate DEFAULT SYSUTCDATETIME(),
                     TotalAmount DECIMAL(12,2) NOT NULL,
                     Status NVARCHAR(30) NOT NULL CONSTRAINT DF_Orders_Status DEFAULT N'Placed'
@@ -527,16 +582,16 @@ public static class CafeteriaDatabase
             """);
 
         ExecuteSchemaCommand(connection, """
-            IF COL_LENGTH(N'dbo.CartItems', N'Username') IS NULL
-                ALTER TABLE dbo.CartItems ADD Username NVARCHAR(100) NULL;
+            IF COL_LENGTH(N'dbo.CartItems', N'CustomerName') IS NULL
+                ALTER TABLE dbo.CartItems ADD CustomerName NVARCHAR(100) NULL;
             """);
 
         ExecuteSchemaCommand(connection, """
             UPDATE cart
-            SET Username = users.Username
+            SET CustomerName = customers.CustomerName
             FROM dbo.CartItems AS cart
-            INNER JOIN dbo.Users AS users ON users.UserId = cart.UserId
-            WHERE cart.Username IS NULL;
+            INNER JOIN dbo.Customers AS customers ON customers.CustomerId = cart.CustomerId
+            WHERE cart.CustomerName IS NULL;
             """);
 
         ExecuteSchemaCommand(connection, """
@@ -544,24 +599,24 @@ public static class CafeteriaDatabase
             (
                 SELECT 1 FROM sys.columns
                 WHERE object_id = OBJECT_ID(N'dbo.CartItems')
-                  AND name = N'Username' AND is_nullable = 1
+                  AND name = N'CustomerName' AND is_nullable = 1
             )
-                ALTER TABLE dbo.CartItems ALTER COLUMN Username NVARCHAR(100) NOT NULL;
+                ALTER TABLE dbo.CartItems ALTER COLUMN CustomerName NVARCHAR(100) NOT NULL;
             """);
 
         ExecuteSchemaCommand(connection, """
             IF OBJECT_ID(N'dbo.MyCart', N'U') IS NOT NULL
             BEGIN
                 EXEC(N'
-                    INSERT INTO dbo.CartItems (UserId, FoodId, Quantity, Food_Name, Username, CreatedAt)
-                    SELECT oldCart.UserId, oldCart.FoodId, oldCart.Quantity, food.Name, users.Username, oldCart.CreatedAt
+                    INSERT INTO dbo.CartItems (CustomerId, FoodId, Quantity, Food_Name, CustomerName, CreatedAt)
+                    SELECT oldCart.CustomerId, oldCart.FoodId, oldCart.Quantity, food.Name, customers.CustomerName, oldCart.CreatedAt
                     FROM dbo.MyCart AS oldCart
                     INNER JOIN dbo.Foods AS food ON food.FoodId = oldCart.FoodId
-                    INNER JOIN dbo.Users AS users ON users.UserId = oldCart.UserId
+                    INNER JOIN dbo.Customers AS customers ON customers.CustomerId = oldCart.CustomerId
                     WHERE NOT EXISTS
                     (
                         SELECT 1 FROM dbo.CartItems AS newCart
-                        WHERE newCart.UserId = oldCart.UserId AND newCart.FoodId = oldCart.FoodId
+                        WHERE newCart.CustomerId = oldCart.CustomerId AND newCart.FoodId = oldCart.FoodId
                     );');
             END;
             """);
@@ -596,16 +651,16 @@ public static class CafeteriaDatabase
             """);
 
         ExecuteSchemaCommand(connection, """
-            IF COL_LENGTH(N'dbo.Favorites', N'Username') IS NULL
-                ALTER TABLE dbo.Favorites ADD Username NVARCHAR(100) NULL;
+            IF COL_LENGTH(N'dbo.Favorites', N'CustomerName') IS NULL
+                ALTER TABLE dbo.Favorites ADD CustomerName NVARCHAR(100) NULL;
             """);
 
         ExecuteSchemaCommand(connection, """
             UPDATE fav
-            SET Username = u.Username
+            SET CustomerName = c.CustomerName
             FROM dbo.Favorites AS fav
-            INNER JOIN dbo.Users AS u ON u.UserId = fav.UserId
-            WHERE fav.Username IS NULL;
+            INNER JOIN dbo.Customers AS c ON c.CustomerId = fav.CustomerId
+            WHERE fav.CustomerName IS NULL;
             """);
 
         ExecuteSchemaCommand(connection, """
@@ -614,10 +669,10 @@ public static class CafeteriaDatabase
                 SELECT 1
                 FROM sys.columns
                 WHERE object_id = OBJECT_ID(N'dbo.Favorites')
-                  AND name = N'Username'
+                  AND name = N'CustomerName'
                   AND is_nullable = 1
             )
-                ALTER TABLE dbo.Favorites ALTER COLUMN Username NVARCHAR(100) NOT NULL;
+                ALTER TABLE dbo.Favorites ALTER COLUMN CustomerName NVARCHAR(100) NOT NULL;
             """);
     }
 
@@ -727,11 +782,11 @@ public static class CafeteriaDatabase
         return foods;
     }
 
-    private static void ExecuteFavoriteCommand(string sql, int userId, int foodId)
+    private static void ExecuteFavoriteCommand(string sql, int customerId, int foodId)
     {
         using SqlConnection connection = OpenConnection();
         using SqlCommand command = new(sql, connection);
-        command.Parameters.Add("@UserId", SqlDbType.Int).Value = userId;
+        command.Parameters.Add("@CustomerId", SqlDbType.Int).Value = customerId;
         command.Parameters.Add("@FoodId", SqlDbType.Int).Value = foodId;
         command.ExecuteNonQuery();
     }

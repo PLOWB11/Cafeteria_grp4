@@ -12,7 +12,7 @@ namespace Cafeteria_Dashboard
     public partial class FavoritesForm : Form
     {
         private readonly dashboard? dashboardForm;
-        private readonly int currentUserId;
+        private readonly int currentCustomerId;
 
         public FavoritesForm() : this(null)
         {
@@ -22,7 +22,7 @@ namespace Cafeteria_Dashboard
         {
             InitializeComponent();
             this.dashboardForm = dashboardForm;
-            currentUserId = dashboardForm?.CurrentUserId ?? 0;
+            currentCustomerId = dashboardForm?.CurrentCustomerId ?? 0;
             WindowState = FormWindowState.Maximized;
 
             FormDragHelper.EnableDrag(this, navigationPanel);
@@ -68,9 +68,9 @@ namespace Cafeteria_Dashboard
         {
             flowFavorites.Controls.Clear();
 
-            List<FavoriteRecord> favoriteItems = currentUserId == 0
+            List<FavoriteRecord> favoriteItems = currentCustomerId == 0
                 ? new List<FavoriteRecord>()
-                : CafeteriaDatabase.GetFavorites(currentUserId);
+                : CafeteriaDatabase.GetFavorites(currentCustomerId);
 
             if (favoriteItems.Count == 0)
             {
@@ -98,49 +98,72 @@ namespace Cafeteria_Dashboard
                 BackColor = Color.White,
                 BorderStyle = BorderStyle.FixedSingle,
                 Margin = new Padding(12),
-                Size = new Size(320, 180)
+                Size = new Size(320, 250)
             };
+
+            PictureBox foodImage = new()
+            {
+                Location = new Point(20, 20),
+                Size = new Size(105, 105),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Image = LoadFoodImage(favorite.ImagePath)
+            };
+            card.Disposed += (_, _) => foodImage.Image?.Dispose();
+            card.Controls.Add(foodImage);
 
             card.Controls.Add(new Label
             {
                 Text = favorite.Name,
-                Location = new Point(20, 32),
-                Size = new Size(245, 40),
-                Font = new Font("Segoe UI", 16, FontStyle.Bold),
+                Location = new Point(140, 38),
+                Size = new Size(150, 55),
+                Font = new Font("Segoe UI", 14, FontStyle.Bold),
                 ForeColor = Color.FromArgb(55, 35, 25)
             });
-            card.Controls.Add(new Label
-            {
-                Text = "♥",
-                Location = new Point(270, 18),
-                AutoSize = true,
-                ForeColor = Color.Maroon,
-                Font = new Font("Segoe UI", 18, FontStyle.Bold)
-            });
-            card.Controls.Add(new Label
-            {
-                Text = $"{favorite.Category} • ₱{favorite.Price:0.00}",
-                Location = new Point(20, 82),
-                AutoSize = true,
-                Font = new Font("Segoe UI", 10),
-                ForeColor = Color.DimGray
-            });
 
-            var unfavoriteButton = new Button
+            Button unfavoriteButton = new()
             {
                 Text = "Unfavorite",
-                Location = new Point(20, 125),
-                Size = new Size(120, 32),
+                Location = new Point(20, 145),
+                Size = new Size(120, 34),
                 BackColor = Color.Maroon,
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
                 Cursor = Cursors.Hand,
                 Tag = favorite.FoodId
             };
+            unfavoriteButton.FlatAppearance.BorderSize = 0;
             unfavoriteButton.Click += UnfavoriteButton_Click;
             card.Controls.Add(unfavoriteButton);
 
+            card.Controls.Add(new Label
+            {
+                Text = $"{favorite.Category} • ₱{favorite.Price:0.00}",
+                Location = new Point(140, 100),
+                AutoSize = true,
+                Font = new Font("Segoe UI", 10),
+                ForeColor = Color.DimGray
+            });
+
             return card;
+        }
+
+        private static Image LoadFoodImage(string relativePath)
+        {
+            string imagePath = Path.Combine(
+                Application.StartupPath,
+                relativePath.Replace('/', Path.DirectorySeparatorChar));
+
+            if (File.Exists(imagePath))
+            {
+                using Image original = Image.FromFile(imagePath);
+                return new Bitmap(original);
+            }
+
+            Bitmap placeholder = new(105, 105);
+            using Graphics graphics = Graphics.FromImage(placeholder);
+            graphics.Clear(Color.LightGray);
+            graphics.DrawString("Image not found", SystemFonts.DefaultFont, Brushes.Black, 5, 42);
+            return placeholder;
         }
 
         private void UnfavoriteButton_Click(object? sender, EventArgs e)
@@ -152,7 +175,7 @@ namespace Cafeteria_Dashboard
 
             try
             {
-                CafeteriaDatabase.RemoveFavorite(currentUserId, foodId);
+                CafeteriaDatabase.RemoveFavorite(currentCustomerId, foodId);
                 LoadFavorites();
             }
             catch (Exception exception)

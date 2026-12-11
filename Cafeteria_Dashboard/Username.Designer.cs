@@ -1,6 +1,6 @@
 ﻿namespace Cafeteria_Dashboard
 {
-    partial class Username
+    partial class CustomerNameForm
     {
         /// <summary>
         /// Required designer variable.
@@ -88,7 +88,7 @@
             Minimized_lbl1.Text = "___";
             Minimized_lbl1.Click += Minimized_lbl1_Click;
             // 
-            // Username
+            // Customer name
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -100,9 +100,9 @@
             Controls.Add(Name_txtbox);
             Controls.Add(Namelbl);
             FormBorderStyle = FormBorderStyle.None;
-            Name = "Username";
-            Text = "Username";
-            Load += Username_Load;
+            Name = "CustomerNameForm";
+            Text = "Customer Name";
+            Load += CustomerNameForm_Load;
             ResumeLayout(false);
             PerformLayout();
         }

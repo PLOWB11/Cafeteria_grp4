@@ -12,7 +12,9 @@ namespace Cafeteria_Dashboard
             string priceText,
             string foodDescription,
             Image foodImage,
-            FlowLayoutPanel targetPanel)
+            FlowLayoutPanel targetPanel,
+            bool isFavorite = false,
+            Func<bool>? favoriteAction = null)
         {
             // Main Card
             Panel card = new Panel();
@@ -29,6 +31,7 @@ namespace Cafeteria_Dashboard
             picture.Location = new Point(10, 10);
             picture.SizeMode = PictureBoxSizeMode.Zoom;
             picture.Image = foodImage;
+            card.Disposed += (_, _) => picture.Image?.Dispose();
 
             // Food Name
             Label name = new Label();
@@ -50,17 +53,26 @@ namespace Cafeteria_Dashboard
             // Favorite Button
             Button heart = new Button();
 
-            heart.Text = "♥";
+            heart.Text = isFavorite ? "♥" : "♡";
             heart.Location = new Point(175, 195);
             heart.Size = new Size(30, 30);
             heart.FlatStyle = FlatStyle.Flat;
             heart.FlatAppearance.BorderSize = 0;
             heart.ForeColor = Color.Red;
             heart.BackColor = Color.White;
+            heart.Cursor = Cursors.Hand;
+            heart.Click += (_, _) =>
+            {
+                if (favoriteAction?.Invoke() == true)
+                {
+                    heart.Text = "♥";
+                }
+            };
 
             // Description Tooltip
             ToolTip foodTip = new ToolTip();
             foodTip.SetToolTip(picture, foodDescription);
+            foodTip.SetToolTip(heart, "Add to favorites");
 
             // Add controls
             card.Controls.Add(picture);

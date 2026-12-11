@@ -1,5 +1,3 @@
-
-
 using Cafeteria_Dashboard.Database;
 
 namespace Cafeteria_Dashboard
@@ -7,15 +5,18 @@ namespace Cafeteria_Dashboard
     public partial class dashboard : Form
     {
         private readonly ListBox searchResultsListBox = new();
-        public int CurrentUserId { get; }
+        private List<FoodRecord> currentSearchResults = new();
+        public int CurrentCustomerId { get; }
+        public string CurrentCustomerName { get; }
 
-        public dashboard(string username)
+        public dashboard(string customerName)
         {
             InitializeComponent();
             FormDragHelper.EnableDrag(this, panel2);
 
-            greet.Text = "Welcome " + username + "!";
-            CurrentUserId = CafeteriaDatabase.GetOrCreateUser(username);
+            greet.Text = "Welcome " + customerName + "!";
+            CurrentCustomerName = customerName.Trim();
+            CurrentCustomerId = CafeteriaDatabase.GetOrCreateCustomer(customerName);
             favorites_icon.Click += Favoritelbl_Click;
             menu_icon.Click += label2_Click_1;
             ds_icon.Click += DinnerSuggestionlbl_Click;
@@ -27,6 +28,7 @@ namespace Cafeteria_Dashboard
             searchResultsListBox.Visible = false;
             searchResultsListBox.BringToFront();
             Controls.Add(searchResultsListBox);
+            searchResultsListBox.MouseClick += SearchResultsListBox_MouseClick;
             SearchbarTxtbox.TextChanged += SearchbarTxtbox_TextChanged;
 
         }
@@ -101,17 +103,90 @@ namespace Cafeteria_Dashboard
             {
                 searchResultsListBox.Visible = false;
                 searchResultsListBox.DataSource = null;
+                currentSearchResults.Clear();
+                BestSellerlbl.Text = "Best Seller";
+                RenderFeaturedFoods(CafeteriaDatabase.GetFoods().Take(6));
                 return;
             }
 
-            var results = CafeteriaDatabase
-                .GetFoods(searchText: searchText)
+            List<FoodRecord> matchingFoods = CafeteriaDatabase.GetFoods(searchText: searchText);
+            currentSearchResults = matchingFoods;
+            var results = matchingFoods
                 .Select(food => $"{food.Name} ({food.Category})")
                 .ToList();
 
             searchResultsListBox.DataSource = results;
             searchResultsListBox.Visible = results.Count > 0;
             searchResultsListBox.BringToFront();
+
+            BestSellerlbl.Text = results.Count > 0 ? "Search Results" : "No Results";
+            RenderFeaturedFoods(matchingFoods.Take(6));
+        }
+
+        private void SearchResultsListBox_MouseClick(object? sender, MouseEventArgs e)
+        {
+            int selectedIndex = searchResultsListBox.IndexFromPoint(e.Location);
+            if (selectedIndex < 0 || selectedIndex >= currentSearchResults.Count)
+            {
+                return;
+            }
+
+            SearchbarTxtbox.Text = currentSearchResults[selectedIndex].Name;
+            SearchbarTxtbox.SelectionStart = SearchbarTxtbox.Text.Length;
+            searchResultsListBox.Visible = false;
+            SearchbarTxtbox.Focus();
+        }
+
+        private void RenderFeaturedFoods(IEnumerable<FoodRecord> foods)
+        {
+            ClearFoodCards(Featured_Menu_Fpanel);
+
+            foreach (FoodRecord food in foods)
+            {
+                FoodCard.CreateFoodCard(
+                    food.Name,
+                    $"₱{food.Price:0.00}",
+                    food.Description,
+                    LoadFoodImage(food.ImagePath),
+                    Featured_Menu_Fpanel,
+                    CafeteriaDatabase.IsFavorite(CurrentCustomerId, food.FoodId),
+                    () => AddToFavorites(food));
+            }
+        }
+
+        private bool AddToFavorites(FoodRecord food)
+        {
+            try
+            {
+                CafeteriaDatabase.AddFavorite(CurrentCustomerId, food.FoodId);
+                MessageBox.Show(
+                    this,
+                    $"{food.Name} was added to your favorites.",
+                    "Favorites",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                return true;
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(
+                    this,
+                    $"The food could not be added to your favorites.\n\n{exception.Message}",
+                    "Favorites",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        private static void ClearFoodCards(Control container)
+        {
+            while (container.Controls.Count > 0)
+            {
+                Control control = container.Controls[0];
+                container.Controls.Remove(control);
+                control.Dispose();
+            }
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -180,29 +255,49 @@ namespace Cafeteria_Dashboard
 
         private void dashboard_Load(object sender, EventArgs e)
         {
-            Featured_Menu_Fpanel.Controls.Clear();
             Recently_Added_fpanel.Controls.Clear();
 
-            List<FoodRecord> foods = CafeteriaDatabase.GetFoods();
-            foreach (FoodRecord food in foods.Take(6))
+            RenderFeaturedFoods(CafeteriaDatabase.GetFoods().Take(6));
+            Recently_added_lbl.Text = "Recently Purchased";
+            ShowNoPurchasesMessage();
+        }
+
+        public void RefreshRecentlyPurchasedFoods()
+        {
+            Recently_Added_fpanel.Controls.Clear();
+            Recently_added_lbl.Text = "Recently Purchased";
+
+            List<FoodRecord> recentFoods = CafeteriaDatabase.GetRecentlyPurchasedFoods(CurrentCustomerId, 4);
+
+            if (recentFoods.Count == 0)
             {
-                FoodCard.CreateFoodCard(
-                    food.Name,
-                    $"₱{food.Price:0.00}",
-                    food.Description,
-                    LoadFoodImage(food.ImagePath),
-                    Featured_Menu_Fpanel);
+                ShowNoPurchasesMessage();
+                return;
             }
 
-            foreach (FoodRecord food in CafeteriaDatabase.GetRecentlyAddedFoods(4))
+            foreach (FoodRecord food in recentFoods)
             {
                 FoodCard.CreateFoodCard(
                     food.Name,
                     $"₱{food.Price:0.00}",
                     food.Description,
                     LoadFoodImage(food.ImagePath),
-                    Recently_Added_fpanel);
+                    Recently_Added_fpanel,
+                    CafeteriaDatabase.IsFavorite(CurrentCustomerId, food.FoodId),
+                    () => AddToFavorites(food));
             }
+        }
+
+        private void ShowNoPurchasesMessage()
+        {
+            Recently_Added_fpanel.Controls.Add(new Label
+            {
+                Text = "No purchases yet.",
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                AutoSize = true,
+                Margin = new Padding(20)
+            });
         }
 
         private static Image LoadFoodImage(string relativePath)

@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -79,7 +78,7 @@ namespace Cafeteria_Dashboard
         {
             Panel card = new Panel();
 
-            card.Width = 230;
+            card.Width = 300;
             card.Height = 335;
             card.Margin = new Padding(10);
             card.BackColor = Color.White;
@@ -120,7 +119,7 @@ namespace Cafeteria_Dashboard
 
             btnDetails.Text = "View Details";
             btnDetails.Location = new Point(10, 250);
-            btnDetails.Size = new Size(100, 35);
+            btnDetails.Size = new Size(95, 35);
             btnDetails.BackColor = Color.Maroon;
             btnDetails.ForeColor = Color.White;
             btnDetails.FlatStyle = FlatStyle.Flat;
@@ -132,27 +131,82 @@ namespace Cafeteria_Dashboard
                     foodImage);
             };
 
+            bool isFavorite = dashboardForm != null
+                && CafeteriaDatabase.IsFavorite(dashboardForm.CurrentCustomerId, foodId);
+
             Button btnFavorite = new Button
             {
-                Text = "Favorite",
-                Location = new Point(120, 250),
-                Size = new Size(100, 35),
+                Text = isFavorite ? "Unfavorite" : "Add to favorite",
+                Location = new Point(110, 250),
+                Size = new Size(155, 35),
                 BackColor = Color.Maroon,
                 ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                TextAlign = ContentAlignment.MiddleCenter
             };
 
-            btnFavorite.Click += (sender, e) =>
+            Label heartButton = new Label
+            {
+                Text = isFavorite ? "♥" : "♡",
+                Location = new Point(255, 250),
+                Size = new Size(38, 35),
+                BackColor = Color.White,
+                ForeColor = isFavorite ? Color.Red : Color.Gray,
+                Font = new Font("Segoe UI Symbol", 20F, FontStyle.Regular),
+                Padding = new Padding(0),
+                TextAlign = ContentAlignment.MiddleCenter,
+                Cursor = Cursors.Hand
+            };
+            ToolTip favoriteToolTip = new();
+            favoriteToolTip.SetToolTip(btnFavorite, "Add or remove this food from favorites");
+            favoriteToolTip.SetToolTip(heartButton, "Colored heart means favorite");
+
+            void SetFavoriteState(bool value)
+            {
+                isFavorite = value;
+                btnFavorite.Text = value ? "Unfavorite" : "Add to favorite";
+                heartButton.Text = value ? "♥" : "♡";
+                heartButton.ForeColor = value ? Color.Red : Color.Gray;
+            }
+
+            void ToggleFavorite()
             {
                 if (dashboardForm == null)
                 {
-                    MessageBox.Show("Open the catalog from the dashboard to save favorites.", "Favorites");
+                    MessageBox.Show("Open the catalog from the dashboard to manage favorites.", "Favorites");
                     return;
                 }
 
-                CafeteriaDatabase.AddFavorite(dashboardForm.CurrentUserId, foodId);
-                MessageBox.Show($"{foodName} was added to your favorites.", "Favorites");
-            };
+                try
+                {
+                    if (isFavorite)
+                    {
+                        CafeteriaDatabase.RemoveFavorite(dashboardForm.CurrentCustomerId, foodId);
+                    }
+                    else
+                    {
+                        CafeteriaDatabase.AddFavorite(dashboardForm.CurrentCustomerId, foodId);
+                    }
+
+                    SetFavoriteState(!isFavorite);
+                }
+                catch (Exception exception)
+                {
+                    MessageBox.Show(
+                        this,
+                        $"The favorite could not be updated.\n\n{exception.Message}",
+                        "Favorites",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+
+            btnFavorite.Click += (_, _) => ToggleFavorite();
+            heartButton.Click += (_, _) => ToggleFavorite();
+
+            card.Controls.Add(heartButton);
 
             card.Controls.Add(picture);
             card.Controls.Add(name);
@@ -279,7 +333,7 @@ namespace Cafeteria_Dashboard
                 return;
             }
 
-            if (dashboardForm == null || dashboardForm.CurrentUserId == 0)
+            if (dashboardForm == null || dashboardForm.CurrentCustomerId == 0)
             {
                 MessageBox.Show(
                     this,
@@ -292,15 +346,39 @@ namespace Cafeteria_Dashboard
 
             try
             {
-                CafeteriaDatabase.AddCartItem(dashboardForm.CurrentUserId, selectedFood.FoodId);
+                FoodRecord food = selectedFood;
+                int customerId = dashboardForm.CurrentCustomerId;
+                CafeteriaDatabase.AddCartItem(customerId, food.FoodId);
+
+                bool imageStored = MongoFoodImageStorage.TryStoreSelectedFoodImage(
+                    customerId,
+                    dashboardForm.CurrentCustomerName,
+                    food,
+                    out string? mongoError);
+
                 RefreshCartButton();
                 addtocart.Visible = false;
-                MessageBox.Show(
-                    this,
-                    $"{selectedFood.Name} was added to your cart.",
-                    "Added to Cart",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                if (imageStored)
+                {
+                    MessageBox.Show(
+                        this,
+                        $"{food.Name} was added to your cart and its image was saved to MongoDB Atlas.",
+                        "Added to Cart",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                else
+                {
+                    // Adding to the SQL cart and uploading the optional GridFS image are
+                    // separate operations. Do not make a missing environment variable
+                    // look like a successful MongoDB save.
+                    MessageBox.Show(
+                        this,
+                        $"{food.Name} was added to your cart, but its image was not saved to MongoDB Atlas.\n\n{mongoError}",
+                        "MongoDB image upload warning",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                }
             }
             catch (Exception exception)
             {
@@ -315,9 +393,9 @@ namespace Cafeteria_Dashboard
 
         private void RefreshCartButton()
         {
-            int itemCount = dashboardForm == null || dashboardForm.CurrentUserId == 0
+            int itemCount = dashboardForm == null || dashboardForm.CurrentCustomerId == 0
                 ? 0
-                : CafeteriaDatabase.GetCart(dashboardForm.CurrentUserId).Sum(item => item.Quantity);
+                : CafeteriaDatabase.GetCart(dashboardForm.CurrentCustomerId).Sum(item => item.Quantity);
 
             Go_to_Cart.Text = $"Go to Cart ({itemCount})";
             Go_to_Cart.Visible = itemCount > 0;

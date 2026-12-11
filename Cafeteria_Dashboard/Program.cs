@@ -30,12 +30,12 @@ namespace Cafeteria_Dashboard
                 return;
             }
 
-            using (Username usernameForm = new Username())
+            using (CustomerNameForm customerNameForm = new CustomerNameForm())
             {
-                if (usernameForm.ShowDialog() == DialogResult.OK)
+                if (customerNameForm.ShowDialog() == DialogResult.OK)
                 {
                    // Application.Run(new Menu_CatalogForm());
-                   Application.Run(new dashboard(usernameForm.EnteredUsername));
+                   Application.Run(new dashboard(customerNameForm.EnteredCustomerName));
                     //Application.Run(new FavoritesForm());
                    // Application.Run(new DinnerSuggestionForm());
                 }

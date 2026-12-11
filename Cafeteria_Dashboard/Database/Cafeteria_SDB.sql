@@ -5,15 +5,25 @@ GO
 USE [Cafeteria_SDB];
 GO
 
-IF OBJECT_ID(N'dbo.Users', N'U') IS NULL
+IF OBJECT_ID(N'dbo.Users', N'U') IS NOT NULL AND OBJECT_ID(N'dbo.Customers', N'U') IS NULL
+	EXEC sp_rename N'dbo.Users', N'Customers';
+GO
+
+IF OBJECT_ID(N'dbo.Customers', N'U') IS NULL
 BEGIN
-	CREATE TABLE dbo.Users
+	CREATE TABLE dbo.Customers
 	(
-		UserId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Users PRIMARY KEY,
-		Username NVARCHAR(100) NOT NULL CONSTRAINT UQ_Users_Username UNIQUE,
-		CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Users_CreatedAt DEFAULT SYSUTCDATETIME()
+		CustomerId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Customers PRIMARY KEY,
+		CustomerName NVARCHAR(100) NOT NULL CONSTRAINT UQ_Customers_CustomerName UNIQUE,
+		CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Customers_CreatedAt DEFAULT SYSUTCDATETIME()
 	);
 END;
+GO
+
+IF COL_LENGTH(N'dbo.Customers', N'UserId') IS NOT NULL
+	EXEC sp_rename N'dbo.Customers.UserId', N'CustomerId', N'COLUMN';
+IF COL_LENGTH(N'dbo.Customers', N'Username') IS NOT NULL
+	EXEC sp_rename N'dbo.Customers.Username', N'CustomerName', N'COLUMN';
 GO
 
 IF OBJECT_ID(N'dbo.Orders', N'U') IS NULL
@@ -21,13 +31,19 @@ BEGIN
 	CREATE TABLE dbo.Orders
 	(
 		OrderId INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Orders PRIMARY KEY,
-		UserId INT NOT NULL CONSTRAINT FK_Orders_Users REFERENCES dbo.Users(UserId),
-		Username NVARCHAR(100) NOT NULL,
+		CustomerId INT NOT NULL CONSTRAINT FK_Orders_Customers REFERENCES dbo.Customers(CustomerId),
+		CustomerName NVARCHAR(100) NOT NULL,
 		OrderDate DATETIME2 NOT NULL CONSTRAINT DF_Orders_OrderDate DEFAULT SYSUTCDATETIME(),
 		TotalAmount DECIMAL(12,2) NOT NULL,
 		Status NVARCHAR(30) NOT NULL CONSTRAINT DF_Orders_Status DEFAULT N'Placed'
 	);
 END;
+GO
+
+IF COL_LENGTH(N'dbo.Orders', N'UserId') IS NOT NULL
+	EXEC sp_rename N'dbo.Orders.UserId', N'CustomerId', N'COLUMN';
+IF COL_LENGTH(N'dbo.Orders', N'Username') IS NOT NULL
+	EXEC sp_rename N'dbo.Orders.Username', N'CustomerName', N'COLUMN';
 GO
 
 IF OBJECT_ID(N'dbo.OrderItems', N'U') IS NULL
@@ -73,12 +89,12 @@ IF OBJECT_ID(N'dbo.Favorites', N'U') IS NULL
 BEGIN
 	CREATE TABLE dbo.Favorites
 	(
-		UserId INT NOT NULL CONSTRAINT FK_Favorites_Users REFERENCES dbo.Users(UserId),
+		CustomerId INT NOT NULL CONSTRAINT FK_Favorites_Customers REFERENCES dbo.Customers(CustomerId),
 		FoodId INT NOT NULL CONSTRAINT FK_Favorites_Foods REFERENCES dbo.Foods(FoodId),
 		Food_Name NVARCHAR(200) NOT NULL,
-		Username NVARCHAR(100) NOT NULL,
+		CustomerName NVARCHAR(100) NOT NULL,
 		CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Favorites_CreatedAt DEFAULT SYSUTCDATETIME(),
-		CONSTRAINT PK_Favorites PRIMARY KEY (UserId, FoodId)
+		CONSTRAINT PK_Favorites PRIMARY KEY (CustomerId, FoodId)
 	);
 END;
 GO
@@ -107,15 +123,17 @@ IF EXISTS
 	ALTER TABLE dbo.Favorites ALTER COLUMN Food_Name NVARCHAR(200) NOT NULL;
 GO
 
-IF COL_LENGTH(N'dbo.Favorites', N'Username') IS NULL
-	ALTER TABLE dbo.Favorites ADD Username NVARCHAR(100) NULL;
+IF COL_LENGTH(N'dbo.Favorites', N'UserId') IS NOT NULL
+	EXEC sp_rename N'dbo.Favorites.UserId', N'CustomerId', N'COLUMN';
+IF COL_LENGTH(N'dbo.Favorites', N'Username') IS NOT NULL
+	EXEC sp_rename N'dbo.Favorites.Username', N'CustomerName', N'COLUMN';
 GO
 
 UPDATE fav
-SET Username = u.Username
+	SET CustomerName = c.CustomerName
 FROM dbo.Favorites AS fav
-INNER JOIN dbo.Users AS u ON u.UserId = fav.UserId
-WHERE fav.Username IS NULL;
+INNER JOIN dbo.Customers AS c ON c.CustomerId = fav.CustomerId
+WHERE fav.CustomerName IS NULL;
 GO
 
 IF EXISTS
@@ -123,10 +141,10 @@ IF EXISTS
 	SELECT 1
 	FROM sys.columns
 	WHERE object_id = OBJECT_ID(N'dbo.Favorites')
-	  AND name = N'Username'
+	  AND name = N'CustomerName'
 	  AND is_nullable = 1
 )
-	ALTER TABLE dbo.Favorites ALTER COLUMN Username NVARCHAR(100) NOT NULL;
+	ALTER TABLE dbo.Favorites ALTER COLUMN CustomerName NVARCHAR(100) NOT NULL;
 GO
 
 INSERT INTO Categories (Name, FolderName)

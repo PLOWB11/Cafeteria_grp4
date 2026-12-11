@@ -23,3 +23,25 @@
 | **to install:** |
 |-----------------|
 **git clone https://github.com/PLOWB11/Cafeteria_grp4.git**
+
+### MongoDB Atlas image storage
+
+The SQL cart and MongoDB image upload are separate operations. Clicking **Add to
+Cart** writes the cart row to SQL and then uploads the selected image to the
+GridFS bucket named `foodImages`; checkout is not required. The upload creates
+these GridFS collections in the configured database:
+
+- `foodImages.files`
+- `foodImages.chunks`
+
+Before starting the application from Visual Studio, configure these environment
+variables for the Visual Studio process (restart Visual Studio after using
+`setx`):
+
+- `CAFETERIA_MONGODB_CONNECTION_STRING` — the Atlas `mongodb+srv://...` connection string
+- `CAFETERIA_MONGODB_DATABASE` — optional; defaults to `Cafeteria_Unstructured`
+
+If the upload fails, the catalog now displays the reason instead of implying
+that MongoDB was updated. In Atlas Data Explorer, open the **Data** view, expand
+**Cluster0**, and select the configured database; **My Queries** is not the
+database/collection browser.

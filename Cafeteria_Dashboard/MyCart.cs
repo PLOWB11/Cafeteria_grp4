@@ -9,7 +9,7 @@ namespace Cafeteria_Dashboard
     {
         private readonly Form? returnForm;
         private readonly dashboard? dashboardForm;
-        private readonly int currentUserId;
+        private readonly int currentCustomerId;
 
         public MyCart() : this(null, null)
         {
@@ -20,7 +20,7 @@ namespace Cafeteria_Dashboard
             InitializeComponent();
             this.returnForm = returnForm;
             this.dashboardForm = dashboardForm;
-            currentUserId = dashboardForm?.CurrentUserId ?? 0;
+            currentCustomerId = dashboardForm?.CurrentCustomerId ?? 0;
             Checkoutbtn.Click += Checkoutbtn_Click;
             CancelBtn.Click += CancelBtn_Click;
             Add_moreBTN.Click += Add_moreBTN_Click;
@@ -43,9 +43,9 @@ namespace Cafeteria_Dashboard
             List<CartItemRecord> cartItems;
             try
             {
-                cartItems = currentUserId == 0
+                cartItems = currentCustomerId == 0
                     ? new List<CartItemRecord>()
-                    : CafeteriaDatabase.GetCart(currentUserId);
+                    : CafeteriaDatabase.GetCart(currentCustomerId);
             }
             catch (Exception exception)
             {
@@ -178,7 +178,7 @@ namespace Cafeteria_Dashboard
         {
             try
             {
-                CafeteriaDatabase.SetCartItemQuantity(currentUserId, line.Food.FoodId, quantity);
+                CafeteriaDatabase.SetCartItemQuantity(currentCustomerId, line.Food.FoodId, quantity);
                 RefreshCart();
             }
             catch (Exception exception)
@@ -242,7 +242,7 @@ namespace Cafeteria_Dashboard
 
         private void Checkoutbtn_Click(object? sender, EventArgs e)
         {
-            if (dashboardForm is null || currentUserId == 0)
+            if (dashboardForm is null || currentCustomerId == 0)
             {
                 MessageBox.Show(this, "Please sign in before checking out.", "Checkout unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -251,7 +251,7 @@ namespace Cafeteria_Dashboard
             List<CartItemRecord> cartItems;
             try
             {
-                cartItems = CafeteriaDatabase.GetCart(currentUserId);
+                cartItems = CafeteriaDatabase.GetCart(currentCustomerId);
             }
             catch (Exception exception)
             {
@@ -272,7 +272,8 @@ namespace Cafeteria_Dashboard
 
             try
             {
-                int orderId = CafeteriaDatabase.CreateOrder(currentUserId, items);
+                int orderId = CafeteriaDatabase.CreateOrder(currentCustomerId, items);
+                dashboardForm.RefreshRecentlyPurchasedFoods();
                 RefreshCart();
                 ShowOrderConfirmation(orderId, itemCount, total);
             }
@@ -345,7 +346,7 @@ namespace Cafeteria_Dashboard
             List<CartItemRecord> cartItems;
             try
             {
-                cartItems = CafeteriaDatabase.GetCart(currentUserId);
+                cartItems = CafeteriaDatabase.GetCart(currentCustomerId);
             }
             catch (Exception exception)
             {
@@ -368,7 +369,7 @@ namespace Cafeteria_Dashboard
             {
                 try
                 {
-                    CafeteriaDatabase.ClearCart(currentUserId);
+                    CafeteriaDatabase.ClearCart(currentCustomerId);
                     RefreshCart();
                 }
                 catch (Exception exception)
