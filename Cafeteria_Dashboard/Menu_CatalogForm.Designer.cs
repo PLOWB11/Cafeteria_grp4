@@ -168,7 +168,7 @@
             // Go_to_Cart
             // 
             Go_to_Cart.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            Go_to_Cart.Location = new Point(31, 915);
+            Go_to_Cart.Location = new Point(31, 876);
             Go_to_Cart.Margin = new Padding(3, 4, 3, 4);
             Go_to_Cart.Name = "Go_to_Cart";
             Go_to_Cart.Size = new Size(126, 60);

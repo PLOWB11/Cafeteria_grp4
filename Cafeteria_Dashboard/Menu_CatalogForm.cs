@@ -537,6 +537,8 @@ namespace Cafeteria_Dashboard
             commentPanel.Controls.Add(commentBox);
             commentPanel.Controls.Add(postButton);
 
+            string? editingReviewId = null;
+
             void LoadReviews()
             {
                 try
@@ -565,16 +567,106 @@ namespace Cafeteria_Dashboard
 
                     foreach (FoodReviewRecord review in reviews)
                     {
-                        reviewList.Controls.Add(new Label
+                        Panel reviewPanel = new()
                         {
-                            Text = $"{review.CustomerName}  •  {review.CreatedAt.ToLocalTime():MMM d, yyyy h:mm tt}\r\n{review.Comment}",
-                            AutoSize = true,
-                            MaximumSize = new Size(520, 0),
+                            Width = 530,
                             BackColor = Color.White,
                             BorderStyle = BorderStyle.FixedSingle,
-                            Padding = new Padding(8),
                             Margin = new Padding(0, 0, 0, 8)
-                        });
+                        };
+
+                        Label reviewLabel = new()
+                        {
+                            Text = $"{review.CustomerName}  •  {review.CreatedAt.ToLocalTime():MMM d, yyyy h:mm tt}\r\n{review.Comment}",
+                            AutoSize = false,
+                            Width = 510,
+                            Padding = new Padding(8),
+                            Dock = DockStyle.Top
+                        };
+                        reviewLabel.Height = reviewLabel.GetPreferredSize(new Size(reviewLabel.Width, 0)).Height;
+                        reviewPanel.Height = reviewLabel.Height;
+                        reviewPanel.Controls.Add(reviewLabel);
+
+                        bool isCurrentCustomer = dashboardForm?.CurrentCustomerId == review.CustomerId;
+                        if (isCurrentCustomer && !string.IsNullOrWhiteSpace(review.ReviewId))
+                        {
+                            FlowLayoutPanel actions = new()
+                            {
+                                AutoSize = false,
+                                Width = reviewPanel.Width,
+                                Height = 44,
+                                FlowDirection = FlowDirection.LeftToRight,
+                                Dock = DockStyle.Bottom,
+                                Padding = new Padding(8, 0, 8, 8)
+                            };
+
+                            Button editButton = new()
+                            {
+                                Text = "Edit",
+                                AutoSize = true,
+                                BackColor = Color.Maroon,
+                                ForeColor = Color.White,
+                                FlatStyle = FlatStyle.Flat
+                            };
+                            editButton.Click += (_, _) =>
+                            {
+                                editingReviewId = review.ReviewId;
+                                commentBox.Text = review.Comment;
+                                commentBox.Focus();
+                                postButton.Text = "Save review";
+                            };
+
+                            Button deleteButton = new()
+                            {
+                                Text = "Delete",
+                                AutoSize = true,
+                                BackColor = Color.DimGray,
+                                ForeColor = Color.White,
+                                FlatStyle = FlatStyle.Flat
+                            };
+                            deleteButton.Click += (_, _) =>
+                            {
+                                if (MessageBox.Show(
+                                    reviewsForm,
+                                    "Remove this food review?",
+                                    "Delete review",
+                                    MessageBoxButtons.YesNo,
+                                    MessageBoxIcon.Question) != DialogResult.Yes)
+                                {
+                                    return;
+                                }
+
+                                if (MongoFoodReviewStorage.TryDeleteFoodReview(
+                                    review.ReviewId!,
+                                    dashboardForm!.CurrentCustomerId,
+                                    out string? deleteError))
+                                {
+                                    if (editingReviewId == review.ReviewId)
+                                    {
+                                        editingReviewId = null;
+                                        commentBox.Clear();
+                                        postButton.Text = "Post comment";
+                                    }
+                                    LoadReviews();
+                                }
+                                else
+                                {
+                                    MessageBox.Show(
+                                        reviewsForm,
+                                        $"The review could not be removed.\r\n{deleteError}",
+                                        "Food review",
+                                        MessageBoxButtons.OK,
+                                        MessageBoxIcon.Error);
+                                }
+                            };
+
+                            actions.Controls.Add(editButton);
+                            actions.Controls.Add(deleteButton);
+                            reviewPanel.Controls.Add(actions);
+                            reviewPanel.Height += actions.Height;
+                        }
+
+                        reviewList.Controls.Add(reviewPanel);
                     }
                 }
                 catch (Exception exception)
@@ -610,12 +702,25 @@ namespace Cafeteria_Dashboard
 
                 try
                 {
-                    bool storedInMongo = MongoFoodReviewStorage.TryAddFoodReview(
-                        dashboardForm.CurrentCustomerId,
-                        dashboardForm.CurrentCustomerName,
-                        food,
-                        comment,
-                        out string? mongoError);
+                    bool storedInMongo;
+                    string? mongoError;
+                    if (string.IsNullOrWhiteSpace(editingReviewId))
+                    {
+                        storedInMongo = MongoFoodReviewStorage.TryAddFoodReview(
+                            dashboardForm.CurrentCustomerId,
+                            dashboardForm.CurrentCustomerName,
+                            food,
+                            comment,
+                            out mongoError);
+                    }
+                    else
+                    {
+                        storedInMongo = MongoFoodReviewStorage.TryUpdateFoodReview(
+                            editingReviewId,
+                            dashboardForm.CurrentCustomerId,
+                            comment,
+                            out mongoError);
+                    }
 
                     if (!storedInMongo)
                     {
@@ -628,6 +733,8 @@ namespace Cafeteria_Dashboard
                     }
 
                     commentBox.Clear();
+                    editingReviewId = null;
+                    postButton.Text = "Post comment";
                     LoadReviews();
                 }
                 catch (Exception ex)

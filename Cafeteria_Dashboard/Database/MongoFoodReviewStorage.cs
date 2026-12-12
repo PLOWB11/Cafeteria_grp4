@@ -34,7 +34,90 @@ public static class MongoFoodReviewStorage
                 reviews.Add(new FoodReviewRecord(
                     document.GetValue("customerName", "Customer").AsString,
                     document.GetValue("comment", string.Empty).AsString,
-                    document.GetValue("createdAtUtc", BsonDateTime.Create(DateTime.UtcNow)).ToUniversalTime()));
+                    document.GetValue("createdAtUtc", BsonDateTime.Create(DateTime.UtcNow)).ToUniversalTime(),
+                    document.GetValue("customerId", 0).ToInt32(),
+                    document.GetValue("_id").AsObjectId.ToString()));
+            }
+
+            return true;
+        }
+        catch (Exception exception) when (exception is MongoException or FormatException)
+        {
+            errorMessage = exception.Message;
+            return false;
+        }
+    }
+
+    public static bool TryUpdateFoodReview(
+        string reviewId,
+        int customerId,
+        string comment,
+        out string? errorMessage)
+    {
+        errorMessage = null;
+        if (!TryGetCollection(out IMongoCollection<BsonDocument>? collection, out errorMessage))
+        {
+            return false;
+        }
+
+        try
+        {
+            if (!ObjectId.TryParse(reviewId, out ObjectId objectId))
+            {
+                errorMessage = "The review identifier is invalid.";
+                return false;
+            }
+
+            FilterDefinition<BsonDocument> filter = Builders<BsonDocument>.Filter.And(
+                Builders<BsonDocument>.Filter.Eq("_id", objectId),
+                Builders<BsonDocument>.Filter.Eq("customerId", customerId));
+            UpdateDefinition<BsonDocument> update = Builders<BsonDocument>.Update
+                .Set("comment", comment.Trim())
+                .Set("updatedAtUtc", DateTime.UtcNow);
+
+            UpdateResult result = collection!.UpdateOne(filter, update);
+            if (result.MatchedCount == 0)
+            {
+                errorMessage = "The review could not be found or does not belong to this customer.";
+                return false;
+            }
+
+            return true;
+        }
+        catch (Exception exception) when (exception is MongoException or FormatException)
+        {
+            errorMessage = exception.Message;
+            return false;
+        }
+    }
+
+    public static bool TryDeleteFoodReview(
+        string reviewId,
+        int customerId,
+        out string? errorMessage)
+    {
+        errorMessage = null;
+        if (!TryGetCollection(out IMongoCollection<BsonDocument>? collection, out errorMessage))
+        {
+            return false;
+        }
+
+        try
+        {
+            if (!ObjectId.TryParse(reviewId, out ObjectId objectId))
+            {
+                errorMessage = "The review identifier is invalid.";
+                return false;
+            }
+
+            FilterDefinition<BsonDocument> filter = Builders<BsonDocument>.Filter.And(
+                Builders<BsonDocument>.Filter.Eq("_id", objectId),
+                Builders<BsonDocument>.Filter.Eq("customerId", customerId));
+            DeleteResult result = collection!.DeleteOne(filter);
+            if (result.DeletedCount == 0)
+            {
+                errorMessage = "The review could not be found or does not belong to this customer.";
+                return false;
             }
 
             return true;

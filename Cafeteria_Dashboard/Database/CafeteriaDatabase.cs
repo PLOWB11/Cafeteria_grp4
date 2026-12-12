@@ -25,7 +25,9 @@ public sealed record CartItemRecord(FoodRecord Food, int Quantity);
 public sealed record FoodReviewRecord(
     string CustomerName,
     string Comment,
-    DateTime CreatedAt);
+    DateTime CreatedAt,
+    int? CustomerId = null,
+    string? ReviewId = null);
 
 public static class CafeteriaDatabase
 {
